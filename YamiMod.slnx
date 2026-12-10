@@ -3,6 +3,10 @@
     <Project Path="src/YamiMod.Core/YamiMod.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/YamiMod.ContentMapper.Tests/YamiMod.ContentMapper.Tests.csproj" />
     <Project Path="tests/YamiMod.Core.Tests/YamiMod.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/YamiMod.ContentMapper/YamiMod.ContentMapper.csproj" />
   </Folder>
 </Solution>

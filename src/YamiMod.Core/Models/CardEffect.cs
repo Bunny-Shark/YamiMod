@@ -19,7 +19,21 @@ public enum EffectKind
     Heal,
     Energy,
     Debuff,
-    Summon
+    Summon,
+    Hits,
+    DamagePerDarkness,
+    HitsPerDarkness,
+    HumanDraw,
+    DrawOnDarknessDown,
+    SetDecay,
+    SetWeaponBonusInDarkfall,
+    BonusIfToken,
+    BonusHits,
+    TurnEndAoe,
+    ExecuteDamage,
+    AttackScaling,
+    RequiresToken,
+    Unsupported
 }
 
 /// <summary>
@@ -34,6 +48,8 @@ public sealed record EffectAction(EffectKind Kind, int Amount = 0, string? Detai
     public static EffectAction Darkness(int amount) => new(EffectKind.Darkness, amount);
 
     public static EffectAction Draw(int amount) => new(EffectKind.Draw, amount);
+
+    public static EffectAction Hits(int amount) => new(EffectKind.Hits, amount);
 
     public static EffectAction Discard(int amount) => new(EffectKind.Discard, amount);
 

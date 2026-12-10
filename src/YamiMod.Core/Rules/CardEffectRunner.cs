@@ -154,6 +154,104 @@ public sealed class CardEffectRunner
                     _trace.Add($"debuff {action.Detail} {action.Amount}");
                     break;
 
+                case EffectKind.DamagePerDarkness:
+                    var scaledBase = action.Amount * state.Darkness;
+                    var scaled = environment.ApplyDamage(new DamageRequest(
+                        DamageKind.AttackCard,
+                        card.Id,
+                        scaledBase,
+                        environment.Enemy,
+                        new[] { environment.Enemy },
+                        Hits: 1,
+                        PlayId: playId));
+                    totalDamage += scaled.TotalHpLoss;
+                    _trace.Add($"damage x darkness {action.Amount} -> {scaledBase} -> {scaled.TotalHpLoss}");
+                    break;
+
+                case EffectKind.Hits:
+                    _trace.Add($"hits {action.Amount} (applied by integration)");
+                    break;
+
+                case EffectKind.HitsPerDarkness:
+                    _trace.Add("hits = darkness (applied by integration)");
+                    break;
+
+                case EffectKind.HumanDraw:
+                    if (DarknessRules.IsHumanForm(state))
+                    {
+                        environment.AddDraw(action.Amount);
+                        _trace.Add($"human draw +{action.Amount}");
+                    }
+                    else
+                    {
+                        _trace.Add("human draw skipped");
+                    }
+
+                    break;
+
+                case EffectKind.DrawOnDarknessDown:
+                    if (!state.Turn.DarknessDownTriggered)
+                    {
+                        state.Turn.DarknessDownTriggered = true;
+                        environment.AddDraw(action.Amount);
+                        _trace.Add($"draw on darkness down +{action.Amount}");
+                    }
+                    else
+                    {
+                        _trace.Add("draw on darkness down already used");
+                    }
+
+                    break;
+
+                case EffectKind.SetDecay:
+                    if (action.Amount > 0)
+                    {
+                        state.AbyssCoreDeployed = true;
+                    }
+
+                    _trace.Add($"set decay {action.Amount}");
+                    break;
+
+                case EffectKind.SetWeaponBonusInDarkfall:
+                    _trace.Add($"weapon bonus in darkfall +{action.Amount} (integration)");
+                    break;
+
+                case EffectKind.BonusIfToken:
+                    _trace.Add($"bonus if token +{action.Amount} (integration)");
+                    break;
+
+                case EffectKind.Summon:
+                    var turns = int.TryParse(action.Detail, out var parsedTurns) ? parsedTurns : 1;
+                    environment.AddSummon(new SummonState(
+                        $"{card.Id.Value}.summon", action.Amount, turns, HitsAll: false));
+                    _trace.Add($"summon {action.Amount} x{turns}");
+                    break;
+
+                case EffectKind.BonusHits:
+                    _trace.Add($"bonus hits {action.Amount} (integration)");
+                    break;
+
+                case EffectKind.TurnEndAoe:
+                    environment.AddSummon(new SummonState(card.Id.Value, action.Amount, 1, HitsAll: true));
+                    _trace.Add($"turn end aoe {action.Amount}");
+                    break;
+
+                case EffectKind.ExecuteDamage:
+                    _trace.Add($"execute damage {action.Detail} -> {action.Amount} (integration)");
+                    break;
+
+                case EffectKind.AttackScaling:
+                    _trace.Add($"attack scaling {action.Detail} cap {action.Amount} (integration)");
+                    break;
+
+                case EffectKind.RequiresToken:
+                    _trace.Add("requires token this turn");
+                    break;
+
+                case EffectKind.Unsupported:
+                    _trace.Add($"unsupported field: {action.Detail}");
+                    break;
+
                 default:
                     _trace.Add($"unhandled {action.Kind}");
                     break;

@@ -246,6 +246,7 @@ YamiMod/
 │  └─ scenarios/
 │
 ├─ tools/
+│  ├─ YamiMod.ContentMapper/
 │  └─ YamiMod.ContentValidator/
 │
 ├─ packaging/

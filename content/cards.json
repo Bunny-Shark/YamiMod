@@ -4,6 +4,7 @@
   "cards": [
     {
       "id": "yami.card.slash",
+      "hasDarkfallEntry": true,
       "name": "斩击",
       "rarity": "basic",
       "type": "attack",
@@ -17,6 +18,7 @@
     },
     {
       "id": "yami.card.defend",
+      "hasDarkfallEntry": false,
       "name": "防御",
       "rarity": "basic",
       "type": "skill",
@@ -29,6 +31,7 @@
     },
     {
       "id": "yami.card.transform",
+      "hasDarkfallEntry": false,
       "name": "变身",
       "rarity": "basic",
       "type": "skill",
@@ -42,6 +45,7 @@
     },
     {
       "id": "yami.card.restraint",
+      "hasDarkfallEntry": false,
       "name": "自制",
       "rarity": "basic",
       "type": "skill",
@@ -57,6 +61,7 @@
 
     {
       "id": "yami.card.iron_fist",
+      "hasDarkfallEntry": true,
       "name": "铁拳",
       "rarity": "common",
       "type": "attack",
@@ -72,6 +77,7 @@
     },
     {
       "id": "yami.card.claw",
+      "hasDarkfallEntry": true,
       "name": "爪刃",
       "rarity": "common",
       "type": "attack",
@@ -86,6 +92,7 @@
     },
     {
       "id": "yami.card.knee_strike",
+      "hasDarkfallEntry": true,
       "name": "膝击",
       "rarity": "common",
       "type": "attack",
@@ -99,6 +106,7 @@
     },
     {
       "id": "yami.card.crush_stone",
+      "hasDarkfallEntry": true,
       "name": "碎石",
       "rarity": "common",
       "type": "attack",
@@ -112,6 +120,7 @@
     },
     {
       "id": "yami.card.punch",
+      "hasDarkfallEntry": true,
       "name": "挥拳",
       "rarity": "common",
       "type": "attack",
@@ -125,6 +134,7 @@
     },
     {
       "id": "yami.card.twin_blade",
+      "hasDarkfallEntry": true,
       "name": "双刃",
       "rarity": "common",
       "type": "attack",
@@ -140,6 +150,7 @@
     },
     {
       "id": "yami.card.throw",
+      "hasDarkfallEntry": true,
       "name": "投掷",
       "rarity": "common",
       "type": "attack",
@@ -155,6 +166,7 @@
     },
     {
       "id": "yami.card.leverage",
+      "hasDarkfallEntry": false,
       "name": "借力",
       "rarity": "common",
       "type": "attack",
@@ -168,6 +180,7 @@
     },
     {
       "id": "yami.card.shrapnel",
+      "hasDarkfallEntry": true,
       "name": "碎石弹",
       "rarity": "common",
       "type": "attack",
@@ -182,6 +195,7 @@
     },
     {
       "id": "yami.card.wing_slash",
+      "hasDarkfallEntry": true,
       "name": "翼斩",
       "rarity": "common",
       "type": "attack",
@@ -196,6 +210,7 @@
     },
     {
       "id": "yami.card.glide",
+      "hasDarkfallEntry": false,
       "name": "滑翔",
       "rarity": "common",
       "type": "skill",
@@ -211,6 +226,7 @@
     },
     {
       "id": "yami.card.space_jump",
+      "hasDarkfallEntry": false,
       "name": "空间跳跃",
       "rarity": "common",
       "type": "skill",
@@ -224,6 +240,7 @@
     },
     {
       "id": "yami.card.gaze",
+      "hasDarkfallEntry": false,
       "name": "凝视",
       "rarity": "common",
       "type": "skill",
@@ -238,6 +255,7 @@
     },
     {
       "id": "yami.card.feather_fall",
+      "hasDarkfallEntry": false,
       "name": "羽落",
       "rarity": "common",
       "type": "skill",
@@ -251,6 +269,7 @@
     },
     {
       "id": "yami.card.slide",
+      "hasDarkfallEntry": false,
       "name": "滑铲",
       "rarity": "common",
       "type": "skill",
@@ -264,6 +283,7 @@
     },
     {
       "id": "yami.card.water_blade",
+      "hasDarkfallEntry": false,
       "name": "水刃",
       "rarity": "common",
       "type": "skill",
@@ -277,6 +297,7 @@
     },
     {
       "id": "yami.card.control",
+      "hasDarkfallEntry": false,
       "name": "操控",
       "rarity": "common",
       "type": "skill",
@@ -290,6 +311,7 @@
     },
     {
       "id": "yami.card.environment",
+      "hasDarkfallEntry": false,
       "name": "环境利用",
       "rarity": "common",
       "type": "skill",
@@ -303,6 +325,7 @@
     },
     {
       "id": "yami.card.weave",
+      "hasDarkfallEntry": false,
       "name": "编织",
       "rarity": "common",
       "type": "skill",
@@ -318,6 +341,7 @@
     },
     {
       "id": "yami.card.deep_breath",
+      "hasDarkfallEntry": false,
       "name": "深呼吸",
       "rarity": "common",
       "type": "skill",
@@ -332,6 +356,7 @@
     },
     {
       "id": "yami.card.read",
+      "hasDarkfallEntry": false,
       "name": "读书",
       "rarity": "common",
       "type": "skill",
@@ -345,6 +370,7 @@
     },
     {
       "id": "yami.card.parry",
+      "hasDarkfallEntry": false,
       "name": "见切",
       "rarity": "common",
       "type": "skill",
@@ -358,6 +384,7 @@
     },
     {
       "id": "yami.card.liberate",
+      "hasDarkfallEntry": false,
       "name": "解放",
       "rarity": "common",
       "type": "skill",
@@ -370,6 +397,7 @@
     },
     {
       "id": "yami.card.dash",
+      "hasDarkfallEntry": true,
       "name": "突进",
       "rarity": "common",
       "type": "attack",
@@ -383,6 +411,7 @@
     },
     {
       "id": "yami.card.sidestep",
+      "hasDarkfallEntry": false,
       "name": "闪身",
       "rarity": "common",
       "type": "skill",
@@ -397,6 +426,7 @@
     },
     {
       "id": "yami.card.hold_breath",
+      "hasDarkfallEntry": false,
       "name": "屏息",
       "rarity": "common",
       "type": "skill",
@@ -411,6 +441,7 @@
 
     {
       "id": "yami.card.hammer",
+      "hasDarkfallEntry": true,
       "name": "发槌",
       "rarity": "uncommon",
       "type": "attack",
@@ -424,6 +455,7 @@
     },
     {
       "id": "yami.card.execute",
+      "hasDarkfallEntry": true,
       "name": "处刑",
       "rarity": "uncommon",
       "type": "attack",
@@ -438,6 +470,7 @@
     },
     {
       "id": "yami.card.hair_blade_dance",
+      "hasDarkfallEntry": true,
       "name": "髪刃乱舞",
       "rarity": "uncommon",
       "type": "attack",
@@ -453,6 +486,7 @@
     },
     {
       "id": "yami.card.full_weapon",
+      "hasDarkfallEntry": false,
       "name": "全身凶器",
       "rarity": "uncommon",
       "type": "power",
@@ -467,6 +501,7 @@
     },
     {
       "id": "yami.card.transform_choice",
+      "hasDarkfallEntry": false,
       "name": "变形",
       "rarity": "uncommon",
       "type": "skill",
@@ -481,6 +516,7 @@
     },
     {
       "id": "yami.card.barrage",
+      "hasDarkfallEntry": true,
       "name": "连斩",
       "rarity": "uncommon",
       "type": "attack",
@@ -496,6 +532,7 @@
     },
     {
       "id": "yami.card.bone_break",
+      "hasDarkfallEntry": true,
       "name": "断骨",
       "rarity": "uncommon",
       "type": "attack",
@@ -510,6 +547,7 @@
     },
     {
       "id": "yami.card.hunt",
+      "hasDarkfallEntry": true,
       "name": "猎杀",
       "rarity": "uncommon",
       "type": "attack",
@@ -524,6 +562,7 @@
     },
     {
       "id": "yami.card.execute_extreme",
+      "hasDarkfallEntry": true,
       "name": "处决·极",
       "rarity": "uncommon",
       "type": "attack",
@@ -538,6 +577,7 @@
     },
     {
       "id": "yami.card.armament",
+      "hasDarkfallEntry": false,
       "name": "武装化",
       "rarity": "uncommon",
       "type": "power",
@@ -552,6 +592,7 @@
     },
     {
       "id": "yami.card.wormhole",
+      "hasDarkfallEntry": false,
       "name": "虫洞",
       "rarity": "uncommon",
       "type": "skill",
@@ -565,6 +606,7 @@
     },
     {
       "id": "yami.card.fold_jump",
+      "hasDarkfallEntry": false,
       "name": "折跃",
       "rarity": "uncommon",
       "type": "skill",
@@ -578,6 +620,7 @@
     },
     {
       "id": "yami.card.dimensional_slash",
+      "hasDarkfallEntry": true,
       "name": "次元斩",
       "rarity": "uncommon",
       "type": "attack",
@@ -592,6 +635,7 @@
     },
     {
       "id": "yami.card.twin_wings",
+      "hasDarkfallEntry": true,
       "name": "双翼",
       "rarity": "uncommon",
       "type": "attack",
@@ -607,6 +651,7 @@
     },
     {
       "id": "yami.card.backlash",
+      "hasDarkfallEntry": true,
       "name": "反噬",
       "rarity": "uncommon",
       "type": "attack",
@@ -622,6 +667,7 @@
     },
     {
       "id": "yami.card.space_anchor",
+      "hasDarkfallEntry": false,
       "name": "空间锚",
       "rarity": "uncommon",
       "type": "skill",
@@ -635,6 +681,7 @@
     },
     {
       "id": "yami.card.rift",
+      "hasDarkfallEntry": true,
       "name": "裂隙",
       "rarity": "uncommon",
       "type": "attack",
@@ -650,6 +697,7 @@
     },
     {
       "id": "yami.card.homeward",
+      "hasDarkfallEntry": false,
       "name": "归航",
       "rarity": "uncommon",
       "type": "skill",
@@ -663,6 +711,7 @@
     },
     {
       "id": "yami.card.clay_doll",
+      "hasDarkfallEntry": false,
       "name": "土偶",
       "rarity": "uncommon",
       "type": "power",
@@ -676,6 +725,7 @@
     },
     {
       "id": "yami.card.transmute",
+      "hasDarkfallEntry": false,
       "name": "物质转化",
       "rarity": "uncommon",
       "type": "skill",
@@ -689,6 +739,7 @@
     },
     {
       "id": "yami.card.earth_spear",
+      "hasDarkfallEntry": true,
       "name": "土枪",
       "rarity": "uncommon",
       "type": "attack",
@@ -702,6 +753,7 @@
     },
     {
       "id": "yami.card.water_screen",
+      "hasDarkfallEntry": false,
       "name": "水幕",
       "rarity": "uncommon",
       "type": "skill",
@@ -715,6 +767,7 @@
     },
     {
       "id": "yami.card.taiyaki",
+      "hasDarkfallEntry": false,
       "name": "鲷鱼烧",
       "rarity": "uncommon",
       "type": "skill",
@@ -729,6 +782,7 @@
     },
     {
       "id": "yami.card.sink",
+      "hasDarkfallEntry": false,
       "name": "沉沦",
       "rarity": "uncommon",
       "type": "power",
@@ -742,6 +796,7 @@
     },
     {
       "id": "yami.card.charge",
+      "hasDarkfallEntry": false,
       "name": "蓄力",
       "rarity": "uncommon",
       "type": "skill",
@@ -755,6 +810,7 @@
     },
     {
       "id": "yami.card.devour",
+      "hasDarkfallEntry": false,
       "name": "吞噬",
       "rarity": "uncommon",
       "type": "skill",
@@ -769,6 +825,7 @@
     },
     {
       "id": "yami.card.suppress",
+      "hasDarkfallEntry": false,
       "name": "抑制",
       "rarity": "uncommon",
       "type": "skill",
@@ -783,6 +840,7 @@
     },
     {
       "id": "yami.card.omen",
+      "hasDarkfallEntry": false,
       "name": "觉醒预兆",
       "rarity": "uncommon",
       "type": "power",
@@ -796,6 +854,7 @@
 
     {
       "id": "yami.card.thousand_blades",
+      "hasDarkfallEntry": true,
       "name": "千刃",
       "rarity": "rare",
       "type": "attack",
@@ -810,6 +869,7 @@
     },
     {
       "id": "yami.card.starfall",
+      "hasDarkfallEntry": true,
       "name": "断星",
       "rarity": "rare",
       "type": "attack",
@@ -824,6 +884,7 @@
     },
     {
       "id": "yami.card.power_surge",
+      "hasDarkfallEntry": false,
       "name": "战力质变",
       "rarity": "rare",
       "type": "attack",
@@ -832,12 +893,12 @@
       "target": "enemy",
       "mechanics": ["zeroDarkness"],
       "values": {
-        "damagePerDarkness": ["3×黑暗", "4×黑暗"],
-        "flatBonus": [0, 0, 4, 4]
+        "damagePerDarkness": ["3×黑暗", "4×黑暗"]
       }
     },
     {
       "id": "yami.card.wormhole_master",
+      "hasDarkfallEntry": false,
       "name": "虫洞大师",
       "rarity": "rare",
       "type": "power",
@@ -852,6 +913,7 @@
     },
     {
       "id": "yami.card.space_fold",
+      "hasDarkfallEntry": false,
       "name": "空间折叠",
       "rarity": "rare",
       "type": "skill",
@@ -865,6 +927,7 @@
     },
     {
       "id": "yami.card.planetary_defense",
+      "hasDarkfallEntry": false,
       "name": "星球级防御",
       "rarity": "rare",
       "type": "skill",
@@ -878,6 +941,7 @@
     },
     {
       "id": "yami.card.space_dominion",
+      "hasDarkfallEntry": false,
       "name": "空间主宰",
       "rarity": "rare",
       "type": "power",
@@ -891,6 +955,7 @@
     },
     {
       "id": "yami.card.void_step",
+      "hasDarkfallEntry": false,
       "name": "虚空步",
       "rarity": "rare",
       "type": "skill",
@@ -905,6 +970,7 @@
     },
     {
       "id": "yami.card.giant",
+      "hasDarkfallEntry": false,
       "name": "巨人",
       "rarity": "rare",
       "type": "power",
@@ -918,6 +984,7 @@
     },
     {
       "id": "yami.card.creator",
+      "hasDarkfallEntry": false,
       "name": "造物主",
       "rarity": "rare",
       "type": "power",
@@ -931,6 +998,7 @@
     },
     {
       "id": "yami.card.giant_king",
+      "hasDarkfallEntry": false,
       "name": "巨人王",
       "rarity": "rare",
       "type": "power",
@@ -946,6 +1014,7 @@
     },
     {
       "id": "yami.card.golden_darkness",
+      "hasDarkfallEntry": false,
       "name": "黄金之闇",
       "rarity": "rare",
       "type": "power",
@@ -959,6 +1028,7 @@
     },
     {
       "id": "yami.card.darkfall_end",
+      "hasDarkfallEntry": true,
       "name": "暗堕·终",
       "rarity": "rare",
       "type": "attack",
@@ -972,6 +1042,7 @@
     },
     {
       "id": "yami.card.abyss_core",
+      "hasDarkfallEntry": false,
       "name": "深渊之核",
       "rarity": "rare",
       "type": "power",
@@ -985,6 +1056,7 @@
     },
     {
       "id": "yami.card.self",
+      "hasDarkfallEntry": false,
       "name": "自我",
       "rarity": "rare",
       "type": "power",
@@ -997,6 +1069,7 @@
     },
     {
       "id": "yami.card.dual_persona",
+      "hasDarkfallEntry": false,
       "name": "双重人格",
       "rarity": "rare",
       "type": "power",
@@ -1010,6 +1083,7 @@
     },
     {
       "id": "yami.card.awakening",
+      "hasDarkfallEntry": false,
       "name": "觉醒",
       "rarity": "rare",
       "type": "skill",
@@ -1024,6 +1098,7 @@
 
     {
       "id": "yami.token.water_blade",
+      "hasDarkfallEntry": false,
       "name": "水刃",
       "rarity": "token",
       "type": "attack",
@@ -1039,6 +1114,7 @@
 
     {
       "id": "yami.card.fresh_taiyaki",
+      "hasDarkfallEntry": false,
       "name": "刚出炉的鲷鱼烧",
       "rarity": "event",
       "type": "skill",
@@ -1054,6 +1130,7 @@
     },
     {
       "id": "yami.card.abyss_contract",
+      "hasDarkfallEntry": false,
       "name": "深渊契约",
       "rarity": "event",
       "type": "power",
@@ -1069,6 +1146,7 @@
     },
     {
       "id": "yami.card.self_discipline",
+      "hasDarkfallEntry": false,
       "name": "自制心",
       "rarity": "event",
       "type": "power",
@@ -1083,6 +1161,7 @@
     },
     {
       "id": "yami.card.wormhole_generator",
+      "hasDarkfallEntry": false,
       "name": "虫洞发生器",
       "rarity": "event",
       "type": "skill",
@@ -1098,6 +1177,7 @@
     },
     {
       "id": "yami.card.curvature_wreck",
+      "hasDarkfallEntry": false,
       "name": "曲率残骸",
       "rarity": "event",
       "type": "skill",
@@ -1112,6 +1192,7 @@
     },
     {
       "id": "yami.card.star_chart",
+      "hasDarkfallEntry": false,
       "name": "星图",
       "rarity": "event",
       "type": "skill",
@@ -1125,6 +1206,7 @@
     },
     {
       "id": "yami.card.friend_lunch",
+      "hasDarkfallEntry": false,
       "name": "朋友的便当",
       "rarity": "event",
       "type": "skill",
@@ -1140,6 +1222,7 @@
     },
     {
       "id": "yami.card.festival_photo",
+      "hasDarkfallEntry": false,
       "name": "学园祭照片",
       "rarity": "event",
       "type": "skill",
@@ -1155,6 +1238,7 @@
     },
     {
       "id": "yami.card.nano_proliferation",
+      "hasDarkfallEntry": false,
       "name": "纳米增殖",
       "rarity": "event",
       "type": "power",
@@ -1169,6 +1253,7 @@
     },
     {
       "id": "yami.card.self_copy",
+      "hasDarkfallEntry": false,
       "name": "自我复制",
       "rarity": "event",
       "type": "skill",
@@ -1183,6 +1268,7 @@
 
     {
       "id": "yami.curse.berserk_mark",
+      "hasDarkfallEntry": false,
       "name": "暴走印记",
       "rarity": "curse",
       "type": "curse",
@@ -1196,6 +1282,7 @@
     },
     {
       "id": "yami.curse.void",
+      "hasDarkfallEntry": false,
       "name": "虚空",
       "rarity": "curse",
       "type": "curse",

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>YamiMod.ContentMapper</RootNamespace>
+    <AssemblyName>YamiMod.ContentMapper</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\YamiMod.Core\YamiMod.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -52,6 +52,7 @@
 | `cost` | 数组 | 费用修正写进数组，如「归航」`[1, 0]` |
 | `target` | `enemy` / `all` / `self` / `random` / `none` | |
 | `mechanics` | 字符串数组 | 行为标签，见 3.3 |
+| `hasDarkfallEntry` | `true` / `false` | 暗堕版是否为独立词条；`true` 时暗堕不吃通用 +4 |
 | `event` | `yami.event.*` | 仅事件卡，指向所属事件 |
 | `upgradeable` | `false` | 不可升级时，数组长度写 1 |
 | `notes` | 字符串 | 推导值、待测项 |
