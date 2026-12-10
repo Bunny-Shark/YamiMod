@@ -65,6 +65,8 @@
 | [技术设计](./docs/technical-design.md) | 架构、目录、打牌/伤害/回合/存档/联机/测试设计 |
 | [结算时序](./docs/rules-timing.md) | 回合队列、出牌步骤、入场/退出边界、快照规则 |
 | [伤害管线](./docs/damage-pipeline.md) | 力量/武装/易伤的计算顺序、飞行、转移、目标选择 |
+| [内容 ID](./docs/content-ids.md) | ID 语法、命名空间、本地化键、迁移规则 |
+| [内容数据](./content/README.md) | 卡牌/遗物数值的单一来源与校验 |
 | [兼容信息](./docs/compatibility.md) | 实测环境、接入点、阶段一探针 P1–P6 |
 | [决策记录](./docs/decisions/0004-loader-and-entry.md) | ADR：加载器与入口方式（官方内置加载器 + 原生 API） |
 
@@ -133,11 +135,12 @@
 ## 快速开始
 
 1. 按 [ADR 0004](./docs/decisions/0004-loader-and-entry.md) 执行阶段一探针 P1–P6，把结果填入 [兼容信息](./docs/compatibility.md)。
-2. 搭建 `YamiMod.Core` 与 `YamiMod.Game` 最小工程。
-3. 注册占位角色 + 1 张测试攻击 + 1 张测试技能，跑通战斗。
-4. 实现黑暗值、暗堕、自制、凶器化、虚脱、统一退出。
-5. 用起始 10 张牌跑通第一闭环。
-6. 再按阶段三到六扩展。
+2. 运行 `powershell -File build/validate-content.ps1`，确认内容数据自洽。
+3. 搭建 `YamiMod.Core` 与 `YamiMod.Game` 最小工程。
+4. 注册占位角色 + 1 张测试攻击 + 1 张测试技能，跑通战斗。
+5. 实现黑暗值、暗堕、自制、凶器化、虚脱、统一退出。
+6. 用起始 10 张牌跑通第一闭环。
+7. 再按阶段三到六扩展。
 
 ---
 

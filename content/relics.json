@@ -1,0 +1,90 @@
+{
+  "$schemaVersion": 1,
+  "$comment": "遗物数值的唯一来源。字段含义见 content/README.md。",
+  "relics": [
+    {
+      "id": "yami.relic.limiter_earrings",
+      "name": "限制器耳饰",
+      "rarity": "starter",
+      "effects": { "combatStartDarkness": 2 }
+    },
+    {
+      "id": "yami.relic.taiyaki",
+      "name": "鲷鱼烧",
+      "rarity": "common",
+      "effects": { "combatStartHeal": 4 }
+    },
+    {
+      "id": "yami.relic.bookmark",
+      "name": "书签",
+      "rarity": "common",
+      "effects": { "combatStartDraw": 1 }
+    },
+    {
+      "id": "yami.relic.black_cat_charm",
+      "name": "黑猫挂饰",
+      "rarity": "common",
+      "effects": { "firstHitFlight": 1 }
+    },
+    {
+      "id": "yami.relic.nano_fist",
+      "name": "纳米拳套",
+      "rarity": "common",
+      "effects": { "firstAttackBonus": 2 }
+    },
+    {
+      "id": "yami.relic.nano_repair",
+      "name": "纳米修复",
+      "rarity": "uncommon",
+      "effects": { "darknessDownHealTimes": 3, "darknessDownHealAmount": 2 }
+    },
+    {
+      "id": "yami.relic.spaceship_key",
+      "name": "宇宙船钥匙",
+      "rarity": "uncommon",
+      "effects": { "firstSkillDraw": 1 }
+    },
+    {
+      "id": "yami.relic.weapon_amplifier",
+      "name": "凶器化增幅器",
+      "rarity": "uncommon",
+      "effects": { "weaponizedBonus": 3 }
+    },
+    {
+      "id": "yami.relic.second_persona",
+      "name": "第二人格",
+      "rarity": "uncommon",
+      "effects": { "firstDarkfallDraw": 3 }
+    },
+    {
+      "id": "yami.relic.golden_darkness",
+      "name": "金色之闇",
+      "rarity": "rare",
+      "effects": { "weaponBonusInDarkfall": 2, "firstExitNoExhaust": true }
+    },
+    {
+      "id": "yami.relic.limiter_release",
+      "name": "限制器解除",
+      "rarity": "rare",
+      "effects": { "combatStartDarkness": 2, "entryAoe": 8 }
+    },
+    {
+      "id": "yami.relic.planetary_armor",
+      "name": "星球级装甲",
+      "rarity": "rare",
+      "effects": { "darkfallBlockPerTurn": 6 }
+    },
+    {
+      "id": "yami.relic.lunatique",
+      "name": "露娜提克号",
+      "rarity": "rare",
+      "effects": { "turnStartEnergyAtDarkness": 8, "energy": 1 }
+    },
+    {
+      "id": "yami.relic.darkness_core",
+      "name": "Darkness 核心",
+      "rarity": "boss",
+      "effects": { "darkfallTurnEndAttack": 10 }
+    }
+  ]
+}

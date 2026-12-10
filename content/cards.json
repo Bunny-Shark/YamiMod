@@ -1,0 +1,1211 @@
+{
+  "$schemaVersion": 1,
+  "$comment": "唯一内容数值来源。数组顺序固定为 [普通, 强化, 暗堕, 暗堕+]；长度 2 表示无独立暗堕版，长度 4 表示有「暗堕：」词条。字符串为公式，如 \"3×黑暗\"。字段含义见 content/README.md。",
+  "cards": [
+    {
+      "id": "yami.card.slash",
+      "name": "斩击",
+      "rarity": "basic",
+      "type": "attack",
+      "school": "general",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [6, 9, 9, 12],
+        "darkness": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.defend",
+      "name": "防御",
+      "rarity": "basic",
+      "type": "skill",
+      "school": "general",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "block": [5, 8]
+      }
+    },
+    {
+      "id": "yami.card.transform",
+      "name": "变身",
+      "rarity": "basic",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "darkness": [2, 3],
+        "draw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.restraint",
+      "name": "自制",
+      "rarity": "basic",
+      "type": "skill",
+      "school": "dark",
+      "cost": [0, 0],
+      "target": "self",
+      "mechanics": ["darkfallException"],
+      "values": {
+        "darkness": [-2, -3],
+        "block": [4, 6]
+      }
+    },
+
+    {
+      "id": "yami.card.iron_fist",
+      "name": "铁拳",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [7, 8, 7, 8],
+        "hits": [1, 1, 1, 1],
+        "bonusPerAttack": [1, 1, 1, 1],
+        "bonusCap": [3, 3, 5, 5]
+      }
+    },
+    {
+      "id": "yami.card.claw",
+      "name": "爪刃",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [4, 5, 4, 5],
+        "hits": [2, 2, 3, 3],
+        "vulnerable": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.knee_strike",
+      "name": "膝击",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [0, 0],
+      "target": "enemy",
+      "values": {
+        "damage": [3, 4, 5, 6],
+        "darkness": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.crush_stone",
+      "name": "碎石",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [6, 7, 9, 10],
+        "bonusVsBlock": [4, 4]
+      }
+    },
+    {
+      "id": "yami.card.punch",
+      "name": "挥拳",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [0, 0],
+      "target": "enemy",
+      "notes": "暗堕+ 7 为推导值，待实测",
+      "values": {
+        "damage": [4, 5, 6, 7]
+      }
+    },
+    {
+      "id": "yami.card.twin_blade",
+      "name": "双刃",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 5×2 为推导值，待实测",
+      "values": {
+        "damage": [3, 4, 4, 5],
+        "hits": [2, 2, 2, 2],
+        "darkness": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.throw",
+      "name": "投掷",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 12 为推导值，待实测",
+      "values": {
+        "damage": [7, 9, 10, 12],
+        "discard": [1, 1],
+        "draw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.leverage",
+      "name": "借力",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [5, 5],
+        "blockPerAttack": [2, 3]
+      }
+    },
+    {
+      "id": "yami.card.shrapnel",
+      "name": "碎石弹",
+      "rarity": "common",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 10 为推导值，待实测",
+      "values": {
+        "damage": [6, 7, 9, 10],
+        "bonusPerVulnerable": [2, 2]
+      }
+    },
+    {
+      "id": "yami.card.wing_slash",
+      "name": "翼斩",
+      "rarity": "common",
+      "type": "attack",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 11 为推导值，待实测",
+      "values": {
+        "damage": [6, 7, 10, 11],
+        "bonusIfFlight": [4, 4]
+      }
+    },
+    {
+      "id": "yami.card.glide",
+      "name": "滑翔",
+      "rarity": "common",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "self",
+      "mechanics": ["human"],
+      "values": {
+        "flight": [1, 2],
+        "draw": [1, 1],
+        "humanDraw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.space_jump",
+      "name": "空间跳跃",
+      "rarity": "common",
+      "type": "skill",
+      "school": "space",
+      "cost": [0, 0],
+      "target": "self",
+      "values": {
+        "draw": [1, 2],
+        "discard": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.gaze",
+      "name": "凝视",
+      "rarity": "common",
+      "type": "skill",
+      "school": "space",
+      "cost": [0, 0],
+      "target": "enemy",
+      "mechanics": ["human"],
+      "values": {
+        "weak": [1, 1],
+        "humanDraw": [1, 2]
+      }
+    },
+    {
+      "id": "yami.card.feather_fall",
+      "name": "羽落",
+      "rarity": "common",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "block": [4, 7],
+        "flight": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.slide",
+      "name": "滑铲",
+      "rarity": "common",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "block": [7, 10],
+        "bonusLowDarkness": [3, 3]
+      }
+    },
+    {
+      "id": "yami.card.water_blade",
+      "name": "水刃",
+      "rarity": "common",
+      "type": "skill",
+      "school": "creation",
+      "cost": [1, 1],
+      "target": "self",
+      "mechanics": ["exhaust"],
+      "values": {
+        "token": [2, 3]
+      }
+    },
+    {
+      "id": "yami.card.control",
+      "name": "操控",
+      "rarity": "common",
+      "type": "skill",
+      "school": "creation",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "maxBlock": [3, 5],
+        "damagePerBlock": [3, 3]
+      }
+    },
+    {
+      "id": "yami.card.environment",
+      "name": "环境利用",
+      "rarity": "common",
+      "type": "skill",
+      "school": "creation",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "blockPerDarkness": [1, 1],
+        "blockBonus": [0, 2]
+      }
+    },
+    {
+      "id": "yami.card.weave",
+      "name": "编织",
+      "rarity": "common",
+      "type": "skill",
+      "school": "creation",
+      "cost": [1, 1],
+      "target": "self",
+      "mechanics": ["human"],
+      "values": {
+        "draw": [1, 2],
+        "block": [3, 3],
+        "humanDraw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.deep_breath",
+      "name": "深呼吸",
+      "rarity": "common",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "darkness": [-3, -4],
+        "block": [5, 7],
+        "draw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.read",
+      "name": "读书",
+      "rarity": "common",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "draw": [2, 3],
+        "darkness": [-1, -1]
+      }
+    },
+    {
+      "id": "yami.card.parry",
+      "name": "见切",
+      "rarity": "common",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "block": [8, 11],
+        "darkness": [-1, -1]
+      }
+    },
+    {
+      "id": "yami.card.liberate",
+      "name": "解放",
+      "rarity": "common",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "darkness": [3, 4]
+      }
+    },
+    {
+      "id": "yami.card.dash",
+      "name": "突进",
+      "rarity": "common",
+      "type": "attack",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [5, 6, 9, 10],
+        "darkness": [2, 2]
+      }
+    },
+    {
+      "id": "yami.card.sidestep",
+      "name": "闪身",
+      "rarity": "common",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "block": [5, 7],
+        "darkness": [-1, -1],
+        "draw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.hold_breath",
+      "name": "屏息",
+      "rarity": "common",
+      "type": "skill",
+      "school": "dark",
+      "cost": [0, 0],
+      "target": "self",
+      "values": {
+        "darkness": [-1, -2],
+        "draw": [1, 1]
+      }
+    },
+
+    {
+      "id": "yami.card.hammer",
+      "name": "发槌",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "blade",
+      "cost": [2, 2],
+      "target": "enemy",
+      "mechanics": ["doubleVsBlock"],
+      "values": {
+        "damage": [12, 14, 16, 18]
+      }
+    },
+    {
+      "id": "yami.card.execute",
+      "name": "处刑",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [8, 8, 8, 8],
+        "threshold": [0.3, 0.4, 0.5, 0.5],
+        "executeDamage": [16, 20, 16, 20]
+      }
+    },
+    {
+      "id": "yami.card.hair_blade_dance",
+      "name": "髪刃乱舞",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "blade",
+      "cost": [2, 2],
+      "target": "random",
+      "mechanics": ["noStrength"],
+      "notes": "暗堕+ 4×黑暗 为推导值，待实测",
+      "values": {
+        "damagePerDarkness": ["2×黑暗", "3×黑暗", "3×黑暗", "4×黑暗"],
+        "hitsPerDarkness": [1, 1, 1, 1]
+      }
+    },
+    {
+      "id": "yami.card.full_weapon",
+      "name": "全身凶器",
+      "rarity": "uncommon",
+      "type": "power",
+      "school": "blade",
+      "cost": [2, 2],
+      "target": "self",
+      "mechanics": ["deployedOnly"],
+      "values": {
+        "weaponBonus": [4, 5],
+        "weaponBonusInDarkfall": [6, 7]
+      }
+    },
+    {
+      "id": "yami.card.transform_choice",
+      "name": "变形",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "self",
+      "mechanics": ["choice"],
+      "values": {
+        "strength": [2, 3],
+        "block": [8, 10]
+      }
+    },
+    {
+      "id": "yami.card.barrage",
+      "name": "连斩",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 4×4 为推导值，待实测",
+      "values": {
+        "damage": [3, 4, 4, 5],
+        "hits": [2, 2, 4, 4],
+        "bonusHits": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.bone_break",
+      "name": "断骨",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "blade",
+      "cost": [2, 2],
+      "target": "enemy",
+      "notes": "暗堕+ 20 为推导值，待实测",
+      "values": {
+        "damage": [14, 16, 18, 20],
+        "vulnerable": [1, 1, 2, 2]
+      }
+    },
+    {
+      "id": "yami.card.hunt",
+      "name": "猎杀",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 15 为推导值，待实测",
+      "values": {
+        "damage": [9, 11, 13, 15],
+        "drawOnLowHp": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.execute_extreme",
+      "name": "处决·极",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "blade",
+      "cost": [2, 2],
+      "target": "enemy",
+      "notes": "暗堕+ 18 为推导值，待实测",
+      "values": {
+        "damage": [12, 14, 16, 18],
+        "energyOnKill": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.armament",
+      "name": "武装化",
+      "rarity": "uncommon",
+      "type": "power",
+      "school": "blade",
+      "cost": [1, 1],
+      "target": "self",
+      "mechanics": ["deployedOnly"],
+      "values": {
+        "weaponBonus": [1, 2],
+        "weaponBonusInDarkfall": [2, 3]
+      }
+    },
+    {
+      "id": "yami.card.wormhole",
+      "name": "虫洞",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "transferDebuffs": [2, 2],
+        "draw": [0, 1]
+      }
+    },
+    {
+      "id": "yami.card.fold_jump",
+      "name": "折跃",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "space",
+      "cost": [2, 2],
+      "target": "self",
+      "values": {
+        "flight": [2, 2],
+        "draw": [1, 2]
+      }
+    },
+    {
+      "id": "yami.card.dimensional_slash",
+      "name": "次元斩",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "space",
+      "cost": [2, 2],
+      "target": "enemy",
+      "mechanics": ["ignoreBlock"],
+      "notes": "暗堕+ 15 为推导值，待实测",
+      "values": {
+        "damage": [10, 11, 14, 15]
+      }
+    },
+    {
+      "id": "yami.card.twin_wings",
+      "name": "双翼",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 7×2 为推导值，待实测",
+      "values": {
+        "damage": [5, 6, 6, 7],
+        "hits": [2, 2, 2, 2],
+        "hitsIfFlight": [3, 3]
+      }
+    },
+    {
+      "id": "yami.card.backlash",
+      "name": "反噬",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "enemy",
+      "notes": "暗堕+ 19 为推导值，待实测",
+      "values": {
+        "damage": [12, 15, 16, 19],
+        "damageNoFlight": [6, 6, 6, 6],
+        "flightCost": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.space_anchor",
+      "name": "空间锚",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "block": [6, 9],
+        "transferDebuffs": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.rift",
+      "name": "裂隙",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "enemy",
+      "mechanics": ["ignoreBlock"],
+      "notes": "暗堕+ 11 为推导值，待实测",
+      "values": {
+        "damage": [6, 8, 9, 11],
+        "drawIfBlock": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.homeward",
+      "name": "归航",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 0],
+      "target": "self",
+      "mechanics": ["exhaust"],
+      "values": {
+        "retrieve": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.clay_doll",
+      "name": "土偶",
+      "rarity": "uncommon",
+      "type": "power",
+      "school": "creation",
+      "cost": [2, 2],
+      "target": "self",
+      "values": {
+        "summonDamage": [4, 5],
+        "summonTurns": [3, 3]
+      }
+    },
+    {
+      "id": "yami.card.transmute",
+      "name": "物质转化",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "creation",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "exhaustCards": [1, 1],
+        "token": [2, 3]
+      }
+    },
+    {
+      "id": "yami.card.earth_spear",
+      "name": "土枪",
+      "rarity": "uncommon",
+      "type": "attack",
+      "school": "creation",
+      "cost": [1, 1],
+      "target": "enemy",
+      "values": {
+        "damage": [8, 10, 12, 14],
+        "bonusIfToken": [4, 4]
+      }
+    },
+    {
+      "id": "yami.card.water_screen",
+      "name": "水幕",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "creation",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "block": [7, 10],
+        "token": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.taiyaki",
+      "name": "鲷鱼烧",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "mechanics": ["exhaust"],
+      "values": {
+        "heal": [5, 8],
+        "darkness": [-2, -3]
+      }
+    },
+    {
+      "id": "yami.card.sink",
+      "name": "沉沦",
+      "rarity": "uncommon",
+      "type": "power",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "turnEndDarkness": [1, 1],
+        "drawIfHighDarkness": [0, 1]
+      }
+    },
+    {
+      "id": "yami.card.charge",
+      "name": "蓄力",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "darkness": [3, 4],
+        "nextAttackBonus": [5, 5]
+      }
+    },
+    {
+      "id": "yami.card.devour",
+      "name": "吞噬",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "exhaustCards": [1, 1],
+        "darkness": [2, 3],
+        "draw": [2, 2]
+      }
+    },
+    {
+      "id": "yami.card.suppress",
+      "name": "抑制",
+      "rarity": "uncommon",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "darkness": [-4, -5],
+        "block": [8, 8],
+        "drawIfLowDarkness": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.omen",
+      "name": "觉醒预兆",
+      "rarity": "uncommon",
+      "type": "power",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "values": {
+        "drawOnHighDarkness": [1, 2]
+      }
+    },
+
+    {
+      "id": "yami.card.thousand_blades",
+      "name": "千刃",
+      "rarity": "rare",
+      "type": "attack",
+      "school": "blade",
+      "cost": [3, 3],
+      "target": "random",
+      "mechanics": ["noStrength"],
+      "values": {
+        "damagePerDarkness": ["3×黑暗", "4×黑暗", "4×黑暗", "5×黑暗"],
+        "hitsPerDarkness": [1, 1, 1, 1]
+      }
+    },
+    {
+      "id": "yami.card.starfall",
+      "name": "断星",
+      "rarity": "rare",
+      "type": "attack",
+      "school": "blade",
+      "cost": [3, 3],
+      "target": "enemy",
+      "values": {
+        "damage": [20, 24, 30, 34],
+        "threshold": [0.5, 0.5, 0.5, 0.5],
+        "executeDamage": [38, 44, 44, 48]
+      }
+    },
+    {
+      "id": "yami.card.power_surge",
+      "name": "战力质变",
+      "rarity": "rare",
+      "type": "attack",
+      "school": "blade",
+      "cost": [3, 3],
+      "target": "enemy",
+      "mechanics": ["zeroDarkness"],
+      "values": {
+        "damagePerDarkness": ["3×黑暗", "4×黑暗"],
+        "flatBonus": [0, 0, 4, 4]
+      }
+    },
+    {
+      "id": "yami.card.wormhole_master",
+      "name": "虫洞大师",
+      "rarity": "rare",
+      "type": "power",
+      "school": "space",
+      "cost": [2, 2],
+      "target": "self",
+      "mechanics": ["transferOnHit"],
+      "values": {
+        "transferHits": [2, 3],
+        "reducePercent": [30, 30]
+      }
+    },
+    {
+      "id": "yami.card.space_fold",
+      "name": "空间折叠",
+      "rarity": "rare",
+      "type": "skill",
+      "school": "space",
+      "cost": [2, 2],
+      "target": "self",
+      "mechanics": ["aoeThisTurn"],
+      "values": {
+        "draw": [0, 1]
+      }
+    },
+    {
+      "id": "yami.card.planetary_defense",
+      "name": "星球级防御",
+      "rarity": "rare",
+      "type": "skill",
+      "school": "space",
+      "cost": [2, 2],
+      "target": "self",
+      "values": {
+        "block": [18, 22],
+        "flight": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.space_dominion",
+      "name": "空间主宰",
+      "rarity": "rare",
+      "type": "power",
+      "school": "space",
+      "cost": [3, 3],
+      "target": "self",
+      "mechanics": ["aoeFirstAttack"],
+      "values": {
+        "draw": [0, 1]
+      }
+    },
+    {
+      "id": "yami.card.void_step",
+      "name": "虚空步",
+      "rarity": "rare",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "self",
+      "mechanics": ["exhaust"],
+      "values": {
+        "flight": [2, 2],
+        "draw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.giant",
+      "name": "巨人",
+      "rarity": "rare",
+      "type": "power",
+      "school": "creation",
+      "cost": [3, 3],
+      "target": "self",
+      "values": {
+        "turnEndAoe": [8, 10],
+        "summonTurns": [2, 2]
+      }
+    },
+    {
+      "id": "yami.card.creator",
+      "name": "造物主",
+      "rarity": "rare",
+      "type": "power",
+      "school": "creation",
+      "cost": [3, 3],
+      "target": "self",
+      "values": {
+        "turnEndAoe": [6, 8],
+        "requiresTokenThisTurn": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.giant_king",
+      "name": "巨人王",
+      "rarity": "rare",
+      "type": "power",
+      "school": "creation",
+      "cost": [3, 3],
+      "target": "self",
+      "values": {
+        "turnEndAoe": [6, 8],
+        "bonusPerToken": [2, 2],
+        "maxBonus": [6, 6],
+        "summonTurns": [2, 2]
+      }
+    },
+    {
+      "id": "yami.card.golden_darkness",
+      "name": "黄金之闇",
+      "rarity": "rare",
+      "type": "power",
+      "school": "dark",
+      "cost": [2, 2],
+      "target": "self",
+      "mechanics": ["deployedOnly", "firstExitNoExhaust"],
+      "values": {
+        "weaponBonusInDarkfall": [2, 3]
+      }
+    },
+    {
+      "id": "yami.card.darkfall_end",
+      "name": "暗堕·终",
+      "rarity": "rare",
+      "type": "attack",
+      "school": "dark",
+      "cost": [2, 2],
+      "target": "enemy",
+      "mechanics": ["needsDarkfall", "exitsDarkfall"],
+      "values": {
+        "damagePerDarkness": ["3×黑暗", "4×黑暗"]
+      }
+    },
+    {
+      "id": "yami.card.abyss_core",
+      "name": "深渊之核",
+      "rarity": "rare",
+      "type": "power",
+      "school": "dark",
+      "cost": [2, 1],
+      "target": "self",
+      "mechanics": ["deployedOnly"],
+      "values": {
+        "decay": [2, 2]
+      }
+    },
+    {
+      "id": "yami.card.self",
+      "name": "自我",
+      "rarity": "rare",
+      "type": "power",
+      "school": "dark",
+      "cost": [1, 0],
+      "target": "self",
+      "values": {
+        "drawOnDarknessDown": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.dual_persona",
+      "name": "双重人格",
+      "rarity": "rare",
+      "type": "power",
+      "school": "dark",
+      "cost": [2, 2],
+      "target": "self",
+      "values": {
+        "drawOnExit": [3, 4],
+        "healOnFirstExit": [5, 5]
+      }
+    },
+    {
+      "id": "yami.card.awakening",
+      "name": "觉醒",
+      "rarity": "rare",
+      "type": "skill",
+      "school": "dark",
+      "cost": [2, 2],
+      "target": "all",
+      "mechanics": ["requiresDarkness6", "setsDarkness10"],
+      "values": {
+        "damage": [8, 10]
+      }
+    },
+
+    {
+      "id": "yami.token.water_blade",
+      "name": "水刃",
+      "rarity": "token",
+      "type": "attack",
+      "school": "creation",
+      "cost": [0, 0],
+      "target": "enemy",
+      "mechanics": ["exhaust", "noUpgrade"],
+      "upgradeable": false,
+      "values": {
+        "damage": [5]
+      }
+    },
+
+    {
+      "id": "yami.card.fresh_taiyaki",
+      "name": "刚出炉的鲷鱼烧",
+      "rarity": "event",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "event": "yami.event.taiyaki_stall",
+      "mechanics": ["exhaust"],
+      "values": {
+        "heal": [8, 12],
+        "darkness": [-3, -4]
+      }
+    },
+    {
+      "id": "yami.card.abyss_contract",
+      "name": "深渊契约",
+      "rarity": "event",
+      "type": "power",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "event": "yami.event.golden_darkness_mirror",
+      "mechanics": ["deployedOnly"],
+      "values": {
+        "weaponBonusInDarkfall": [3, 4],
+        "loseEnergyOnEntry": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.self_discipline",
+      "name": "自制心",
+      "rarity": "event",
+      "type": "power",
+      "school": "dark",
+      "cost": [0, 0],
+      "target": "self",
+      "event": "yami.event.golden_darkness_mirror",
+      "values": {
+        "drawOnDarknessDown": [1, 1],
+        "extraDarknessDown": [0, 1]
+      }
+    },
+    {
+      "id": "yami.card.wormhole_generator",
+      "name": "虫洞发生器",
+      "rarity": "event",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 1],
+      "target": "self",
+      "event": "yami.event.lunatique_wreck",
+      "mechanics": ["ignoreBlockThisTurn"],
+      "upgradeable": false,
+      "values": {
+        "duration": [1]
+      }
+    },
+    {
+      "id": "yami.card.curvature_wreck",
+      "name": "曲率残骸",
+      "rarity": "event",
+      "type": "skill",
+      "school": "space",
+      "cost": [0, 0],
+      "target": "self",
+      "event": "yami.event.lunatique_wreck",
+      "values": {
+        "draw": [2, 3],
+        "discard": [2, 2]
+      }
+    },
+    {
+      "id": "yami.card.star_chart",
+      "name": "星图",
+      "rarity": "event",
+      "type": "skill",
+      "school": "space",
+      "cost": [1, 0],
+      "target": "self",
+      "event": "yami.event.lunatique_wreck",
+      "values": {
+        "retrieve": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.friend_lunch",
+      "name": "朋友的便当",
+      "rarity": "event",
+      "type": "skill",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "event": "yami.event.school_festival",
+      "mechanics": ["exhaust"],
+      "values": {
+        "heal": [8, 10],
+        "darkness": [-2, -3]
+      }
+    },
+    {
+      "id": "yami.card.festival_photo",
+      "name": "学园祭照片",
+      "rarity": "event",
+      "type": "skill",
+      "school": "dark",
+      "cost": [0, 0],
+      "target": "self",
+      "event": "yami.event.school_festival",
+      "mechanics": ["human"],
+      "values": {
+        "draw": [1, 2],
+        "humanDraw": [1, 1]
+      }
+    },
+    {
+      "id": "yami.card.nano_proliferation",
+      "name": "纳米增殖",
+      "rarity": "event",
+      "type": "power",
+      "school": "dark",
+      "cost": [1, 1],
+      "target": "self",
+      "event": "yami.event.nano_lab",
+      "values": {
+        "turnEndDarkness": [1, 1],
+        "turnStartDarkness": [0, 1]
+      }
+    },
+    {
+      "id": "yami.card.self_copy",
+      "name": "自我复制",
+      "rarity": "event",
+      "type": "skill",
+      "school": "dark",
+      "cost": [2, 2],
+      "target": "self",
+      "event": "yami.event.nano_lab",
+      "values": {
+        "copyAttack": [1, 2]
+      }
+    },
+
+    {
+      "id": "yami.curse.berserk_mark",
+      "name": "暴走印记",
+      "rarity": "curse",
+      "type": "curse",
+      "school": "curse",
+      "cost": [0, 0],
+      "target": "none",
+      "mechanics": ["unplayable"],
+      "values": {
+        "turnEndDarknessIfInHand": [1, 1]
+      }
+    },
+    {
+      "id": "yami.curse.void",
+      "name": "虚空",
+      "rarity": "curse",
+      "type": "curse",
+      "school": "curse",
+      "cost": [0, 0],
+      "target": "none",
+      "mechanics": ["unplayable"],
+      "values": {
+        "turnStartDrawIfInHand": [-1, -1]
+      }
+    }
+  ]
+}

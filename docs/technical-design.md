@@ -185,6 +185,11 @@ YamiMod/
 │  ├─ development.example.json
 │  └─ test-presets.json
 │
+├─ content/
+│  ├─ cards.json
+│  ├─ relics.json
+│  └─ README.md
+│
 ├─ docs/
 │  ├─ character-design-v0.4.md
 │  ├─ design-log.md
