@@ -4,6 +4,8 @@
 >
 > 项目代号：**YamiMod**（仓库、程序集、内容 ID 前缀统一使用）。
 >
+> 仓库：<https://github.com/Bunny-Shark/YamiMod>
+>
 > 当前阶段：**设计冻结，技术架构待接入验证，代码未开始。**
 
 ---
