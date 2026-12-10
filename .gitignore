@@ -1,0 +1,40 @@
+# ── 构建输出 ──
+artifacts/
+bin/
+obj/
+build/out/
+packaging/out/
+.godot/
+
+# ── 本地配置（含游戏安装路径，禁止入库）──
+config/development.json
+config/*.local.json
+
+# ── 游戏程序集与运行资源（禁止入库 / 禁止分发）──
+*.dll
+*.pdb
+sts2.dll
+GodotSharp.dll
+0Harmony.dll
+
+# ── 导出产物 ──
+*.zip
+*.nupkg
+
+# ── IDE / 编辑器 ──
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+
+# ── 日志与临时文件 ──
+*.log
+logs/
+tmp/
+
+# ── 系统 ──
+Thumbs.db
+Desktop.ini
+.DS_Store
