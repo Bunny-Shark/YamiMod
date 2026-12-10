@@ -1,0 +1,7 @@
+{
+  "$schemaVersion": 1,
+  "$comment": "本地开发配置，不提交仓库（见 .gitignore）。游戏程序集路径只在本文件维护。",
+  "gameInstallPath": "YOUR_LOCAL_GAME_PATH",
+  "gameDataPath": "YOUR_LOCAL_GAME_DATA_PATH",
+  "modOutputPath": "YOUR_LOCAL_MOD_PATH"
+}

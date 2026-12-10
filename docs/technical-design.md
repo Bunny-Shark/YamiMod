@@ -292,7 +292,11 @@ YamiMod.Core/
 │  ├─ ExhaustionRules.cs
 │  ├─ DebuffTransferRules.cs
 │  ├─ SummonRules.cs
-│  └─ DamageRules.cs
+│  ├─ DamageRules.cs
+│  ├─ CardEffectRunner.cs
+│  ├─ TargetSelection.cs
+│  ├─ EntryAmbushRules.cs
+│  └─ SummonDamageRules.cs
 │
 ├─ Commands/
 │  ├─ ChangeDarknessCommand.cs
@@ -308,8 +312,11 @@ YamiMod.Core/
 │  └─ FlightConsumedEvent.cs
 │
 ├─ Models/
+│  ├─ CardDefinition.cs
+│  ├─ CardEffect.cs
 │  ├─ CardPlayContext.cs
 │  ├─ CardPlayPlan.cs
+│  ├─ CardPlayEnvironment.cs
 │  ├─ DamageContext.cs
 │  ├─ DamageDecision.cs
 │  └─ RuleSource.cs

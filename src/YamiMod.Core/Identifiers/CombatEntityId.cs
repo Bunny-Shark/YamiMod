@@ -5,6 +5,9 @@ namespace YamiMod.Core.Identifiers;
 /// </summary>
 public readonly record struct CombatEntityId(int Value) : IComparable<CombatEntityId>
 {
+    /// <summary>玩家自身的固定实体 ID。</summary>
+    public static readonly CombatEntityId Player = new(0);
+
     public int CompareTo(CombatEntityId other) => Value.CompareTo(other.Value);
 
     public override string ToString() => $"entity-{Value}";
