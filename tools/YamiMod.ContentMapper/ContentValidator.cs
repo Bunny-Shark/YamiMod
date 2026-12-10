@@ -68,11 +68,15 @@ public static class ContentValidator
                 errors.Add($"Target set card missing: {id}");
                 continue;
             }
+        }
 
+        // 严格覆盖：任何一张卡都不允许存在未映射字段。
+        foreach (var card in cards)
+        {
             var unsupported = FindUnsupported(card);
             if (unsupported.Count > 0)
             {
-                errors.Add($"{id} has unmapped fields: {string.Join(", ", unsupported)}");
+                errors.Add($"{card.Id} has unmapped fields: {string.Join(", ", unsupported)}");
             }
         }
 

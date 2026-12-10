@@ -175,6 +175,111 @@ public sealed class CardMapper
                 case "humanDraw":
                     actions.Add(new EffectAction(EffectKind.HumanDraw, element.GetInt32()));
                     break;
+                case "blockPerAttack":
+                    actions.Add(new EffectAction(EffectKind.BlockPerAttack, element.GetInt32()));
+                    break;
+                case "blockPerDarkness":
+                    var blockBonus = GetInt(values, "blockBonus", index) ?? 0;
+                    actions.Add(new EffectAction(EffectKind.BlockPerDarkness, element.GetInt32(), blockBonus.ToString()));
+                    break;
+                case "blockBonus":
+                    break;
+                case "bonusLowDarkness":
+                    actions.Add(new EffectAction(EffectKind.BonusLowDarkness, element.GetInt32()));
+                    break;
+                case "bonusVsBlock":
+                    actions.Add(new EffectAction(EffectKind.BonusVsBlock, element.GetInt32()));
+                    break;
+                case "bonusPerVulnerable":
+                    actions.Add(new EffectAction(EffectKind.BonusPerVulnerable, element.GetInt32()));
+                    break;
+                case "bonusIfFlight":
+                    actions.Add(new EffectAction(EffectKind.BonusIfFlight, element.GetInt32()));
+                    break;
+                case "maxBlock":
+                    var damagePerBlock = GetInt(values, "damagePerBlock", index) ?? 0;
+                    actions.Add(new EffectAction(EffectKind.BlockTrade, element.GetInt32(), damagePerBlock.ToString()));
+                    break;
+                case "damagePerBlock":
+                    break;
+                case "nextAttackBonus":
+                    actions.Add(new EffectAction(EffectKind.NextAttackBonus, element.GetInt32()));
+                    break;
+                case "hitsIfFlight":
+                    actions.Add(new EffectAction(EffectKind.HitsIfFlight, element.GetInt32()));
+                    break;
+                case "damageNoFlight":
+                    actions.Add(new EffectAction(EffectKind.DamageNoFlight, element.GetInt32()));
+                    break;
+                case "flightCost":
+                    actions.Add(new EffectAction(EffectKind.FlightCost, element.GetInt32()));
+                    break;
+                case "drawOnLowHp":
+                    actions.Add(new EffectAction(EffectKind.DrawOnLowHp, element.GetInt32()));
+                    break;
+                case "drawIfBlock":
+                    actions.Add(new EffectAction(EffectKind.DrawIfBlock, element.GetInt32()));
+                    break;
+                case "drawIfHighDarkness":
+                    actions.Add(new EffectAction(EffectKind.DrawIfHighDarkness, element.GetInt32()));
+                    break;
+                case "drawIfLowDarkness":
+                    actions.Add(new EffectAction(EffectKind.DrawIfLowDarkness, element.GetInt32()));
+                    break;
+                case "drawOnHighDarkness":
+                    actions.Add(new EffectAction(EffectKind.DrawOnHighDarkness, element.GetInt32()));
+                    break;
+                case "drawOnExit":
+                    actions.Add(new EffectAction(EffectKind.DrawOnExit, element.GetInt32()));
+                    break;
+                case "healOnFirstExit":
+                    actions.Add(new EffectAction(EffectKind.HealOnFirstExit, element.GetInt32()));
+                    break;
+                case "energyOnKill":
+                    actions.Add(new EffectAction(EffectKind.EnergyOnKill, element.GetInt32()));
+                    break;
+                case "extraDarknessDown":
+                    actions.Add(new EffectAction(EffectKind.ExtraDarknessDown, element.GetInt32()));
+                    break;
+                case "loseEnergyOnEntry":
+                    actions.Add(new EffectAction(EffectKind.LoseEnergyOnEntry, element.GetInt32()));
+                    break;
+                case "copyAttack":
+                    actions.Add(new EffectAction(EffectKind.CopyAttack, element.GetInt32()));
+                    break;
+                case "duration":
+                    actions.Add(new EffectAction(EffectKind.Duration, element.GetInt32()));
+                    break;
+                case "turnEndDarkness":
+                    actions.Add(new EffectAction(EffectKind.TurnEndDarkness, element.GetInt32()));
+                    break;
+                case "turnStartDarkness":
+                    actions.Add(new EffectAction(EffectKind.TurnStartDarkness, element.GetInt32()));
+                    break;
+                case "turnEndDarknessIfInHand":
+                    actions.Add(new EffectAction(EffectKind.TurnEndDarknessIfInHand, element.GetInt32()));
+                    break;
+                case "turnStartDrawIfInHand":
+                    actions.Add(new EffectAction(EffectKind.TurnStartDrawIfInHand, element.GetInt32()));
+                    break;
+                case "transferDebuffs":
+                    actions.Add(new EffectAction(EffectKind.TransferDebuffs, element.GetInt32()));
+                    break;
+                case "transferHits":
+                    actions.Add(new EffectAction(EffectKind.TransferHits, element.GetInt32()));
+                    break;
+                case "reducePercent":
+                    actions.Add(new EffectAction(EffectKind.ReducePercent, element.GetInt32()));
+                    break;
+                case "weaponBonus":
+                    actions.Add(new EffectAction(EffectKind.WeaponBonus, element.GetInt32()));
+                    break;
+                case "bonusPerToken":
+                    actions.Add(new EffectAction(EffectKind.BonusPerToken, element.GetInt32()));
+                    break;
+                case "maxBonus":
+                    actions.Add(new EffectAction(EffectKind.MaxBonus, element.GetInt32()));
+                    break;
                 default:
                     actions.Add(Unsupported(prop.Name));
                     break;

@@ -248,12 +248,64 @@ public sealed class CardEffectRunner
                     _trace.Add("requires token this turn");
                     break;
 
+                case EffectKind.BlockPerAttack:
+                    var blockFromAttacks = state.Turn.AttacksPlayed * action.Amount;
+                    environment.AddBlock(blockFromAttacks);
+                    _trace.Add($"block per attack {action.Amount} -> +{blockFromAttacks}");
+                    break;
+
+                case EffectKind.BlockPerDarkness:
+                    var flatBonus = int.TryParse(action.Detail, out var parsedBonus) ? parsedBonus : 0;
+                    var blockFromDarkness = state.Darkness * action.Amount + flatBonus;
+                    environment.AddBlock(blockFromDarkness);
+                    _trace.Add($"block per darkness {action.Amount} +{flatBonus} -> +{blockFromDarkness}");
+                    break;
+
+                case EffectKind.BonusLowDarkness:
+                    if (DarknessRules.IsHumanForm(state))
+                    {
+                        environment.AddBlock(action.Amount);
+                        _trace.Add($"low darkness block +{action.Amount}");
+                    }
+                    else
+                    {
+                        _trace.Add("low darkness block skipped");
+                    }
+
+                    break;
+
+                case EffectKind.DrawIfHighDarkness:
+                    if (state.Darkness >= 8)
+                    {
+                        environment.AddDraw(action.Amount);
+                        _trace.Add($"draw if high darkness +{action.Amount}");
+                    }
+                    else
+                    {
+                        _trace.Add("draw if high darkness skipped");
+                    }
+
+                    break;
+
+                case EffectKind.DrawIfLowDarkness:
+                    if (DarknessRules.IsHumanForm(state))
+                    {
+                        environment.AddDraw(action.Amount);
+                        _trace.Add($"draw if low darkness +{action.Amount}");
+                    }
+                    else
+                    {
+                        _trace.Add("draw if low darkness skipped");
+                    }
+
+                    break;
+
                 case EffectKind.Unsupported:
                     _trace.Add($"unsupported field: {action.Detail}");
                     break;
 
                 default:
-                    _trace.Add($"unhandled {action.Kind}");
+                    _trace.Add($"integration action: {action.Kind} {action.Amount} {action.Detail}");
                     break;
             }
         }

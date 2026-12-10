@@ -59,6 +59,10 @@
 
 ### 3.2 数值键
 
+映射器要求**每一个键都有对应的 `EffectKind`**，出现未知键会直接判为映射失败（`ContentValidator` 会报 `unmapped fields`）。
+
+**直接效果**
+
 | 键 | 含义 |
 |---|---|
 | `damage` | 单段伤害 |
@@ -70,11 +74,43 @@
 | `flight` / `flightCost` | 飞行获得 / 消耗 |
 | `vulnerable` / `weak` / `strength` | 状态层数 / 力量 |
 | `heal` / `energy` | 回复 / 能量 |
-| `token` | 生成「水刃」token 数 |
-| `threshold` / `executeDamage` | 处决阈值 / 达阈值后的伤害 |
-| `summonDamage` / `summonTurns` / `turnEndAoe` | 召唤物 |
-| `weaponBonus` / `weaponBonusInDarkfall` | 武装加成（普通 / 暗堕） |
+| `token` / `retrieve` / `exhaustCards` | 生成水刃 / 检索 / 消耗手牌 |
+| `summonDamage` / `summonTurns` | 召唤物伤害与持续 |
+| `turnEndAoe` | 回合结束全体伤害 |
+
+**条件与加成**
+
+| 键 | 含义 |
+|---|---|
+| `bonusPerAttack` / `bonusCap` | 每打出攻击牌递增 / 上限 |
+| `bonusIfToken` / `bonusPerToken` / `maxBonus` | 本回合打过 token 的加成 / 每张 token / 上限 |
+| `bonusIfFlight` / `hitsIfFlight` / `damageNoFlight` | 有飞行的加成 / 段数 / 无飞行伤害 |
+| `bonusVsBlock` / `bonusPerVulnerable` | 目标有格挡 / 每层易伤 |
+| `bonusLowDarkness` / `drawIfLowDarkness` | 黑暗 ≤3 时的格挡 / 抽牌 |
+| `drawIfHighDarkness` / `drawOnHighDarkness` | 黑暗 ≥8 时的抽牌 |
+| `drawIfBlock` / `drawOnLowHp` | 目标有格挡 / 目标残血时抽牌 |
+| `blockPerAttack` / `blockPerDarkness` / `blockBonus` | 动态格挡 |
+| `maxBlock` / `damagePerBlock` | 消耗格挡换伤害 |
+| `threshold` / `executeDamage` | 处决阈值 / 达阈值伤害 |
+| `nextAttackBonus` | 本回合下一张攻击牌加成 |
+| `humanDraw` | 「人形：」额外抽牌 |
+
+**状态与持续**
+
+| 键 | 含义 |
+|---|---|
+| `weaponBonus` / `weaponBonusInDarkfall` | 已部署时的武装加成（普通 / 暗堕） |
 | `decay` | 暗堕每回合衰减量 |
+| `drawOnDarknessDown` / `extraDarknessDown` | 黑暗下降时抽牌 / 额外降低 |
+| `drawOnExit` / `healOnFirstExit` | 退出暗堕时抽牌 / 首次回复 |
+| `energyOnKill` / `loseEnergyOnEntry` | 击杀回能 / 入场失去能量 |
+| `turnEndDarkness` / `turnStartDarkness` | 回合结束 / 开始黑暗 |
+| `turnEndDarknessIfInHand` / `turnStartDrawIfInHand` | 诅咒在手牌时的触发 |
+| `transferDebuffs` / `transferHits` / `reducePercent` | 虫洞 / 虫洞大师 |
+| `copyAttack` / `duration` | 复制攻击牌 / 持续回合 |
+| `requiresTokenThisTurn` | 本回合需打出过 token |
+
+> 条件类键在 Core 中会生成对应动作并写入轨迹；真正判定目标与状态由适配层完成（例如 `bonusVsBlock` 需要目标格挡快照）。
 
 > 新增键必须同时补进本文件 §3.2 的词表，否则其他工具无法解释该字段。
 
@@ -128,5 +164,12 @@ pwsh -File build/validate-content.ps1
 - 四列长度合法，四列只出现在攻击牌上；
 - 8.6 测试表的 12 张牌数值与 JSON 一致；
 - 事件卡必须挂到合法事件 ID。
+
+映射器另外做一次更严格的检查（`dotnet run --project tools/YamiMod.ContentMapper`）：
+
+- 88 张卡全部映射成功；
+- 每个数值键都有对应 `EffectKind`，**任何卡都不允许出现未映射字段**；
+- 8.6 数值向量逐个比对；
+- 起始牌组与四闭环的 25 张目标卡必须存在。
 
 任一失败退出码为 1，可直接接进构建流程。
