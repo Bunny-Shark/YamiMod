@@ -45,6 +45,15 @@ if (-not (Test-Path -LiteralPath $manifest)) {
 }
 Copy-Item -LiteralPath $manifest -Destination (Join-Path $OutputPath "YamiMod.json")
 
+# Generated art (dev assets). Kept outside the repository; package if present.
+$artDir = Join-Path $root "art/generated"
+if (Test-Path -LiteralPath $artDir) {
+    $destArt = Join-Path $OutputPath "art"
+    New-Item -ItemType Directory -Path $destArt -Force | Out-Null
+    Copy-Item -Path (Join-Path $artDir "*") -Destination $destArt -Recurse -Force
+    Write-Host "Included generated art"
+}
+
 # Optional pck. Phase one ships without assets, so hasPck stays false.
 $pckPath = Join-Path $root "artifacts/pck/YamiMod.pck"
 if (Test-Path -LiteralPath $pckPath) {

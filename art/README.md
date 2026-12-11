@@ -48,3 +48,38 @@ generated/character/yamimod-character_select_icon.png
 ## 密钥
 
 `art/.env` 已经被 `.gitignore` 忽略。不要提交它，也不要把 key 发到聊天里。
+
+## 当前生成进度（2026-12-12）
+
+| 类别 | 已生成 | 备注 |
+|---|---|---|
+| 卡图 | 88 / 88 | 75 主卡池 + token + 10 事件卡 + 2 诅咒，已全部接入游戏 |
+| Power 图标 | 4 / 7 | 黑暗、暗堕、飞行、自我；缺深渊之核、黄金之闇、造物主 |
+| 遗物图标 | 1 / 14 | 限制器耳饰；其余待生成 |
+| 事件立绘 | 0 / 5 | 待生成 |
+| 角色 | 选择图标 1 | 顶栏图标/锁定版/背景/地图标记待生成 |
+| 选择卡图标 | 0 / 2 | 可选，力量/格挡可复用通用图标 |
+
+当前 API 额度已耗尽：
+
+```text
+token remain quota: 0.005000, need quota: 0.045000
+```
+
+请给 `art/.env` 换一个有余量的 key，或给当前 key 充值。然后继续运行：
+
+```bash
+python art/generate_art.py --powers  --workers 1
+python art/generate_art.py --relics  --workers 1
+python art/generate_art.py --events  --workers 1
+python art/generate_art.py --character
+```
+
+脚本会自动跳过已存在的文件。
+
+## 已接入的加载方式
+
+- 卡图：`YamiCardModel.CustomPortrait` 直接从 `mods/YamiMod/art/cards/<entry>.png` 读盘。
+- Power / 遗物 / 角色顶栏 / 事件立绘：`CustomArtPatch` 用 `Image.LoadFromFile` + `ImageTexture` 覆盖图标。
+- `build/package.ps1` 会把 `art/generated` 一起复制进 mod 包。
+

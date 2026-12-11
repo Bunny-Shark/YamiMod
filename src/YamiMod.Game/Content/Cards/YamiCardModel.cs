@@ -1,5 +1,6 @@
 using System.Text;
 using BaseLib.Abstracts;
+using Godot;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -34,6 +35,40 @@ public abstract class YamiCardModel : CustomCardModel
         TargetType target)
         : base(baseCost, type, rarity, target, showInCardLibrary: true, autoAdd: true)
     {
+    }
+
+    private static readonly Dictionary<string, Texture2D> PortraitCache = new();
+
+    /// <summary>
+    /// 卡图：优先从 mod 目录 art/cards 读取生成的 PNG；
+    /// 没有对应文件时返回 null，交给 BaseLib/游戏走原来的图集兜底。
+    /// </summary>
+    public override Texture2D? CustomPortrait
+    {
+        get
+        {
+            var entry = Id.Entry.ToLowerInvariant();
+            var path = Path.Combine(ModEntry.ModDirectory, "art", "cards", $"{entry}.png");
+            if (!File.Exists(path))
+            {
+                return null;
+            }
+
+            if (PortraitCache.TryGetValue(path, out var cached))
+            {
+                return cached;
+            }
+
+            var image = Image.LoadFromFile(path);
+            if (image is null)
+            {
+                return null;
+            }
+
+            var texture = ImageTexture.CreateFromImage(image);
+            PortraitCache[path] = texture;
+            return texture;
+        }
     }
 
     /// <summary>卡名。</summary>

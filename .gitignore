@@ -47,3 +47,7 @@ art/references/*
 art/generated/*
 !art/generated/README.md
 
+# ── Python 缓存 ──
+__pycache__/
+*.pyc
+
