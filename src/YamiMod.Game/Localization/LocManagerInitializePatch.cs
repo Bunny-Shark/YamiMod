@@ -215,6 +215,10 @@ public static class LocManagerInitializePatch
                 ["YAMIMOD-BERSERK_MARK_CARD.description"] = "不可打出。回合结束时若仍在手牌中，黑暗 +1。",
                 ["YAMIMOD-VOID_CARD.title"] = "虚空",
                 ["YAMIMOD-VOID_CARD.description"] = "不可打出。回合开始时若仍在手牌中，本回合抽牌 -1。",
+                ["YAMIMOD-CHOICE_STRENGTH_CARD.title"] = "力量",
+                ["YAMIMOD-CHOICE_STRENGTH_CARD.description"] = "获得 2 点力量（强化 3）。",
+                ["YAMIMOD-CHOICE_BLOCK_CARD.title"] = "格挡",
+                ["YAMIMOD-CHOICE_BLOCK_CARD.description"] = "获得 8 点格挡（强化 10）。",
             });
 
             Merge("relics", new Dictionary<string, string>(StringComparer.Ordinal)
