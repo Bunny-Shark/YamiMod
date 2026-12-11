@@ -69,4 +69,19 @@ public sealed class CombatTriggerState
     public int WormholeMasterCharges { get; internal set; }
 
     public int WormholeMasterReduce { get; internal set; }
+
+    /// <summary>深渊契约：已部署时暗堕攻击的额外武装加成（3 / 强化 4）。</summary>
+    public bool AbyssContractDeployed { get; internal set; }
+
+    public int AbyssContractBonus { get; internal set; }
+
+    /// <summary>自制心：已部署时黑暗因卡牌效果下降抽 1；强化触发时额外 -1。</summary>
+    public bool SelfDisciplineDeployed { get; internal set; }
+
+    public bool SelfDisciplineExtraDarkness { get; internal set; }
+
+    /// <summary>纳米增殖：回合结束黑暗 +1；强化回合开始额外 +1。</summary>
+    public bool NanoProliferationDeployed { get; internal set; }
+
+    public bool NanoProliferationStartBonus { get; internal set; }
 }

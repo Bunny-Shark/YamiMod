@@ -125,14 +125,18 @@ autopilot.txt: 1 / all-cards
 ```
 
 实测一局打出 **78 个不同卡牌 ID**，无 YamiMod 异常、无 `turn loop died`，
-推进到 Act 3。
+推进到 Act 3。事件卡与诅咒也加入同一冒烟牌组：
 
 ```text
 summon 38
 creator aoe 2
 wormhole master 6
+turn end darkness +1 -> 8     # 暴走印记 / 纳米增殖 / 沉沦
+void curse draw -1            # 虚空
 missing localization keys: 0
 ```
+
+已实现：75 张主卡池 + 水刃 token + 10 张事件卡 + 2 张诅咒。
 
 已知近似：
 

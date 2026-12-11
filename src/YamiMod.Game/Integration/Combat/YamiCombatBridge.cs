@@ -110,6 +110,15 @@ public static class YamiCombatBridge
         var state = YamiCombatStore.For(player);
         state.Turn.Reset();
 
+        if (state.Combat.NanoProliferationDeployed && state.Combat.NanoProliferationStartBonus)
+        {
+            DarknessRules.Change(state, 1, RuleSource.TurnStart());
+            await SyncPowers(choiceContext, player, state);
+            await TryEnterDarkfall(choiceContext, combatState, player, state);
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] nano proliferation start darkness {state.Darkness}", 1);
+        }
+
         await SyncPowers(choiceContext, player, state);
     }
 
@@ -153,11 +162,20 @@ public static class YamiCombatBridge
             MegaCrit.Sts2.Core.Logging.Log.Info(
                 $"[YamiMod] darkness {state.Darkness} (delta {darknessDelta}) after {card.Id}", 1);
 
-            // 自我：每回合第一次因卡牌效果降低黑暗时抽 1（角色设计 §3.4）。
-            if (change.Applied < 0 && state.Combat.SelfDeployed && !state.Turn.DarknessDownTriggered)
+            // 自我 / 自制心：每回合第一次因卡牌效果降低黑暗时抽 1（角色设计 §3.4）。
+            if (change.Applied < 0
+                && (state.Combat.SelfDeployed || state.Combat.SelfDisciplineDeployed)
+                && !state.Turn.DarknessDownTriggered)
             {
                 state.Turn.DarknessDownTriggered = true;
                 await CardPileCmd.Draw(choiceContext, 1, player);
+
+                if (state.Combat.SelfDisciplineDeployed && state.Combat.SelfDisciplineExtraDarkness)
+                {
+                    DarknessRules.Change(
+                        state, -1, RuleSource.Card(new ContentId(card.Id.ToString())));
+                    await SyncPowers(choiceContext, player, state);
+                }
             }
 
             await SyncPowers(choiceContext, player, state);
@@ -234,11 +252,28 @@ public static class YamiCombatBridge
                 $"[YamiMod] creator aoe {damage}", 1);
         }
 
-        // 第 3 步：沉沦等回合结束允许获得的黑暗，并检查入场。
+        // 第 3 步：回合结束允许获得的黑暗（暴走印记 / 纳米增殖 / 沉沦），并检查入场。
+        var pendingDarkness = 0;
+        if (player.PlayerCombatState?.Hand?.Cards?.Any(card => card is Content.Cards.BerserkMarkCard) == true)
+        {
+            pendingDarkness++;
+        }
+
+        if (state.Combat.NanoProliferationDeployed)
+        {
+            pendingDarkness++;
+        }
+
         if (state.Combat.SinkDeployed)
         {
-            DarknessRules.Change(state, 1, RuleSource.TurnEnd());
-            if (state.Combat.SinkDrawIfHigh && state.Darkness >= 8)
+            pendingDarkness++;
+        }
+
+        if (pendingDarkness > 0)
+        {
+            DarknessRules.Change(state, pendingDarkness, RuleSource.TurnEnd());
+
+            if (state.Combat.SinkDeployed && state.Combat.SinkDrawIfHigh && state.Darkness >= 8)
             {
                 await CardPileCmd.Draw(choiceContext, 1, player);
             }
@@ -247,7 +282,7 @@ public static class YamiCombatBridge
             await TryEnterDarkfall(choiceContext, combatState, player, state);
 
             MegaCrit.Sts2.Core.Logging.Log.Info(
-                $"[YamiMod] sink darkness {state.Darkness}", 1);
+                $"[YamiMod] turn end darkness +{pendingDarkness} -> {state.Darkness}", 1);
         }
 
         if (!state.IsDarkfall)
@@ -307,6 +342,13 @@ public static class YamiCombatBridge
         }
 
         DarkfallRules.Enter(state);
+
+        if (state.Combat.AbyssContractDeployed)
+        {
+            await PlayerCmd.LoseEnergy(1, player);
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] abyss contract lost 1 energy on entry", 1);
+        }
 
         MegaCrit.Sts2.Core.Logging.Log.Info(
             $"[YamiMod] entered darkfall (entry #{state.EntryCount}), ambush {DarkfallRules.EntryAmbushDamage}", 1);

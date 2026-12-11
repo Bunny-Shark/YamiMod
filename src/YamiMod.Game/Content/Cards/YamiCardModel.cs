@@ -71,6 +71,7 @@ public abstract class YamiCardModel : CustomCardModel
         if (state.IsDarkfall)
         {
             bonus += state.Combat.GoldenWeaponBonus;
+            bonus += state.Combat.AbyssContractBonus;
         }
 
         if (state.Turn.AttacksPlayed == 0)
@@ -122,20 +123,34 @@ public abstract class YamiCardModel : CustomCardModel
 
         MegaCrit.Sts2.Core.Logging.Log.Info(
             $"[{ModEntry.ModId}] attack {Id} base={baseDamage} bonus={bonus} hits={hits} " +
-            $"darkfall={state.IsDarkfall} hitAll={hitAll}",
+            $"darkfall={state.IsDarkfall} hitAll={hitAll} ignoreBlock={state.Turn.AttacksIgnoreBlock}",
             1);
 
-        if (hitAll)
+        var targets = hitAll
+            ? (CombatState?.HittableEnemies?.ToList() ?? new List<Creature>())
+            : new List<Creature> { target };
+
+        foreach (var enemy in targets)
         {
-            var enemies = CombatState?.HittableEnemies?.ToList() ?? new List<Creature>();
-            foreach (var enemy in enemies)
+            if (state.Turn.AttacksIgnoreBlock)
+            {
+                for (var hit = 0; hit < hits; hit++)
+                {
+                    var damage = baseDamage + (hit == 0 ? bonus : 0);
+                    await CreatureCmd.Damage(
+                        choiceContext,
+                        enemy,
+                        damage,
+                        ValueProp.Move | ValueProp.Unblockable,
+                        Owner.Creature,
+                        this,
+                        cardPlay);
+                }
+            }
+            else
             {
                 await AttackSingleAsync(choiceContext, cardPlay, enemy, baseDamage, hits, bonus);
             }
-        }
-        else
-        {
-            await AttackSingleAsync(choiceContext, cardPlay, target, baseDamage, hits, bonus);
         }
     }
 
@@ -309,6 +324,43 @@ public abstract class YamiCardModel : CustomCardModel
         {
             await CardPileCmd.Add(
                 card, PileType.Hand, CardPilePosition.Top, clonedBy: null, skipVisuals: false);
+        }
+    }
+
+    protected async Task RetrieveFromDrawAsync(PlayerChoiceContext choiceContext, int count)
+    {
+        var pile = Owner.PlayerCombatState?.DrawPile;
+        if (pile is null || pile.IsEmpty)
+        {
+            return;
+        }
+
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, count);
+        var selected = await CardSelectCmd.FromCombatPile(choiceContext, pile, Owner, prefs);
+
+        foreach (var card in selected)
+        {
+            await CardPileCmd.Add(
+                card, PileType.Hand, CardPilePosition.Top, clonedBy: null, skipVisuals: false);
+        }
+    }
+
+    /// <summary>复制手牌中的攻击牌，加入手牌。</summary>
+    protected async Task CopyAttackCardsAsync(PlayerChoiceContext choiceContext, int count)
+    {
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, count);
+        var selected = await CardSelectCmd.FromHand(
+            choiceContext,
+            Owner,
+            prefs,
+            card => card.Type == CardType.Attack && card != this,
+            this);
+
+        foreach (var card in selected)
+        {
+            var clone = card.CreateCloneForPlayer(Owner);
+            await CardPileCmd.AddGeneratedCardToCombat(
+                clone, PileType.Hand, Owner, CardPilePosition.Bottom);
         }
     }
 

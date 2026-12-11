@@ -17,6 +17,9 @@ public sealed class TurnTriggerState
     /// <summary>空间折叠：本回合所有攻击命中所有敌人。</summary>
     public bool AttacksHitAll { get; internal set; }
 
+    /// <summary>虫洞发生器：本回合所有攻击无视格挡。</summary>
+    public bool AttacksIgnoreBlock { get; internal set; }
+
     /// <summary>蓄力：本回合下一张攻击牌的额外武装加成。</summary>
     public int NextAttackBonus { get; internal set; }
 
@@ -39,6 +42,7 @@ public sealed class TurnTriggerState
         TokenPlayed = false;
         TokensPlayed = 0;
         AttacksHitAll = false;
+        AttacksIgnoreBlock = false;
         NextAttackBonus = 0;
         FirstAttackBonusUsed = false;
         FirstSkillDrawUsed = false;

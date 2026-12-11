@@ -46,5 +46,11 @@ public static class ResetCombatCommand
         state.Combat.DualPersonaHealUsed = false;
         state.Combat.WormholeMasterCharges = 0;
         state.Combat.WormholeMasterReduce = 0;
+        state.Combat.AbyssContractDeployed = false;
+        state.Combat.AbyssContractBonus = 0;
+        state.Combat.SelfDisciplineDeployed = false;
+        state.Combat.SelfDisciplineExtraDarkness = false;
+        state.Combat.NanoProliferationDeployed = false;
+        state.Combat.NanoProliferationStartBonus = false;
     }
 }

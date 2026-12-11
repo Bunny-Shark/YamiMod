@@ -50,9 +50,7 @@ public sealed class YamiCharacter : CharacterModel
                     }
 
                     if (card.Rarity is CardRarity.Token
-                        or CardRarity.Curse
                         or CardRarity.Status
-                        or CardRarity.Event
                         or CardRarity.Quest)
                     {
                         continue;

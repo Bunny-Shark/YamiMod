@@ -196,6 +196,15 @@ public static class ExhaustionDrawPatch
             Log.Info($"[{ModEntry.ModId}] bookmark draw +1", 1);
         }
 
+        // 虚空诅咒：回合开始时仍在手牌中，本回合抽牌 -1（每张）。
+        var voidCurses = player.PlayerCombatState?.Hand?.Cards?
+            .Count(card => card is Content.Cards.VoidCard) ?? 0;
+        if (voidCurses > 0)
+        {
+            __result = Math.Max(0, __result - voidCurses);
+            Log.Info($"[{ModEntry.ModId}] void curse draw -{voidCurses}", 1);
+        }
+
         if (!state.ExhaustionPending)
         {
             return;
