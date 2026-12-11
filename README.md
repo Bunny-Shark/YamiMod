@@ -66,6 +66,7 @@
 | [结算时序](./docs/rules-timing.md) | 回合队列、出牌步骤、入场/退出边界、快照规则 |
 | [伤害管线](./docs/damage-pipeline.md) | 力量/武装/易伤的计算顺序、飞行、转移、目标选择 |
 | [内容 ID](./docs/content-ids.md) | ID 语法、命名空间、本地化键、迁移规则 |
+| [联机设计](./docs/multiplayer.md) | 确定性同步、自定义状态的边界、P6 验证清单 |
 | [内容数据](./content/README.md) | 卡牌/遗物数值的单一来源与校验 |
 | [兼容信息](./docs/compatibility.md) | 实测环境、接入点、阶段一探针 P1–P6 |
 | [决策记录](./docs/decisions/0004-loader-and-entry.md) | ADR：加载器与入口方式（官方内置加载器 + 原生 API） |

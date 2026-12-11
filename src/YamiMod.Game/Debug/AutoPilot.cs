@@ -80,6 +80,14 @@ public static class AutoPilot
             return;
         }
 
+        // 联机保护：自动战斗只在单人运行。
+        // 联机是确定性同步，任何一侧额外出牌都会直接不同步。
+        if (combatState.Players.Count > 1)
+        {
+            Log.Info($"[{ModEntry.ModId}] autopilot skipped: multiplayer combat", 1);
+            return;
+        }
+
         try
         {
             // 等 UI 把牌发到手上。
