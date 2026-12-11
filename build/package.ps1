@@ -29,7 +29,8 @@ if (Test-Path -LiteralPath $OutputPath) {
 New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
 
 # Copy only our own assemblies. Game assemblies must never be packaged.
-$assemblies = @("YamiMod.dll", "YamiMod.Core.dll")
+# Core sources are compiled into YamiMod.dll, so YamiMod.Core.dll is not shipped.
+$assemblies = @("YamiMod.dll")
 foreach ($name in $assemblies) {
     $source = Join-Path $binDir $name
     if (-not (Test-Path -LiteralPath $source)) {

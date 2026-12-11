@@ -97,6 +97,9 @@
 | 能量图标 | `EnergyColorName` 是**角色名**（`ironclad`），不是颜色 | `red` / `purple` 都不存在 |
 | 卡框材质 | 路径由游戏拼 `materials/cards/frames/{name}_mat.tres` | 写全路径会拼两遍 |
 | 奖励生成 | 卡池必须同时有 Basic / Common / Uncommon / Rare | 只有 Basic → 战斗结束卡死 |
+| **程序集数量** | **Core 源码必须编进 mod 程序集**，不能发布 `YamiMod.Core.dll` | BaseLib 在 `ModelDb.InitIds` 后反射扫描字段，跨程序集会抛 `FileNotFoundException` 导致启动崩溃 |
+| Harmony 参数名 | Postfix 的参数名必须与目标方法**完全一致** | 名字不符抛 `Parameter "x" not found in method`，该补丁失效 |
+| 构建脚本编码 | `build/*.ps1` 必须**纯 ASCII** | PowerShell 5.1 按 ANSI 读取，中文注释会破坏解析且不报错 |
 
 > 六项全部通过后，把 ADR 0004 的状态改为**已验证**，并更新第 1、3 节。
 

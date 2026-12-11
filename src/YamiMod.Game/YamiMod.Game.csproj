@@ -14,8 +14,15 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
 
+  <!--
+    Core 源码直接编进本程序集，不引用 YamiMod.Core 项目。
+    原因（2026-12-11 实测）：BaseLib 在 ModelDb.InitIds 之后会反射扫描 mod 类型，
+    跨程序集字段会让它抛 FileNotFoundException: YamiMod.Core。
+    单程序集发布可以彻底避免这类解析问题。
+    规则核心仍保留独立项目供测试使用，源码通过链接复用。
+  -->
   <ItemGroup>
-    <ProjectReference Include="..\YamiMod.Core\YamiMod.Core.csproj" />
+    <Compile Include="..\YamiMod.Core\**\*.cs" Exclude="..\YamiMod.Core\bin\**;..\YamiMod.Core\obj\**" LinkBase="Core" />
   </ItemGroup>
 
   <!-- BaseLib：官方推荐的 mod 框架。运行时需要 mods/BaseLib 下的 dll + pck。 -->

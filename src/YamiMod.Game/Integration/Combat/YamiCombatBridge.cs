@@ -1,0 +1,161 @@
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
+using YamiMod.Core.Commands;
+using YamiMod.Core.Identifiers;
+using YamiMod.Core.Models;
+using YamiMod.Core.Rules;
+using YamiMod.Core.State;
+using YamiMod.Game.Content.Powers;
+
+namespace YamiMod.Game.Integration.Combat;
+
+/// <summary>
+/// Core 与游戏的桥。所有规则判定走 Core，结果同步到 Power 层。
+///
+/// 同步方向永远是 Core → Power，不能反过来读 Power 层数做规则计算，
+/// 否则会出现「Power 被其他 mod 改动，规则跟着漂移」的问题。
+/// </summary>
+public static class YamiCombatBridge
+{
+    /// <summary>战斗开始：黑暗归零，应用起始遗物加成。</summary>
+    public static void OnCombatStart(Player player)
+    {
+        var state = YamiCombatStore.For(player);
+        ResetCombatCommand.Execute(state);
+
+        // 限制器耳饰：战斗开始黑暗 +2（角色设计 §5）。
+        if (player.Relics.Any(r => r.Id.Entry.Contains("LIMITER_EARRINGS", StringComparison.OrdinalIgnoreCase)))
+        {
+            DarknessRules.Change(state, 2, RuleSource.CombatStart());
+        }
+    }
+
+    /// <summary>卡牌结算后：应用黑暗变化，检查入场。</summary>
+    public static async Task OnCardPlayed(
+        PlayerChoiceContext choiceContext,
+        ICombatState combatState,
+        Player player,
+        int darknessDelta,
+        CardModel source)
+    {
+        if (darknessDelta == 0)
+        {
+            return;
+        }
+
+        var state = YamiCombatStore.For(player);
+        DarknessRules.Change(state, darknessDelta, RuleSource.Card(new ContentId(source.Id.ToString())));
+
+        MegaCrit.Sts2.Core.Logging.Log.Info(
+            $"[YamiMod] darkness {state.Darkness} (delta {darknessDelta}) after {source.Id}", 1);
+
+        await SyncPowers(choiceContext, player, state);
+        await TryEnterDarkfall(choiceContext, combatState, player, state);
+    }
+
+    /// <summary>回合结束：暗堕衰减与退出（角色设计 §1.7）。</summary>
+    public static async Task OnTurnEnd(
+        PlayerChoiceContext choiceContext,
+        ICombatState combatState,
+        Player player)
+    {
+        var state = YamiCombatStore.For(player);
+        if (!state.IsDarkfall)
+        {
+            return;
+        }
+
+        var decay = DarkfallRules.DecayPerTurn(state);
+        DarknessRules.Change(state, -decay, RuleSource.TurnEnd());
+
+        MegaCrit.Sts2.Core.Logging.Log.Info($"[YamiMod] turn end decay {decay}, darkness {state.Darkness}", 1);
+
+        if (state.Darkness <= 0)
+        {
+            DarkfallRules.Exit(state);
+            await RemoveDarkfallPower(choiceContext, player);
+        }
+
+        await SyncPowers(choiceContext, player, state);
+    }
+
+    private static async Task TryEnterDarkfall(
+        PlayerChoiceContext choiceContext,
+        ICombatState combatState,
+        Player player,
+        YamiCombatState state)
+    {
+        if (!DarkfallRules.ShouldEnter(state))
+        {
+            return;
+        }
+
+        DarkfallRules.Enter(state);
+
+        MegaCrit.Sts2.Core.Logging.Log.Info(
+            $"[YamiMod] entered darkfall (entry #{state.EntryCount}), ambush {DarkfallRules.EntryAmbushDamage}", 1);
+
+        var target = combatState.HittableEnemies
+            .OrderBy(e => e.CurrentHp)
+            .ThenBy(e => e.CombatId)
+            .FirstOrDefault();
+
+        if (target is not null)
+        {
+            await CreatureCmd.Damage(
+                choiceContext,
+                target,
+                DarkfallRules.EntryAmbushDamage,
+                ValueProp.Unpowered,
+                player.Creature,
+                null,
+                null);
+        }
+
+        await PowerCmd.Apply(choiceContext, ModelDb.Power<DarkfallPower>(), player.Creature, 1, player.Creature, null, false);
+        await SyncPowers(choiceContext, player, state);
+    }
+
+    private static async Task RemoveDarkfallPower(PlayerChoiceContext choiceContext, Player player)
+    {
+        var existing = player.Creature.Powers.FirstOrDefault(p => p is DarkfallPower);
+        if (existing is not null)
+        {
+            await PowerCmd.Remove(existing);
+        }
+    }
+
+    /// <summary>把 Core 的黑暗值同步到可见 Power（只做镜像，不参与规则）。</summary>
+    private static async Task SyncPowers(
+        PlayerChoiceContext choiceContext,
+        Player player,
+        YamiCombatState state)
+    {
+        var creature = player.Creature;
+        var current = creature.Powers.OfType<DarknessPower>().FirstOrDefault();
+        var amount = state.Darkness;
+
+        if (amount <= 0)
+        {
+            if (current is not null)
+            {
+                await PowerCmd.Remove(current);
+            }
+
+            return;
+        }
+
+        if (current is null)
+        {
+            await PowerCmd.Apply(choiceContext, ModelDb.Power<DarknessPower>(), creature, amount, creature, null, false);
+        }
+        else
+        {
+            current.SetAmount(amount, true);
+        }
+    }
+}

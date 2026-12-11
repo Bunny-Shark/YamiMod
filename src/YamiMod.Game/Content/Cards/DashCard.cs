@@ -26,6 +26,9 @@ public sealed class DashCard : YamiCardModel
         new DamageVar(5, ValueProp.Move)
     };
 
+    /// <summary>黑暗 +2（角色设计 §3.2）。</summary>
+    public override int DarknessDelta => 2;
+
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1);
 
     protected override async Task OnPlay(

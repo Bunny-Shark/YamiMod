@@ -27,6 +27,9 @@ public sealed class SlashCard : YamiCardModel
         new DamageVar(6, ValueProp.Move)
     };
 
+    /// <summary>黑暗 +1（角色设计 §3.1）。</summary>
+    public override int DarknessDelta => 1;
+
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 
     protected override async Task OnPlay(

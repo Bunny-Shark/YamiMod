@@ -58,6 +58,14 @@ public static class LocManagerInitializePatch
                 ["YAMIMOD-LIMITER_EARRINGS.flavor"] = "收束力量的小小枷锁。"
             });
 
+            Merge("powers", new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["YAMIMOD-DARKNESS_POWER.title"] = "黑暗",
+                ["YAMIMOD-DARKNESS_POWER.description"] = "当前黑暗值。达到 10 时进入暗堕。",
+                ["YAMIMOD-DARKFALL_POWER.title"] = "暗堕",
+                ["YAMIMOD-DARKFALL_POWER.description"] = "攻击强化，技能凶器化。每回合结束黑暗 -3，降至 0 时退出。"
+            });
+
             Log.Info($"[{ModEntry.ModId}] localization injected after LocManager.Initialize", 1);
         }
         catch (Exception ex)
