@@ -74,8 +74,36 @@
 | P2 | `[ModInitializer]` 日志可见 | 模组目录、清单要求、加载顺序 | **通过** |
 | P3 | 占位角色可进入战斗 | 角色注册接口、必需字段 | **通过**：角色出现在选人界面，可选中并进入战斗 |
 | P4 | 1 张攻击 + 1 张技能正确结算 | 打牌、伤害、抽牌、费用四个落点 | **通过**：斩击/防御可正常打出，战斗与奖励流程完整 |
-| P5 | 黑暗值 / 暗堕标记可存取 | 自定义字段与原生 Power 的边界 | 待探针 |
+| P5 | 黑暗值 / 暗堕标记可存取 | 自定义字段与原生 Power 的边界 | **通过**：黑暗增减、满 10 入场 + 暗袭、回合结束衰减、凶器化全部实测（见下） |
 | P6 | 双人房间自定义状态一致 | 同步模型（确定性 / 权威端） | 待探针 |
+
+### P5 实测证据（2026-12-11）
+
+```text
+darkness 9 (delta 1) -> darkness 10
+entered darkfall (entry #1), ambush 10      # 入场 + 10 点暗袭
+turn end decay 3, darkness 7                # 回合结束衰减
+autopilot playing SLASH cost=1 energyAfter=2 # 能量正常扣减
+weaponize check DEFEND_CARD: type=Skill player=YamiCharacter darkfall=True
+weaponized DEFEND_CARD cost=1 damage=5       # 凶器化：3 + 1x2
+weaponized TRANSFORM_CARD cost=1 damage=5
+weaponized DEEP_BREATH_CARD cost=1 damage=5
+```
+
+自制（RESTRAINT_CARD）在暗堕中不触发凶器化，也不获得格挡，符合 §1.2。
+
+### 自动化测试设施（重要）
+
+游戏**自带 AutoSlayer**（`MegaCrit.Sts2.Core.AutoSlay`），能自主完成
+主菜单 → 选角色 → 地图 → 战斗 → 奖励 → 商店 → 事件的完整一局。
+命令行入口 `--autoslay` 被 release 条件挡住，但类是 public 的，
+可以从 mod 里直接 `new AutoSlayer().Start(seed, logFile)` 调用。
+
+配合本 mod 的 `Debug/AutoPilot`（自动出牌），测试可以完全无人值守：
+`build/play-test.ps1` 一条命令跑完并提供 PASS/FAIL。
+
+注意：直接启动 exe 需要游戏目录下有 `steam_appid.txt`（内容 `2868840`），
+否则 Steam 初始化失败。这是开发用文件，发布不包含。
 
 ### 探针期间确认的硬约束
 

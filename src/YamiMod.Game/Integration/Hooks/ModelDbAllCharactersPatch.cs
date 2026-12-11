@@ -32,7 +32,9 @@ public static class ModelDbAllCharactersPatch
 
         if (!list.Any(c => c.Id == ours.Id))
         {
-            list.Add(ours);
+            // 插到首位：AutoSlayer（游戏内置自动跑图）按列表顺序选角色，
+            // 放在首位才能被自动测试选中。对玩家选人界面只是顺序变化。
+            list.Insert(0, ours);
         }
 
         _all = list;

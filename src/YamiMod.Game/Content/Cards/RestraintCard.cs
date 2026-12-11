@@ -36,6 +36,13 @@ public sealed class RestraintCard : YamiCardModel
         MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        // 自制是凶器化的唯一例外：暗堕中仍正常减黑暗，但**不获得格挡**（角色设计 §1.2）。
+        var owner = cardPlay.Player;
+        if (Integration.Combat.YamiCombatStore.For(owner).IsDarkfall)
+        {
+            return;
+        }
+
         await MegaCrit.Sts2.Core.Commands.CreatureCmd.GainBlock(
             Owner.Creature, DynamicVars.Block, cardPlay);
     }

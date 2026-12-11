@@ -28,6 +28,9 @@ public static class ModEntry
         {
             Bootstrap.ContentRegistration.Register();
             Bootstrap.PatchLoader.Apply();
+
+            // 调试：如果存在 autoslay.txt，交给游戏自带的 AutoSlayer 跑完整局。
+            Debug.AutoSlayTrigger.TryStart();
             Log.Info($"[{ModId}] content registration finished", 1);
         }
         catch (Exception ex)

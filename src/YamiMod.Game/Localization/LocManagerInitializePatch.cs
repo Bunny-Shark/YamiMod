@@ -48,7 +48,11 @@ public static class LocManagerInitializePatch
                 ["YAMIMOD-DEEP_BREATH_CARD.title"] = "深呼吸",
                 ["YAMIMOD-DEEP_BREATH_CARD.description"] = "获得 {Block:diff()} 点[gold]格挡[/gold]。黑暗 -3。",
                 ["YAMIMOD-GOLDEN_DARKNESS_CARD.title"] = "黄金之闇",
-                ["YAMIMOD-GOLDEN_DARKNESS_CARD.description"] = "造成 {Damage:diff()} 点伤害。"
+                ["YAMIMOD-GOLDEN_DARKNESS_CARD.description"] = "造成 {Damage:diff()} 点伤害。",
+                ["YAMIMOD-RESTRAINT_CARD.title"] = "自制",
+                ["YAMIMOD-RESTRAINT_CARD.description"] = "黑暗 -2，获得 {Block:diff()} 点[gold]格挡[/gold]。暗堕中只降低黑暗。",
+                ["YAMIMOD-TRANSFORM_CARD.title"] = "变身",
+                ["YAMIMOD-TRANSFORM_CARD.description"] = "黑暗 +2。抽 {Cards:diff()} 张牌。"
             });
 
             Merge("relics", new Dictionary<string, string>(StringComparer.Ordinal)
