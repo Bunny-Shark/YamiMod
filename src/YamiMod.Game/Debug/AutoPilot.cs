@@ -46,6 +46,7 @@ public static class AutoPilot
     private static bool _forceDarkfall;
     private static bool _testDeck;
     private static bool _allCards;
+    private static bool _allRelics;
 
     public static bool ForceDarkfall
     {
@@ -76,6 +77,16 @@ public static class AutoPilot
         }
     }
 
+    /// <summary>调试开关：autopilot.txt 含 all-relics 时开局携带全部遗物。</summary>
+    public static bool AllRelics
+    {
+        get
+        {
+            EnsureFlags();
+            return _allRelics;
+        }
+    }
+
     private static void EnsureFlags()
     {
         if (_forceChecked)
@@ -94,6 +105,7 @@ public static class AutoPilot
         _forceDarkfall = text.Contains("force-darkfall", StringComparison.OrdinalIgnoreCase);
         _testDeck = text.Contains("test-deck", StringComparison.OrdinalIgnoreCase);
         _allCards = text.Contains("all-cards", StringComparison.OrdinalIgnoreCase);
+        _allRelics = text.Contains("all-relics", StringComparison.OrdinalIgnoreCase);
 
         if (_forceDarkfall)
         {
@@ -108,6 +120,11 @@ public static class AutoPilot
         if (_allCards)
         {
             Log.Info($"[{ModEntry.ModId}] autopilot all-cards enabled", 1);
+        }
+
+        if (_allRelics)
+        {
+            Log.Info($"[{ModEntry.ModId}] autopilot all-relics enabled", 1);
         }
     }
 

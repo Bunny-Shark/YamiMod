@@ -72,6 +72,12 @@ public abstract class YamiCardModel : CustomCardModel
         {
             bonus += state.Combat.GoldenWeaponBonus;
             bonus += state.Combat.AbyssContractBonus;
+
+            // 稀有遗物·金色之闇：暗堕中攻击 +2。
+            if (HasRelic(cardPlay.Player, "GOLDEN_DARKNESS_RELIC"))
+            {
+                bonus += 2;
+            }
         }
 
         if (state.Turn.AttacksPlayed == 0)

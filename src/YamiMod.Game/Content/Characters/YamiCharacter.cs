@@ -105,7 +105,30 @@ public sealed class YamiCharacter : CharacterModel
         }
     }
 
-    public override IReadOnlyList<RelicModel> StartingRelics => new[] { ModelDb.Relic<Relics.LimiterEarrings>() };
+    public override IReadOnlyList<RelicModel> StartingRelics
+    {
+        get
+        {
+            if (Debug.AutoPilot.AllRelics)
+            {
+                return new RelicModel[]
+                {
+                    ModelDb.Relic<Relics.LimiterEarrings>(),
+                    ModelDb.Relic<Relics.NanoRepairRelic>(),
+                    ModelDb.Relic<Relics.SpaceshipKeyRelic>(),
+                    ModelDb.Relic<Relics.WeaponizationAmplifierRelic>(),
+                    ModelDb.Relic<Relics.SecondPersonaRelic>(),
+                    ModelDb.Relic<Relics.GoldenDarknessRelic>(),
+                    ModelDb.Relic<Relics.LimiterReleaseRelic>(),
+                    ModelDb.Relic<Relics.PlanetaryArmorRelic>(),
+                    ModelDb.Relic<Relics.LunatiqueRelic>(),
+                    ModelDb.Relic<Relics.DarknessCoreRelic>()
+                };
+            }
+
+            return new[] { ModelDb.Relic<Relics.LimiterEarrings>() };
+        }
+    }
 
     public override float AttackAnimDelay => 0.15f;
 

@@ -34,6 +34,12 @@ public static class YamiCombatBridge
             DarknessRules.Change(state, 2, RuleSource.CombatStart());
         }
 
+        // 限制器解除：战斗开始黑暗 +2。
+        if (HasRelic(player, "LIMITER_RELEASE_RELIC"))
+        {
+            DarknessRules.Change(state, 2, RuleSource.CombatStart());
+        }
+
         // 书签：本场第一次基础抽牌 +1。
         if (HasRelic(player, "BOOKMARK_RELIC"))
         {
@@ -75,6 +81,11 @@ public static class YamiCombatBridge
         try
         {
             var damage = WeaponizationRules.DamageFor(card.EnergyCost.Canonical);
+            if (HasRelic(player, "WEAPONIZATION_AMPLIFIER_RELIC"))
+            {
+                damage += 3;
+            }
+
             var combat = CombatManager.Instance?.DebugOnlyGetState();
 
             var target = combat?.HittableEnemies
@@ -119,6 +130,14 @@ public static class YamiCombatBridge
                 $"[YamiMod] nano proliferation start darkness {state.Darkness}", 1);
         }
 
+        // 露娜提克号：回合开始若黑暗 ≥8，获得 1 能量。
+        if (state.Darkness >= 8 && HasRelic(player, "LUNATIQUE_RELIC"))
+        {
+            await PlayerCmd.GainEnergy(1, player);
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] lunatique +1 energy, darkness {state.Darkness}", 1);
+        }
+
         await SyncPowers(choiceContext, player, state);
     }
 
@@ -146,6 +165,13 @@ public static class YamiCombatBridge
         else if (card.Type == MegaCrit.Sts2.Core.Entities.Cards.CardType.Skill)
         {
             state.Turn.SkillsPlayed++;
+
+            // 宇宙船钥匙：每回合第一次技能牌抽 1。
+            if (!state.Turn.FirstSkillDrawUsed && HasRelic(player, "SPACESHIP_KEY_RELIC"))
+            {
+                state.Turn.FirstSkillDrawUsed = true;
+                await CardPileCmd.Draw(choiceContext, 1, player);
+            }
         }
 
         // 凶器化替换了原效果，原牌的黑暗变化不应再结算。
@@ -176,6 +202,15 @@ public static class YamiCombatBridge
                         state, -1, RuleSource.Card(new ContentId(card.Id.ToString())));
                     await SyncPowers(choiceContext, player, state);
                 }
+            }
+
+            // 纳米修复：每场前 3 次黑暗下降回复 2。
+            if (change.Applied < 0
+                && state.Combat.NanoRepairRemaining > 0
+                && HasRelic(player, "NANO_REPAIR_RELIC"))
+            {
+                state.Combat.NanoRepairRemaining--;
+                await CreatureCmd.Heal(player.Creature, 2, playAnim: true);
             }
 
             await SyncPowers(choiceContext, player, state);
@@ -290,6 +325,33 @@ public static class YamiCombatBridge
             return;
         }
 
+        // 暗堕中的回合结束遗物。
+        if (HasRelic(player, "DARKNESS_CORE_RELIC"))
+        {
+            var lowest = combatState.HittableEnemies
+                .OrderBy(e => e.CurrentHp)
+                .ThenBy(e => e.CombatId)
+                .FirstOrDefault();
+
+            if (lowest is not null)
+            {
+                await CreatureCmd.Damage(
+                    choiceContext, lowest, 10, ValueProp.Unpowered,
+                    player.Creature, null, null);
+            }
+
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] darkness core auto attack 10", 1);
+        }
+
+        if (HasRelic(player, "PLANETARY_ARMOR_RELIC"))
+        {
+            await CreatureCmd.GainBlock(
+                player.Creature, 6, ValueProp.Move, null!, fast: false);
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] planetary armor +6 block", 1);
+        }
+
         var decay = DarkfallRules.DecayPerTurn(state);
         DarknessRules.Change(state, -decay, RuleSource.TurnEnd());
 
@@ -297,9 +359,10 @@ public static class YamiCombatBridge
 
         if (state.Darkness <= 0)
         {
-            // 黄金之闇：本场第一次退出暗堕免疫虚脱。
+            // 黄金之闇 / 金色之闇：本场第一次退出暗堕免疫虚脱。
             var ignoreExhaustion = false;
-            if (state.Combat.GoldenWeaponBonus > 0 && !state.Combat.FirstExitNoExhaustionUsed)
+            if ((state.Combat.GoldenWeaponBonus > 0 || HasRelic(player, "GOLDEN_DARKNESS_RELIC"))
+                && !state.Combat.FirstExitNoExhaustionUsed)
             {
                 ignoreExhaustion = true;
                 state.Combat.FirstExitNoExhaustionUsed = true;
@@ -348,6 +411,29 @@ public static class YamiCombatBridge
             await PlayerCmd.LoseEnergy(1, player);
             MegaCrit.Sts2.Core.Logging.Log.Info(
                 $"[YamiMod] abyss contract lost 1 energy on entry", 1);
+        }
+
+        // 第二人格：每场第一次进入暗堕时抽 3。
+        if (!state.Combat.FirstDarkfallDrawUsed && HasRelic(player, "SECOND_PERSONA_RELIC"))
+        {
+            state.Combat.FirstDarkfallDrawUsed = true;
+            await CardPileCmd.Draw(choiceContext, 3, player);
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] second persona draw 3 on entry", 1);
+        }
+
+        // 限制器解除：进入暗堕时全体 8 伤。
+        if (HasRelic(player, "LIMITER_RELEASE_RELIC"))
+        {
+            foreach (var enemy in combatState.HittableEnemies)
+            {
+                await CreatureCmd.Damage(
+                    choiceContext, enemy, 8, ValueProp.Unpowered,
+                    player.Creature, null, null);
+            }
+
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] limiter release aoe 8", 1);
         }
 
         MegaCrit.Sts2.Core.Logging.Log.Info(

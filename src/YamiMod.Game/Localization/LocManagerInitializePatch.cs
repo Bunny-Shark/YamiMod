@@ -229,7 +229,25 @@ public static class LocManagerInitializePatch
                 ["YAMIMOD-BLACK_CAT_CHARM_RELIC.title"] = "黑猫挂饰",
                 ["YAMIMOD-BLACK_CAT_CHARM_RELIC.description"] = "每场战斗第一次受击时，获得 1 层飞行。",
                 ["YAMIMOD-NANO_GAUNTLET_RELIC.title"] = "纳米拳套",
-                ["YAMIMOD-NANO_GAUNTLET_RELIC.description"] = "每回合第一张攻击牌获得 2 点武装加成。"
+                ["YAMIMOD-NANO_GAUNTLET_RELIC.description"] = "每回合第一张攻击牌获得 2 点武装加成。",
+                ["YAMIMOD-NANO_REPAIR_RELIC.title"] = "纳米修复",
+                ["YAMIMOD-NANO_REPAIR_RELIC.description"] = "每场战斗前 3 次因卡牌效果使黑暗下降时，回复 2 点生命。",
+                ["YAMIMOD-SPACESHIP_KEY_RELIC.title"] = "宇宙船钥匙",
+                ["YAMIMOD-SPACESHIP_KEY_RELIC.description"] = "每回合第一次打出技能牌时，抽 1 张牌。",
+                ["YAMIMOD-WEAPONIZATION_AMPLIFIER_RELIC.title"] = "凶器化增幅器",
+                ["YAMIMOD-WEAPONIZATION_AMPLIFIER_RELIC.description"] = "凶器化伤害 +3。",
+                ["YAMIMOD-SECOND_PERSONA_RELIC.title"] = "第二人格",
+                ["YAMIMOD-SECOND_PERSONA_RELIC.description"] = "每场战斗第一次进入暗堕时，抽 3 张牌。",
+                ["YAMIMOD-GOLDEN_DARKNESS_RELIC.title"] = "金色之闇",
+                ["YAMIMOD-GOLDEN_DARKNESS_RELIC.description"] = "暗堕中攻击牌 +2 武装加成；每场第一次退出暗堕不获得虚脱。",
+                ["YAMIMOD-LIMITER_RELEASE_RELIC.title"] = "限制器解除",
+                ["YAMIMOD-LIMITER_RELEASE_RELIC.description"] = "战斗开始时获得 2 点黑暗；进入暗堕时对所有敌人造成 8 点伤害。",
+                ["YAMIMOD-PLANETARY_ARMOR_RELIC.title"] = "星球级装甲",
+                ["YAMIMOD-PLANETARY_ARMOR_RELIC.description"] = "暗堕中每回合结束时获得 6 点格挡。",
+                ["YAMIMOD-LUNATIQUE_RELIC.title"] = "露娜提克号",
+                ["YAMIMOD-LUNATIQUE_RELIC.description"] = "回合开始时若黑暗 ≥8，获得 1 点能量。",
+                ["YAMIMOD-DARKNESS_CORE_RELIC.title"] = "Darkness 核心",
+                ["YAMIMOD-DARKNESS_CORE_RELIC.description"] = "暗堕中每回合结束时，自动攻击生命最低的敌人，造成 10 点伤害。"
             });
 
             Merge("powers", new Dictionary<string, string>(StringComparer.Ordinal)

@@ -136,12 +136,24 @@ void curse draw -1            # 虚空
 missing localization keys: 0
 ```
 
-已实现：75 张主卡池 + 水刃 token + 10 张事件卡 + 2 张诅咒。
+已实现：75 张主卡池 + 水刃 token + 10 张事件卡 + 2 张诅咒 + 14 个遗物。
 
 已知近似：
 
 - 变形（力量 / 格挡二选一）暂默认选择力量，等待战斗内二选一 UI；
 - 虫洞大师的伤害转移与「无其他敌人 -30%」均已接入。
+
+### 遗物冒烟（2026-12-11）
+
+`autopilot.txt` 增加 `all-relics`：开局携带全部 14 个遗物，
+配合 `all-cards` / `force-darkfall` 验证暗堕内遗物：
+
+```text
+darkness core auto attack 10
+planetary armor +6 block
+missing localization keys: 0
+YamiMod errors: 0
+```
 
 ### 宝箱房与进度存档兼容修复（2026-12-11）
 
