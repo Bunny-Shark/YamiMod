@@ -92,7 +92,8 @@ public static class YamiCombatBridge
                     player.Creature, card, null);
             }
 
-            await CardCmd.Exhaust(choiceContext, card, causedByEthereal: false, skipVisuals: false);
+            // 消耗由 YamiCardModel.TryWeaponizeAsync 设置 ExhaustOnNextPlay，
+            // 交给游戏正常的出牌后处理。这里不要再 CardCmd.Exhaust。
         }
         catch (Exception ex)
         {

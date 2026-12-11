@@ -114,17 +114,45 @@ turn end decay 2 (深渊之核已部署)
 token 加成、滑翔给飞行、解放/闪身/屏息改变黑暗、黄金之闇/深渊之核/
 自我正常部署。
 
-### 已知测试环境问题
+### 宝箱房与进度存档兼容修复（2026-12-11）
+
+| 问题 | 根因 | 处理 |
+|---|---|---|
+| 宝箱房 NRE | 单人运行时 `NRun.Instance.ScreenStateTracker` 为 null，而原版 `NTreasureRoomRelicCollection.AnimIn` 无条件调用 `SetIsInSharedRelicPickingScreen` | transpiler 把该调用换成空安全版本；finalizer 仅兜底 |
+| 胜利后奖励界面不出现 | `ProgressSaveManager.CheckFifteenElitesDefeatedEpoch` / `CheckFifteenBossesDefeatedEpoch` / `ObtainCharUnlockEpoch` 只认识原版角色，遇到 `CHARACTER.YAMI_CHARACTER` 抛 `ArgumentOutOfRangeException` | 对自定义角色跳过这些原版 Epoch 检查 |
+
+修复后实测：连续进入 3 个宝箱房（Act 1/2/3），无异常；
+完整跑到 Act 3 Boss 并击杀，未再出现进度异常。
+
+### 自动测试的能量核对
+
+`CardCmd.AutoPlay` 是**免费打出**，不会扣能量——这不是游戏 bug，而是
+AutoSlayer 与本 mod AutoPilot 都走 AutoPlay 的语义。为了让自动测试接近
+真实对局，`Debug/AutoPlayEnergyPatch` 在开发开关存在时按卡面当前费用扣费。
+
+实测日志（同一回合）：
+
+```text
+autoplay cost 1 ... energy 12
+played SIDESTEP_CARD type=Skill energy=12 hand=5 exhaust=0
+autoplay cost 1 ... energy 11
+played WATER_BLADE_CARD type=Skill energy=11 hand=4 exhaust=1
+...
+played DEFEND_CARD type=Skill energy=12 hand=4 exhaust=7
+played DEFEND_CARD type=Skill energy=11 hand=3 exhaust=8
+```
+
+能量逐张下降，凶器化牌进入消耗堆（exhaust 递增），token 与普通攻击
+不进入消耗堆。
+
+### 已知表现层问题
 
 | 问题 | 现象 | 影响 |
 |---|---|---|
-| 宝箱房 NRE | AutoSlayer 开箱时原版 `NTreasureRoomRelicCollection.AnimIn` 抛 NRE，随后卡在「继续」 | 自动跑图可能停在宝箱房；战斗与卡牌验证不受影响 |
 | 地图标记缺图 | `res://images/map/icons/map_marker_ironclad.png` 加载失败 | 仅表现层，地图可正常走 |
 | 卡图缺失 | 新卡没有卡图，日志刷 `Missing sprite` | 仅表现层 |
+| NCard 池警告 | 偶尔 `NCard already been freed` | 未阻断流程，待 UI/资源阶段处理 |
 | 角色资源 | 顶栏头像 / 休息点 / 商店场景借用铁甲战士 | 已加兜底，不再中断流程 |
-
-宝箱问题属于原版节点在自定义角色下的兼容问题，不是卡牌逻辑；后续可
-用资源补齐或针对性补丁绕过。
 
 ### 自动化测试设施（重要）
 
@@ -163,6 +191,10 @@ token 加成、滑翔给飞行、解放/闪身/屏息改变黑暗、黄金之闇
 | Harmony 参数名 | Postfix 的参数名必须与目标方法**完全一致** | 名字不符抛 `Parameter "x" not found in method`，该补丁失效 |
 | 生成卡 | 必须 `ICombatState.CreateCard(canonical, owner)` 再 `AddGeneratedCardToCombat` | 只 `ModelDb.Card<T>().ToMutable()` 会因缺 owner/战斗状态 NRE |
 | 遗物图标 | `CustomRelicModel` 无图标时设 `IconBaseName` 借用原版图集条目 | 缺图标会让宝箱/遗物展示节点 NRE |
+| 出牌去向 | 凶器化消耗应改 `Hook.ModifyCardPlayResultLocation` | OnPlay 里 `CardCmd.Exhaust` 会与出牌后移动冲突，`NCard already freed` |
+| `ExhaustOnNextPlay` | 在 `GetResultLocationForCardPlay` 中**先读后清**，发生在 OnPlay 之前 | OnPlay 中设置只会影响下一张牌 |
+| `CardCmd.AutoPlay` | **免费**，不扣能量 | 自动测试必须自行扣费，否则能量永不减少 |
+| 原版 Epoch | 15 精英 / 15 Boss / 角色解锁检查只认原版角色 | 自定义角色会抛 `ArgumentOutOfRangeException`，需跳过 |
 | 构建脚本编码 | `build/*.ps1` 必须**纯 ASCII** | PowerShell 5.1 按 ANSI 读取，中文注释会破坏解析且不报错 |
 
 > 六项全部通过后，把 ADR 0004 的状态改为**已验证**，并更新第 1、3 节。

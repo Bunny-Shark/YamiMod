@@ -180,10 +180,12 @@ creator aoe 6
 turn end decay 2 (深渊之核已部署)
 ```
 
-已知测试环境问题：AutoSlayer 打开宝箱时会触发原版
-`NTreasureRoomRelicCollection.AnimIn` 的 NullReferenceException，
-导致自动跑图停在宝箱房。战斗与卡牌验证不受影响，详见
-[兼容信息](./docs/compatibility.md)。
+已验证：连续进入 Act 1/2/3 的宝箱房不再中断，自动跑图可以推进到
+Act 3 Boss。AutoPlay 的免费出牌已由 `AutoPlayEnergyPatch` 在开发模式下
+按费用扣能量，日志里的 `energy=` 会逐张下降，凶器化牌进入消耗堆。
+
+仍属表现层的问题：卡图/地图标记缺失、借用铁甲战士的角色场景。
+详见 [兼容信息](./docs/compatibility.md)。
 
 ---
 

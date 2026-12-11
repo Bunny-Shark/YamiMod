@@ -202,6 +202,10 @@ public abstract class YamiCardModel : CustomCardModel
 
         await Integration.Combat.YamiCombatBridge.WeaponizeAsync(choiceContext, owner, this);
         WeaponizedThisPlay = true;
+
+        // 去向由 WeaponizeResultPilePatch 在出牌前改写为消耗堆。
+        // 不要在这里 CardCmd.Exhaust，也不要依赖 ExhaustOnNextPlay：
+        // 前者会和出牌后移动冲突，后者要到下一张牌才生效。
         return true;
     }
 

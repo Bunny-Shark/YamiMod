@@ -174,15 +174,11 @@ public static class AutoPilot
                     : null;
 
                 // CardCmd.AutoPlay 是免费打出，不会扣能量。
-                // 手动扣费，否则测试会变成「无限费用」，失去意义。
+                // 扣费由 AutoPlayEnergyPatch 统一处理（开发开关存在时生效）。
                 var cost = card.EnergyCost.Canonical;
-                if (cost > 0)
-                {
-                    player.PlayerCombatState.LoseEnergy(cost);
-                }
 
                 Log.Info(
-                    $"[{ModEntry.ModId}] autopilot playing {card.Id} cost={cost} energyAfter={player.PlayerCombatState.Energy}",
+                    $"[{ModEntry.ModId}] autopilot playing {card.Id} cost={cost} energyBefore={player.PlayerCombatState.Energy}",
                     1);
 
                 await CardCmd.AutoPlay(

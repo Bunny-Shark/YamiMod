@@ -84,6 +84,14 @@ public static class AfterCardPlayedHookPatch
             return;
         }
 
+        // 能量核对：结算后打印当前能量，确认打出卡牌确实扣费。
+        Log.Info(
+            $"[{ModEntry.ModId}] played {cardPlay.Card.Id} type={cardPlay.Card.Type} " +
+            $"energy={player.PlayerCombatState?.Energy} " +
+            $"hand={player.PlayerCombatState?.Hand?.Cards?.Count} " +
+            $"exhaust={player.PlayerCombatState?.ExhaustPile?.Cards?.Count}",
+            1);
+
         var delta = Content.YamiCardModel.DarknessDeltaOf(cardPlay.Card);
 
         FireAndForget.SafeFire(
