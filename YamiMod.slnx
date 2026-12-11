@@ -9,5 +9,6 @@
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/YamiMod.ContentMapper/YamiMod.ContentMapper.csproj" />
+    <Project Path="tools/YamiMod.SmokeTest/YamiMod.SmokeTest.csproj" />
   </Folder>
 </Solution>

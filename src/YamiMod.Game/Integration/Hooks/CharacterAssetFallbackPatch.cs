@@ -128,7 +128,7 @@ public static class CharacterMapMarkerPathPatch
     {
         if (__instance is Content.Characters.YamiCharacter)
         {
-            __result = ImageHelper.GetImagePath("packed/map_markers/map_marker_ironclad.png");
+            __result = ImageHelper.GetImagePath("map/icons/map_marker_ironclad.png");
         }
     }
 }

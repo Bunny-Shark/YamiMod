@@ -1,4 +1,3 @@
-using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -15,6 +14,10 @@ public sealed class GoldenDarknessCard : YamiCardModel
     {
     }
 
+    public override string CardTitle => "黄金之闇";
+
+    public override string CardDescription => "造成 {Damage:diff()} 点伤害。";
+
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
         new DamageVar(12, ValueProp.Move)
@@ -24,7 +27,7 @@ public sealed class GoldenDarknessCard : YamiCardModel
 
     protected override async Task OnPlay(
         MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext,
-        MegaCrit.Sts2.Core.Entities.Cards.CardPlay cardPlay)
+        CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 

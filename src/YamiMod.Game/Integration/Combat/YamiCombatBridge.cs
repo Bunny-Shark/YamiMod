@@ -34,6 +34,16 @@ public static class YamiCombatBridge
         }
     }
 
+    /// <summary>回合开始同步 Power，让起始遗物加的黑暗立刻可见。</summary>
+    public static async Task OnTurnStart(
+        PlayerChoiceContext choiceContext,
+        ICombatState combatState,
+        Player player)
+    {
+        var state = YamiCombatStore.For(player);
+        await SyncPowers(choiceContext, player, state);
+    }
+
     /// <summary>卡牌结算后：应用黑暗变化，检查入场。</summary>
     public static async Task OnCardPlayed(
         PlayerChoiceContext choiceContext,
@@ -116,7 +126,9 @@ public static class YamiCombatBridge
                 null);
         }
 
-        await PowerCmd.Apply(choiceContext, ModelDb.Power<DarkfallPower>(), player.Creature, 1, player.Creature, null, false);
+        await PowerCmd.Apply(
+            choiceContext, ModelDb.Power<DarkfallPower>().ToMutable(),
+            player.Creature, 1, player.Creature, null, false);
         await SyncPowers(choiceContext, player, state);
     }
 
@@ -151,7 +163,10 @@ public static class YamiCombatBridge
 
         if (current is null)
         {
-            await PowerCmd.Apply(choiceContext, ModelDb.Power<DarknessPower>(), creature, amount, creature, null, false);
+            // ModelDb 里的是 canonical 实例，战斗中使用必须 ToMutable()。
+            await PowerCmd.Apply(
+                choiceContext, ModelDb.Power<DarknessPower>().ToMutable(),
+                creature, amount, creature, null, false);
         }
         else
         {

@@ -13,6 +13,10 @@ public static class ModEntry
     public const string ModVersion = "0.1.0";
     public const string RulesVersion = "v0.4";
 
+    /// <summary>mod 所在目录（程序集所在目录）。</summary>
+    public static string ModDirectory =>
+        Path.GetDirectoryName(typeof(ModEntry).Assembly.Location) ?? ".";
+
     public static void Initialize()
     {
         Log.Info($"[{ModId}] initializer called", 1);

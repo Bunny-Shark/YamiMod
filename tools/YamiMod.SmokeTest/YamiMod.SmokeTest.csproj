@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RollForward>LatestMajor</RollForward>
+    <AssemblyName>YamiMod.SmokeTest</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 只引用实际发布的 YamiMod.dll：Core 源码已编入其中，
+         再引用 Core 项目会导致类型重复定义。 -->
+    <Reference Include="sts2"><HintPath>$(GameDataPath)\sts2.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDataPath)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BaseLib"><HintPath>$(ModsPath)\BaseLib\BaseLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="YamiMod"><HintPath>$(ModsPath)\YamiMod\YamiMod.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Import Project="..\..\build\game.refs.props" Condition="Exists('..\..\build\game.refs.props')" />
+
+  <PropertyGroup Condition="'$(ModsPath)' == ''">
+    <ModsPath>$([System.IO.Path]::GetFullPath('$(GameDataPath)\..\mods'))</ModsPath>
+  </PropertyGroup>
+
+</Project>

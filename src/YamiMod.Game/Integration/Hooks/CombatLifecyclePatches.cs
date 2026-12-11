@@ -70,6 +70,28 @@ public static class AfterCardPlayedHookPatch
     }
 }
 
+/// <summary>回合开始：同步黑暗 Power，让起始遗物加成可见。</summary>
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterPlayerTurnStart))]
+public static class TurnStartHookPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(
+        ICombatState combatState,
+        PlayerChoiceContext choiceContext,
+        Player player)
+    {
+        if (player.Character is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        Combat.YamiCombatBridge
+            .OnTurnStart(choiceContext, combatState, player)
+            .GetAwaiter()
+            .GetResult();
+    }
+}
+
 /// <summary>回合结束：暗堕衰减与退出。</summary>
 [HarmonyPatch(typeof(Hook), nameof(Hook.BeforeSideTurnEnd))]
 public static class TurnEndHookPatch
