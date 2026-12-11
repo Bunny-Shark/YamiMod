@@ -70,20 +70,31 @@ NEG = (
 )
 
 CHARACTER_NORMAL = (
-    "Yami (Golden Darkness / Eve), a petite young woman with very long golden-blonde hair "
-    "in twin tails tied with black ribbons, crimson-red eyes, pale skin, calm emotionless "
-    "kuudere expression. She wears a black sleeveless gothic dress with a large four-point "
-    "silver-gold star emblem on the chest, black detached sleeves, multiple black leather "
-    "belts and buckles at the waist, black thigh straps with buckles, and tall black boots. "
-    "Her power is the darkness: black shadow matter, antique gold light, and floating golden "
-    "geometric sigils."
+    "Yami (Golden Darkness / Eve), a slender adult woman with very long straight golden-blonde "
+    "hair, dark red eyes, an expressionless kuudere face, pale skin. She wears a black gothic "
+    "battle dress with a star-shaped chest cutout, silver and black cat-ear hair clips, black "
+    "detached sleeves, black leather belts and thigh straps, and tall black boots. Her power is "
+    "the darkness: black shadow matter, antique gold light, and floating golden geometric sigils."
 )
 
 CHARACTER_DARKNESS = (
-    "Darkfall form of the same character: the same golden-blonde twin-tailed girl, crimson eyes "
-    "glowing, hair floating in a black-and-gold aura, black shadow wings and a red-black clawed "
-    "gauntlet, jagged black-gold armor fragments, elegant but menacing assassin aura. Still "
-    "recognizably the same young woman, not a monster."
+    "Yami (Golden Darkness / Eve), Darkness form, an adult woman with long blonde hair, dark red "
+    "eyes, two black horns, sharp red claws, a fully covering black leather battle outfit with "
+    "antique gold trim, dynamic pose, anime style, cinematic lighting, masterpiece, best quality. "
+    "Still the same woman, not a monster."
+)
+
+HAIR_WEAPON_NORMAL = (
+    "long blonde hair actively transforming into weapons, visible blonde hair strands braiding "
+    "and sharpening into a giant fist and blade edges, her own hands empty and natural, right "
+    "hand raised with open palm commanding the hair, left hand relaxed at her side, five "
+    "well-formed fingers"
+)
+
+HAIR_WEAPON_DARKNESS = (
+    "long blonde hair transforming into weaponized strands and circular portal rings, hair locks "
+    "forming blade shapes and wormhole edges, wormhole distortions emanating from the hair, her "
+    "own hands natural and empty, five well-formed fingers"
 )
 
 STS_STYLE = (
@@ -375,7 +386,7 @@ def batch1() -> int:
             "fit": "cover",
             "ref": normal,
             "prompt": (
-                "Dark fantasy trading card art. The same young woman from the reference image, "
+                "Dark fantasy trading card art. The same adult woman from the reference image, "
                 "black hair, golden eyes, dark outfit, swinging a curved blade of golden darkness. "
                 "Dynamic diagonal slash, black and gold energy trail, dark atmospheric background, "
                 "painterly anime style, high contrast, centered composition." + NEG
@@ -387,7 +398,7 @@ def batch1() -> int:
             "fit": "cover",
             "ref": normal,
             "prompt": (
-                "Dark fantasy trading card art. The same young woman from the reference image, "
+                "Dark fantasy trading card art. The same adult woman from the reference image, "
                 "black hair, golden eyes, dark outfit, defensive stance, arms raised, a translucent "
                 "barrier of black and gold light in front of her. Dark background, painterly anime style, "
                 "high contrast, centered composition." + NEG
@@ -421,7 +432,7 @@ def batch1() -> int:
             "fit": "cover",
             "ref": normal,
             "prompt": (
-                "Character select portrait for a dark fantasy roguelike. The same young woman from the "
+                "Character select portrait for a dark fantasy roguelike. The same adult woman from the "
                 "reference image, black hair, golden eyes, dark outfit with gold accents, standing pose, "
                 "confident expression, subtle golden darkness aura, dark background, painterly anime style, "
                 "full body visible, high detail." + NEG
@@ -461,7 +472,7 @@ def select_icon() -> int:
         )
     else:
         prompt = (
-            "Character select portrait for a dark fantasy roguelike. The same young woman from the "
+            "Character select portrait for a dark fantasy roguelike. The same adult woman from the "
             "reference image: long golden-blonde hair, red eyes, black outfit with a silver star emblem, "
             "black thigh straps and tall boots, standing confident full-body pose, subtle golden darkness "
             "aura, dark atmospheric background, painterly anime style, high detail." + NEG

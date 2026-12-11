@@ -17,12 +17,13 @@
 
 ### 1.2 普通形态外观（normal）
 
-- 年轻少女，身材纤细。
-- **金色长发，双马尾**，黑色发带。
-- **红瞳**，眼神平静、略带疏离。
-- 黑色无袖哥特连衣裙，胸口有**四角星徽章**（银/金色）。
-- 黑色分离袖、腰间多条皮带与金属扣、黑色腿环、黑色长靴。
-- 气质：安静、危险、克制。
+- 成年女性，身材纤细（避免幼态描述）。
+- **金色长直发**，银色与黑色猫耳发夹。
+- **暗红瞳**，表情无口、平静。
+- 黑色哥特战斗裙，胸口有**星形镂空**。
+- 黑色分离袖、腰间皮带、黑色腿环、黑色长靴。
+- 常带道具：**鲷鱼烧**。
+- 气质：安静、日常感、克制。
 
 ### 1.3 darkfall / 暗堕形态（darkness）
 
@@ -37,6 +38,7 @@
 - 黑色尖塔、哥特废墟、破碎石桥、黑色森林。
 - 金色月亮 / 金色日食 / 黑色星空。
 - 金色几何符文、黑色锁链、悬浮碎石。
+- **Sainan 镇**：安静的日本小镇街道、小店、午后阳光、柔和阴影。
 - 学园都市的夜晚：学校天台、走廊、学园祭灯笼。
 - 鲷鱼烧摊的暖色灯光。
 - 镜中世界 / 异空间 / 虫洞。
@@ -47,13 +49,15 @@
 ## 2. 普通形态 prompt（英文，可直接拼进生图）
 
 ```text
-Yami (Golden Darkness / Eve), a petite young woman with very long golden-blonde hair in twin tails tied with black ribbons, crimson-red eyes, pale skin, calm emotionless kuudere expression. She wears a black sleeveless gothic dress with a large four-point silver-gold star emblem on the chest, black detached sleeves, multiple black leather belts and buckles at the waist, black thigh straps with buckles, and tall black boots. Her power is the darkness: black shadow matter, antique gold light, and floating golden geometric sigils.
+Yami (Golden Darkness / Eve), a slender adult woman, long straight blonde hair, dark red eyes, expressionless, black gothic battle dress, star-shaped chest cutout, silver and black cat-ear hair clips, holding a taiyaki, walking on a quiet Japanese town street, Sainan town, small shops, warm afternoon sunlight, soft shadows, anime style, detailed background, slice of life atmosphere, masterpiece, best quality
 ```
+
+> 做卡图时，`holding a taiyaki`、`walking on a quiet Japanese town street` 这些场景句按卡牌替换；外观部分（长直金发、暗红瞳、无口、星形镂空、猫耳发夹、黑哥特战斗裙）固定。
 
 ## 3. darkfall 形态 prompt
 
 ```text
-Darkfall form of the same character: the same golden-blonde twin-tailed girl, crimson eyes glowing, hair floating in a black-and-gold aura, black shadow wings and a red-black clawed gauntlet, jagged black-gold armor fragments, elegant but menacing assassin aura. Still recognizably the same young woman, not a monster.
+Yami (Golden Darkness / Eve), Darkness form, an adult woman with long blonde hair, dark red eyes, two black horns, sharp red claws, a fully covering black leather battle outfit with antique gold trim, dynamic pose, anime style, cinematic lighting, detailed background, masterpiece, best quality
 ```
 
 ## 4. 《杀戮尖塔 2》风格 prompt

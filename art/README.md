@@ -57,11 +57,11 @@ generated/character/yamimod-character_select_icon.png
 
 | 类别 | 已生成 | 备注 |
 |---|---|---|
-| 卡图 | 88 / 88 | 逐卡详细 prompt 已写好；旧图可直接用，需要时加 `--force` 重生成 |
-| Power 图标 | 4 / 7 | 黑暗、暗堕、飞行、自我；缺深渊之核、黄金之闇、造物主 |
-| 遗物图标 | 1 / 14 | 限制器耳饰；其余待生成 |
-| 事件立绘 | 0 / 5 | 待生成 |
-| 角色 | 选择图标 1 | 顶栏图标/锁定版/背景/地图标记待生成 |
+| 卡图 | 88 / 88 | 已按新提示词全套重画：常态用成人女性/中性服装描述，暗堕用覆盖式黑皮战斗服；头发武器化卡已单独写场景 |
+| Power 图标 | 7 / 7 | 全部完成 |
+| 遗物图标 | 14 / 14 | 全部完成 |
+| 事件立绘 | 0 / 5 | 额度再次耗尽，待补 |
+| 角色 | 选择图标 + 顶栏 + 锁定版 | 选择图标仍是旧图；背景/地图标记/能量球/猜拳手势/描边待补 |
 | STS2 专属图标 | 0 / 6 | 能量球、卡面费用、猜拳手势、描边、地图标记 |
 
 当前 API 额度已耗尽：
@@ -73,13 +73,12 @@ token remain quota: 0.005000, need quota: 0.045000
 请给 `art/.env` 换一个有余量的 key，或给当前 key 充值。然后继续运行：
 
 ```bash
-python art/generate_art.py --powers  --workers 1
-python art/generate_art.py --relics  --workers 1
 python art/generate_art.py --events  --workers 1
+python art/generate_art.py --select
 python art/generate_art.py --character
 ```
 
-卡图想用新的详细描述重画：
+卡图想再重画：
 
 ```bash
 python art/generate_art.py --cards --rarity basic,common,uncommon,rare,token,event,curse --force --workers 2
