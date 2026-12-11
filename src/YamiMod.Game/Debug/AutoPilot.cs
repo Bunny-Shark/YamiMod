@@ -69,7 +69,13 @@ public static class AutoPilot
                 }
 
                 var energy = player.PlayerCombatState!.Energy;
-                var card = hand.FirstOrDefault(c => c.EnergyCost.Canonical <= energy);
+
+                // 优先攻击牌：测试要验证的是黑暗增长，防御牌不改变黑暗。
+                var card = hand
+                    .Where(c => c.EnergyCost.Canonical <= energy)
+                    .OrderByDescending(c => c.Type == CardType.Attack)
+                    .FirstOrDefault();
+
                 if (card is null)
                 {
                     break;
