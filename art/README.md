@@ -10,6 +10,10 @@ art/
 ├─ references/          # 参考图放这里
 │  ├─ normal.png        # 普通形态（人形 / 小暗）
 │  └─ darkness.png      # darkness / 暗堕形态
+├─ prompts/             # 提示词手册（入库）
+│  ├─ prompt-bible.md   # 角色设定、世界观、STS2 专属槽位
+│  ├─ cards.json        # 88 张卡图逐卡 scene/background
+│  └─ assets.json       # Power/遗物/事件/角色/STS2 图标
 └─ generated/           # 生成结果（已 gitignore）
    ├─ cards/
    ├─ powers/
@@ -53,12 +57,12 @@ generated/character/yamimod-character_select_icon.png
 
 | 类别 | 已生成 | 备注 |
 |---|---|---|
-| 卡图 | 88 / 88 | 75 主卡池 + token + 10 事件卡 + 2 诅咒，已全部接入游戏 |
+| 卡图 | 88 / 88 | 逐卡详细 prompt 已写好；旧图可直接用，需要时加 `--force` 重生成 |
 | Power 图标 | 4 / 7 | 黑暗、暗堕、飞行、自我；缺深渊之核、黄金之闇、造物主 |
 | 遗物图标 | 1 / 14 | 限制器耳饰；其余待生成 |
 | 事件立绘 | 0 / 5 | 待生成 |
 | 角色 | 选择图标 1 | 顶栏图标/锁定版/背景/地图标记待生成 |
-| 选择卡图标 | 0 / 2 | 可选，力量/格挡可复用通用图标 |
+| STS2 专属图标 | 0 / 6 | 能量球、卡面费用、猜拳手势、描边、地图标记 |
 
 当前 API 额度已耗尽：
 
@@ -73,6 +77,12 @@ python art/generate_art.py --powers  --workers 1
 python art/generate_art.py --relics  --workers 1
 python art/generate_art.py --events  --workers 1
 python art/generate_art.py --character
+```
+
+卡图想用新的详细描述重画：
+
+```bash
+python art/generate_art.py --cards --rarity basic,common,uncommon,rare,token,event,curse --force --workers 2
 ```
 
 脚本会自动跳过已存在的文件。

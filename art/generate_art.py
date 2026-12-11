@@ -62,10 +62,128 @@ MODEL = ENV.get("IMAGE_API_MODEL") or DEFAULT_MODEL
 TIMEOUT = int(ENV.get("IMAGE_API_TIMEOUT_MS") or "600000") // 1000
 
 NEG = (
-    " Avoid: text, watermark, signature, logo, UI, HUD, border, frame, low quality, "
-    "blurry, jpeg artifacts, extra limbs, extra fingers, deformed hands, split image, "
-    "multiple views, chibi."
+    " Avoid: text, letters, watermark, signature, logo, UI, HUD, card frame, border, "
+    "low quality, blurry, jpeg artifacts, extra limbs, extra fingers, deformed hands, "
+    "split image, multiple views, character sheet, chibi, 3D render, photorealistic, "
+    "anime screencap, modern streetwear, bright saturated colors, clutter, overexposed, "
+    "duplicate face."
 )
+
+CHARACTER_NORMAL = (
+    "Yami (Golden Darkness / Eve), a petite young woman with very long golden-blonde hair "
+    "in twin tails tied with black ribbons, crimson-red eyes, pale skin, calm emotionless "
+    "kuudere expression. She wears a black sleeveless gothic dress with a large four-point "
+    "silver-gold star emblem on the chest, black detached sleeves, multiple black leather "
+    "belts and buckles at the waist, black thigh straps with buckles, and tall black boots. "
+    "Her power is the darkness: black shadow matter, antique gold light, and floating golden "
+    "geometric sigils."
+)
+
+CHARACTER_DARKNESS = (
+    "Darkfall form of the same character: the same golden-blonde twin-tailed girl, crimson eyes "
+    "glowing, hair floating in a black-and-gold aura, black shadow wings and a red-black clawed "
+    "gauntlet, jagged black-gold armor fragments, elegant but menacing assassin aura. Still "
+    "recognizably the same young woman, not a monster."
+)
+
+STS_STYLE = (
+    "Slay the Spire 2 card illustration style: hand-painted dark fantasy, painterly brushwork, "
+    "strong chiaroscuro, limited palette of black, charcoal, antique gold and crimson, slightly "
+    "gritty ink-and-charcoal texture, clear central silhouette readable at card size, dramatic "
+    "rim light, atmospheric depth."
+)
+
+CARD_PROMPTS = {}
+
+
+def load_card_prompts() -> dict[str, dict]:
+    path = ART / "prompts" / "cards.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {entry["id"]: entry for entry in data}
+    except Exception as exc:
+        log(f"failed to load card prompts: {exc}")
+        return {}
+
+
+CARD_PROMPTS = load_card_prompts()
+
+ASSET_PROMPTS: dict[str, list[dict]] = {}
+
+
+def load_asset_prompts() -> dict[str, list[dict]]:
+    path = ART / "prompts" / "assets.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        log(f"failed to load asset prompts: {exc}")
+        return {}
+    return {key: value for key, value in data.items() if isinstance(value, list)}
+
+
+ASSET_PROMPTS = load_asset_prompts()
+
+
+def asset_spec(group: str, entry: str) -> dict:
+    for spec in ASSET_PROMPTS.get(group, []):
+        if spec.get("entry") == entry:
+            return spec
+    return {}
+
+
+def icon_prompt(kind: str, spec: dict) -> str:
+    """kind: power | relic. Builds a detailed STS2 icon prompt."""
+    if spec:
+        scene = spec.get("scene", "")
+        form = spec.get("form", "normal")
+    else:
+        scene = ""
+        form = "normal"
+
+    palette = (
+        "black, charcoal, antique gold and a touch of crimson"
+        if kind == "power"
+        else "worn black iron, antique gold, aged leather and a touch of crimson"
+    )
+    return (
+        f"{STS_STYLE} Slay the Spire 2 {kind} icon. Subject: {scene} "
+        f"Single centered object, transparent background, bold clean silhouette readable at 64 pixels, "
+        f"strong rim light, {palette}, high contrast, painterly game icon, no text, no border, no UI."
+        + NEG
+    )
+
+
+def asset_icon_prompt(spec: dict) -> str:
+    return (
+        f"{STS_STYLE} Slay the Spire 2 game icon asset. "
+        f"Subject: {spec.get('scene', '')} "
+        "Single centered subject, transparent background, bold clean silhouette, "
+        "high contrast, painterly game art, no text, no border, no UI." + NEG
+    )
+
+
+def scene_prompt(spec: dict, fallback: str) -> str:
+    if not spec:
+        return (
+            f"{STS_STYLE} {fallback} "
+            "Painterly dark fantasy event illustration, atmospheric lighting, no text, no UI." + NEG
+        )
+
+    form = spec.get("form", "none")
+    if form == "normal":
+        character = CHARACTER_NORMAL + " "
+    elif form == "darkness":
+        character = CHARACTER_DARKNESS + " "
+    else:
+        character = ""
+
+    scene = spec.get("scene", "")
+    background = spec.get("background", "")
+    return f"{STS_STYLE} {character}Scene: {scene} Background: {background}" + NEG
 
 
 def log(msg: str) -> None:
@@ -335,12 +453,19 @@ def select_icon() -> int:
     if not normal.exists():
         print("missing art/references/normal.png", flush=True)
         return 2
-    prompt = (
-        "Character select portrait for a dark fantasy roguelike. The same young woman from the "
-        "reference image: long golden-blonde hair, red eyes, black outfit with a silver star emblem, "
-        "black thigh straps and tall boots, standing confident full-body pose, subtle golden darkness "
-        "aura, dark atmospheric background, painterly anime style, high detail." + NEG
-    )
+    spec = asset_spec("character", "CHARACTER_SELECT_ICON")
+    if spec:
+        prompt = (
+            f"{STS_STYLE} Scene: {spec.get('scene', '')} "
+            f"Background: {spec.get('background', '')}" + NEG
+        )
+    else:
+        prompt = (
+            "Character select portrait for a dark fantasy roguelike. The same young woman from the "
+            "reference image: long golden-blonde hair, red eyes, black outfit with a silver star emblem, "
+            "black thigh straps and tall boots, standing confident full-body pose, subtle golden darkness "
+            "aura, dark atmospheric background, painterly anime style, high detail." + NEG
+        )
     raw = post_edit(prompt, [normal], "1024x1024", transparent=False)
     save(raw, OUT / "character" / "yamimod-character_select_icon.png", (1024, 1024), fit="cover")
     return 0
@@ -386,42 +511,49 @@ def card_job(card: dict) -> dict:
     name = card.get("name", "")
     rarity = card.get("rarity", "")
 
-    if type_ in ("curse", "status"):
-        prompt = (
-            f"Dark fantasy card art for the {type_} '{name}'. "
-            f"{TYPE_VISUAL.get(type_, 'ominous darkness')}, black and gold palette, "
-            "painterly anime style, centered composition, no text, no border, no UI." + NEG
-        )
-        return {"out": out, "px": (1024, 768), "fit": "cover", "ref": None, "prompt": prompt, "card": card}
+    spec = CARD_PROMPTS.get(card["id"], {})
+    scene = spec.get("scene")
+    background = spec.get("background")
+    form = spec.get("form", "normal")
 
-    if type_ == "event":
-        prompt = (
-            f"Dark fantasy card art for the event card '{name}'. "
-            "A still-life illustration of the item/theme, black and gold palette, "
-            "painterly anime style, centered composition, no text, no border, no UI." + NEG
-        )
-        return {"out": out, "px": (1024, 768), "fit": "cover", "ref": None, "prompt": prompt, "card": card}
+    if form == "none":
+        ref = None
+        character = ""
+    elif form == "darkness":
+        ref = REF / "darkness.png"
+        character = CHARACTER_DARKNESS + " "
+    else:
+        ref = REF / "normal.png"
+        character = CHARACTER_NORMAL + " "
 
-    visual = SCHOOL_VISUAL.get(school, SCHOOL_VISUAL["general"])
-    action = TYPE_VISUAL.get(type_, TYPE_VISUAL["skill"])
-    prompt = (
-        f"Dark fantasy trading card art for the card '{name}' ({school} / {type_}, {rarity}). "
-        "The same young woman from the reference image: long golden-blonde hair, red eyes, "
-        "black outfit with a silver star emblem. "
-        f"{visual}. {action}. Dynamic composition, black and gold palette, painterly anime style, "
-        "high detail, no text, no border, no UI." + NEG
-    )
+    if scene and background:
+        prompt = (
+            f"{STS_STYLE} {character}"
+            f"Scene: {scene} "
+            f"Background: {background}" + NEG
+        )
+    else:
+        # Fallback for entries not yet in art/prompts/cards.json.
+        visual = SCHOOL_VISUAL.get(school, SCHOOL_VISUAL["general"])
+        action = TYPE_VISUAL.get(type_, TYPE_VISUAL["skill"])
+        prompt = (
+            f"{STS_STYLE} {character}"
+            f"Card: '{name}' ({school} / {type_}, {rarity}). "
+            f"{visual}. {action}." + NEG
+        )
+
     return {
         "out": out,
         "px": (1024, 768),
         "fit": "cover",
-        "ref": REF / "normal.png",
+        "ref": ref,
         "prompt": prompt,
         "card": card,
     }
 
 
-def generate_cards(rarities: set[str], workers: int, attempts: int) -> int:
+def generate_cards(rarities: set[str], workers: int, attempts: int,
+                   force: bool = False) -> int:
     if not (REF / "normal.png").exists():
         print("missing art/references/normal.png", flush=True)
         return 2
@@ -432,7 +564,7 @@ def generate_cards(rarities: set[str], workers: int, attempts: int) -> int:
         if card.get("rarity") not in rarities:
             continue
         job = card_job(card)
-        if job["out"].exists() and job["out"].stat().st_size > 0:
+        if not force and job["out"].exists() and job["out"].stat().st_size > 0:
             log(f"skip existing {job['out'].name}")
             continue
         jobs.append(job)
@@ -495,16 +627,10 @@ def generate_icons(jobs: list[dict], workers: int, attempts: int) -> int:
 
 
 def power_jobs() -> list[dict]:
-    items = [
-        ("DARKFALL_POWER", "black jagged crown and horn sigil with golden cracks, dark aura"),
-        ("FLIGHT_POWER", "a pair of white-gold feather wings with wind arcs"),
-        ("SELF_POWER", "two mirrored feminine silhouettes in black and gold, like a yin-yang"),
-        ("ABYSS_CORE_POWER", "a black sphere with golden rings and a tiny star, abyssal"),
-        ("GOLDEN_DARKNESS_POWER", "a golden sun-crescent with a black core, ornate"),
-        ("CREATOR_POWER", "a golden geometric construct with a water blade and earth rune"),
-    ]
+    specs = ASSET_PROMPTS.get("powers", [])
     jobs = []
-    for entry, visual in items:
+    for spec in specs:
+        entry = spec["entry"]
         out = OUT / "powers" / f"yamimod-{entry.lower()}.png"
         if out.exists() and out.stat().st_size > 0:
             log(f"skip existing {out.name}")
@@ -515,32 +641,16 @@ def power_jobs() -> list[dict]:
             "fit": "contain",
             "transparent": True,
             "ref": None,
-            "prompt": (
-                f"Game power icon, {visual}, centered symbol, transparent background, "
-                "bold clean silhouette, black and gold palette, high contrast, no text." + NEG
-            ),
+            "prompt": icon_prompt("power", spec),
         })
     return jobs
 
 
 def relic_jobs() -> list[dict]:
-    items = [
-        ("TAIYAKI_RELIC", "a golden taiyaki fish-shaped pastry with a warm glow"),
-        ("BOOKMARK_RELIC", "a dark gold bookmark with a red ribbon"),
-        ("BLACK_CAT_CHARM_RELIC", "a black cat charm with glowing gold eyes"),
-        ("NANO_GAUNTLET_RELIC", "a black and gold gauntlet with green nano glow"),
-        ("NANO_REPAIR_RELIC", "a nano repair kit with green-gold nanites"),
-        ("SPACESHIP_KEY_RELIC", "a futuristic blue-gold key shaped like a tiny spaceship"),
-        ("WEAPONIZATION_AMPLIFIER_RELIC", "a black-gold crystal amplifier with a blade motif"),
-        ("SECOND_PERSONA_RELIC", "two black-gold theater masks, one smiling and one serious"),
-        ("GOLDEN_DARKNESS_RELIC", "a golden orb with black darkness swirling inside"),
-        ("LIMITER_RELEASE_RELIC", "a broken golden limiter ring with shards and energy"),
-        ("PLANETARY_ARMOR_RELIC", "a blue-gold planetary armor plate with an orbiting ring"),
-        ("LUNATIQUE_RELIC", "a small blue-gold spaceship compass with a crescent moon"),
-        ("DARKNESS_CORE_RELIC", "a black core with golden rings and purple energy"),
-    ]
+    specs = ASSET_PROMPTS.get("relics", [])
     jobs = []
-    for entry, visual in items:
+    for spec in specs:
+        entry = spec["entry"]
         out = OUT / "relics" / f"yamimod-{entry.lower()}.png"
         if out.exists() and out.stat().st_size > 0:
             log(f"skip existing {out.name}")
@@ -551,24 +661,16 @@ def relic_jobs() -> list[dict]:
             "fit": "contain",
             "transparent": True,
             "ref": None,
-            "prompt": (
-                f"Game relic icon, {visual}, centered, transparent background, "
-                "clean silhouette, black and gold palette, high contrast, no text." + NEG
-            ),
+            "prompt": icon_prompt("relic", spec),
         })
     return jobs
 
 
 def event_jobs() -> list[dict]:
-    items = [
-        ("TAIYAKI_STALL_EVENT", "a night street food stall with warm lanterns and taiyaki"),
-        ("GOLDEN_DARKNESS_MIRROR_EVENT", "an ornate mirror reflecting a golden darkness figure"),
-        ("LUNATIQUE_WRECK_EVENT", "a crashed futuristic spaceship wreck in sand with blue glow"),
-        ("SCHOOL_FESTIVAL_EVENT", "a school festival corridor with lanterns, bento and photos"),
-        ("NANO_LABORATORY_EVENT", "an abandoned nano laboratory with glowing tanks"),
-    ]
+    specs = ASSET_PROMPTS.get("events", [])
     jobs = []
-    for entry, visual in items:
+    for spec in specs:
+        entry = spec["entry"]
         out = OUT / "events" / f"yamimod-{entry.lower()}.png"
         if out.exists() and out.stat().st_size > 0:
             log(f"skip existing {out.name}")
@@ -578,13 +680,23 @@ def event_jobs() -> list[dict]:
             "px": (1024, 1024),
             "fit": "cover",
             "transparent": False,
-            "ref": None,
-            "prompt": (
-                f"Dark fantasy event illustration, {visual}, black and gold palette, "
-                "painterly anime style, atmospheric lighting, no text, no UI." + NEG
-            ),
+            "ref": REF / ("darkness.png" if spec.get("form") == "darkness" else "normal.png")
+            if spec.get("form") in ("normal", "darkness") else None,
+            "prompt": scene_prompt(spec, spec.get("name", entry)),
         })
     return jobs
+
+
+CHARACTER_OUTPUTS = {
+    "MAP_MARKER": ("yamimod-character_map_marker.png", (128, 128)),
+    "CHARACTER_ICON_OUTLINE": ("yamimod-character_icon_outline.png", (256, 256)),
+    "ENERGY_ICON": ("yamimod-energy_icon.png", (128, 128)),
+    "CARD_ENERGY_ICON": ("yamimod-card_energy_icon.png", (128, 128)),
+    "ARM_POINTING": ("yamimod-arm_pointing.png", (256, 256)),
+    "ARM_ROCK": ("yamimod-arm_rock.png", (256, 256)),
+    "ARM_PAPER": ("yamimod-arm_paper.png", (256, 256)),
+    "ARM_SCISSORS": ("yamimod-arm_scissors.png", (256, 256)),
+}
 
 
 def character_assets() -> int:
@@ -606,21 +718,33 @@ def character_assets() -> int:
     locked.save(OUT / "character" / "yamimod-character_select_icon_locked.png", "PNG", optimize=True)
     log("derived locked select icon")
 
-    bg_prompt = (
-        "Dark fantasy character select background, a ruined gothic castle under a huge golden "
-        "darkness moon, black and gold palette, painterly anime style, no characters, no text, no UI." + NEG
-    )
-    raw = post_generation(bg_prompt, "1536x1024", transparent=False)
-    save(raw, OUT / "character" / "yamimod-character_select_bg.png", (1920, 1080), fit="cover")
+    bg = OUT / "character" / "yamimod-character_select_bg.png"
+    if not bg.exists() or bg.stat().st_size == 0:
+        spec = asset_spec("character", "CHARACTER_SELECT_BG")
+        prompt = scene_prompt(spec, "a ruined gothic castle under a huge golden moon")
+        raw = post_generation(prompt, "1536x1024", transparent=False)
+        save(raw, bg, (1920, 1080), fit="cover")
 
-    marker_prompt = (
-        "Game map marker icon, a golden crescent moon with a black core and a small star, "
-        "centered, transparent background, clean silhouette, no text." + NEG
-    )
-    raw = post_generation(marker_prompt, "1024x1024", transparent=True)
-    save(raw, OUT / "character" / "yamimod-character_map_marker.png", (128, 128),
-         fit="contain", transparent=True)
-    return 0
+    jobs = []
+    for spec in ASSET_PROMPTS.get("character", []):
+        entry = spec.get("entry", "")
+        if entry not in CHARACTER_OUTPUTS:
+            continue
+        filename, size = CHARACTER_OUTPUTS[entry]
+        out = OUT / "character" / filename
+        if out.exists() and out.stat().st_size > 0:
+            log(f"skip existing {out.name}")
+            continue
+        jobs.append({
+            "out": out,
+            "px": size,
+            "fit": "contain",
+            "transparent": True,
+            "ref": None,
+            "prompt": asset_icon_prompt(spec),
+        })
+
+    return generate_icons(jobs, workers=2, attempts=4)
 
 
 def main() -> int:
@@ -636,6 +760,8 @@ def main() -> int:
     parser.add_argument("--rarity", default="basic,common")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--attempts", type=int, default=4)
+    parser.add_argument("--force", action="store_true",
+                        help="regenerate cards even if the output file exists")
     args = parser.parse_args()
 
     if not API_KEY:
@@ -650,7 +776,7 @@ def main() -> int:
         return select_icon()
     if args.cards:
         rarities = {value.strip() for value in args.rarity.split(",") if value.strip()}
-        return generate_cards(rarities, args.workers, args.attempts)
+        return generate_cards(rarities, args.workers, args.attempts, force=args.force)
     if args.powers:
         return generate_icons(power_jobs(), args.workers, args.attempts)
     if args.relics:

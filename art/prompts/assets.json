@@ -1,0 +1,295 @@
+{
+  "_comment": "YamiMod 美术资产提示词。scene/background 为英文生图描述，desc_zh 为中文设定说明。角色统一：伊芙（金色之闇），金色双马尾、红瞳、黑色哥特连衣裙、胸口四角星徽章、黑色腿环与长靴。",
+  "powers": [
+    {
+      "entry": "DARKNESS_POWER",
+      "name": "黑暗",
+      "form": "normal",
+      "desc_zh": "小暗的本源能力。黑色暗物质包裹一颗金色核心，周围漂浮金色几何符文与细小的黑色羽毛。象征“安静但危险”的杀手本能。",
+      "scene": "a black orb of shadow matter wrapped in thin antique-gold threads, a small golden crescent floating above it, faint black feathers drifting around, ornate golden geometric sigils orbiting",
+      "background": "transparent"
+    },
+    {
+      "entry": "DARKFALL_POWER",
+      "name": "暗堕",
+      "form": "darkness",
+      "desc_zh": "暗堕形态的印记。黑色锯齿状王冠与双角，裂缝中透出金色光，底部有黑色雾气。代表力量外泄、杀手本能解放。",
+      "scene": "a jagged black crown with two curved horns, golden cracks running through the black metal, black mist and embers rising from the base, menacing but elegant",
+      "background": "transparent"
+    },
+    {
+      "entry": "FLIGHT_POWER",
+      "name": "飞行",
+      "form": "normal",
+      "desc_zh": "小暗的机动能力。一对白金色羽翼，翼尖渐变为黑色，周围有风弧与金色星尘。不是天使翅膀，而是纳米机械构成的战斗翼。",
+      "scene": "a pair of white-and-gold feathered wings with black tips, sharp metallic feather edges, wind arcs and golden stardust swirling around them, dynamic upward sweep",
+      "background": "transparent"
+    },
+    {
+      "entry": "SELF_POWER",
+      "name": "自我",
+      "form": "normal",
+      "desc_zh": "普通形态与暗堕形态的对峙。两个镜像的少女剪影，一个黑金、一个金色，背靠背组成阴阳式圆形。象征小暗对自身力量的接纳。",
+      "scene": "two mirrored feminine silhouettes back to back, one made of black shadow with gold edges, the other made of golden light with black edges, forming a yin-yang circle, long twin-tail hair flowing",
+      "background": "transparent"
+    },
+    {
+      "entry": "ABYSS_CORE_POWER",
+      "name": "深渊之核",
+      "form": "darkness",
+      "desc_zh": "深渊力量的凝结。黑色球体被数道金色圆环锁定，中心有一颗微小的金色星，底部伸出黑色触须般的暗物质。",
+      "scene": "a black abyssal sphere locked by three golden rings, a tiny golden star glowing at its center, black tendrils of shadow matter reaching downward, purple-black energy leaking",
+      "background": "transparent"
+    },
+    {
+      "entry": "GOLDEN_DARKNESS_POWER",
+      "name": "黄金之闇",
+      "form": "darkness",
+      "desc_zh": "小暗的终极形态标志。金色日食/新月环绕黑色核心，放射状金色光芒，边缘有黑色暗物质。华丽、神圣又危险。",
+      "scene": "a golden eclipse crescent surrounding a black core, ornate radiating golden rays, black shadow matter bleeding from the edges, sacred yet ominous, jewel-like detail",
+      "background": "transparent"
+    },
+    {
+      "entry": "CREATOR_POWER",
+      "name": "造物主",
+      "form": "normal",
+      "desc_zh": "创造流派的顶点。金色几何构造体悬浮，左侧是一柄黑水之刃，右侧是土之符文，周围有蓝色水环与黑色岩石碎片。",
+      "scene": "a golden geometric construct floating in the center, a black-water blade on the left, an earth rune on the right, blue water rings and black rock fragments orbiting, precise and architectural",
+      "background": "transparent"
+    }
+  ],
+  "relics": [
+    {
+      "entry": "LIMITER_EARRINGS",
+      "name": "限制器耳饰",
+      "desc_zh": "小暗用来压制暗堕力量的黑色耳饰，金色小环与细链，表面有磨损。",
+      "scene": "a single black-gold earring with a small golden ring and a fine chain, worn metal surface, a tiny star engraved on the ring, soft gold rim light",
+      "background": "transparent"
+    },
+    {
+      "entry": "TAIYAKI_RELIC",
+      "name": "鲷鱼烧",
+      "desc_zh": "小暗最爱的食物。金黄酥脆的鲷鱼烧，冒着热气，暖色灯光。",
+      "scene": "a golden crispy taiyaki fish-shaped pastry, steam rising, a bite taken out showing red bean filling, warm lantern glow, crumbs and a paper wrapper",
+      "background": "transparent"
+    },
+    {
+      "entry": "BOOKMARK_RELIC",
+      "name": "书签",
+      "desc_zh": "小暗读书时用的深金色书签，红色缎带与一枚小星星挂坠。",
+      "scene": "a dark-gold metal bookmark with an engraved star pattern, a deep red silk ribbon, a tiny golden star charm hanging from the top, aged edges",
+      "background": "transparent"
+    },
+    {
+      "entry": "BLACK_CAT_CHARM_RELIC",
+      "name": "黑猫挂饰",
+      "desc_zh": "黑色小猫造型的护身符，金色眼睛与金色铃铛，带一点学园祭的可爱感。",
+      "scene": "a small black cat charm with glowing golden eyes and a tiny golden bell, stitched leather texture, a short black cord, cute but slightly eerie",
+      "background": "transparent"
+    },
+    {
+      "entry": "NANO_GAUNTLET_RELIC",
+      "name": "纳米拳套",
+      "desc_zh": "小暗的纳米机械拳套，黑色装甲板间透出绿色纳米光，关节处有金色纹路。",
+      "scene": "a black-and-gold armored gauntlet, segmented nano-mechanical plates, green nano light glowing between the seams, golden circuit lines, battle-worn",
+      "background": "transparent"
+    },
+    {
+      "entry": "NANO_REPAIR_RELIC",
+      "name": "纳米修复",
+      "desc_zh": "纳米修复装置，小型金属罐中悬浮着绿色与金色的纳米粒子。",
+      "scene": "a compact nano-repair canister, dark metal shell with gold trim, green-gold nanite particles floating inside a glass window, small tubes and a gauge",
+      "background": "transparent"
+    },
+    {
+      "entry": "SPACESHIP_KEY_RELIC",
+      "name": "飞船钥匙",
+      "desc_zh": "露娜提克号的钥匙，蓝色与金色，钥匙柄是小型飞船造型。",
+      "scene": "a futuristic blue-and-gold key, the bow shaped like a tiny spaceship with swept wings, glowing blue core, engraved star chart lines",
+      "background": "transparent"
+    },
+    {
+      "entry": "WEAPONIZATION_AMPLIFIER_RELIC",
+      "name": "武装增幅器",
+      "desc_zh": "黑色水晶增幅装置，内部封着一道金色刃光，用于强化“全身凶器”。",
+      "scene": "a black crystal amplifier with gold metal fittings, a single golden blade of light sealed inside, faint cracks glowing gold, sharp geometric silhouette",
+      "background": "transparent"
+    },
+    {
+      "entry": "SECOND_PERSONA_RELIC",
+      "name": "第二人格",
+      "desc_zh": "两副黑金面具，一副微笑、一副冷峻，代表普通与暗堕两种人格。",
+      "scene": "two black-and-gold theater masks side by side, one gently smiling with gold cracks, one cold and expressionless with red inner glow, connected by a thin chain",
+      "background": "transparent"
+    },
+    {
+      "entry": "GOLDEN_DARKNESS_RELIC",
+      "name": "黄金之闇",
+      "desc_zh": "金色球体内部翻涌着黑色暗物质，表面有日食纹路。",
+      "scene": "a golden orb with black darkness swirling inside like ink, an eclipse pattern etched on the surface, thin gold rings orbiting it, ominous holy glow",
+      "background": "transparent"
+    },
+    {
+      "entry": "LIMITER_RELEASE_RELIC",
+      "name": "限制器解除",
+      "desc_zh": "破碎的金色限制环，碎片向外飞散，中心残留金色与黑色能量。",
+      "scene": "a shattered golden limiter ring, broken segments flying outward, gold and black energy bursting from the center, sharp metal shards, dramatic radial composition",
+      "background": "transparent"
+    },
+    {
+      "entry": "PLANETARY_ARMOR_RELIC",
+      "name": "行星装甲",
+      "desc_zh": "蓝金色的行星级装甲板，表面有大陆与云层纹路，外围环绕一道光环。",
+      "scene": "a blue-and-gold planetary armor plate, continents and cloud patterns etched into the metal, a thin golden orbital ring around it, stars reflected on the surface",
+      "background": "transparent"
+    },
+    {
+      "entry": "LUNATIQUE_RELIC",
+      "name": "月之引力",
+      "desc_zh": "露娜提克号的导航罗盘，蓝金配色，指针是一弯新月。",
+      "scene": "a small blue-and-gold spaceship compass, the needle shaped like a crescent moon, glowing blue star chart dial, gold casing with rivets",
+      "background": "transparent"
+    },
+    {
+      "entry": "DARKNESS_CORE_RELIC",
+      "name": "黑暗核心",
+      "desc_zh": "纯粹的暗物质核心，黑色球体被金色环与紫色能量缠绕。",
+      "scene": "a pure black core sphere wrapped by golden rings and purple-black energy threads, a faint red eye-like glow at the center, abyssal and heavy",
+      "background": "transparent"
+    }
+  ],
+  "events": [
+    {
+      "entry": "TAIYAKI_STALL_EVENT",
+      "name": "鲷鱼烧摊",
+      "form": "normal",
+      "desc_zh": "夜晚祭典的鲷鱼烧摊，暖色灯笼、蒸汽与金色灯光。小暗安静地站在摊前，双手捧着一个刚出炉的鲷鱼烧，表情难得柔和。背景是黑色夜空与远处尖塔。",
+      "scene": "Yami (Golden Darkness), the golden-blonde twin-tailed girl with crimson eyes in a black gothic dress with a silver star emblem, standing quietly at a night festival taiyaki stall, holding a freshly baked golden taiyaki with both hands, a rare soft expression, warm lantern light on her face",
+      "background": "a Japanese night festival street, rows of warm paper lanterns, steam rising from the taiyaki grill, black sky, distant gothic spire silhouette, gold embers in the air"
+    },
+    {
+      "entry": "GOLDEN_DARKNESS_MIRROR_EVENT",
+      "name": "黄金之闇之镜",
+      "form": "darkness",
+      "desc_zh": "废弃礼拜堂中的黑金古镜。镜中映出暗堕形态的小暗：发丝漂浮、红瞳发光、黑金翅膀。镜框雕刻日食与星纹，地面散落黑色花瓣与蜡烛。",
+      "scene": "an ornate black-gold mirror in a ruined chapel, the reflection showing the darkfall form of Yami with floating golden-blonde hair, glowing crimson eyes, black-gold shadow wings and a red-black claw, the real girl standing before it in silhouette",
+      "background": "a ruined gothic chapel, shattered stained glass, black roses and melted candles on a cracked stone floor, a single shaft of golden moonlight, dust motes"
+    },
+    {
+      "entry": "LUNATIQUE_WRECK_EVENT",
+      "name": "露娜提克号残骸",
+      "form": "normal",
+      "desc_zh": "黑色沙海上坠毁的蓝金色宇宙船残骸，断裂的船体透出蓝色能量，弯月挂在夜空。小暗站在残骸前，黑发被风吹起，像在寻找回家的星图。",
+      "scene": "Yami in her black gothic dress standing before a crashed blue-and-gold spaceship hull, wind pulling at her long golden twin-tails, one hand touching the cold metal, calm and searching",
+      "background": "a black desert under a huge crescent moon, half-buried futuristic wreckage, blue energy leaking from broken panels, sand dunes, smoke and drifting sparks"
+    },
+    {
+      "entry": "SCHOOL_FESTIVAL_EVENT",
+      "name": "学园祭",
+      "form": "normal",
+      "desc_zh": "夜晚的学园祭走廊，纸灯笼、摊位、照片墙与便当。小暗穿着黑色哥特裙站在人群中，略显格格不入，但手里拿着朋友给的便当。暖色灯光与黑色夜空对比。",
+      "scene": "Yami in a black gothic dress standing slightly apart in a lively school festival corridor, holding a black bento box, a faint awkward but gentle expression, students and lanterns blurred around her",
+      "background": "a Japanese school festival at night, paper lanterns and food stalls, a photo wall and festival banners, warm orange light, black sky beyond the windows"
+    },
+    {
+      "entry": "NANO_LABORATORY_EVENT",
+      "name": "纳米实验室",
+      "form": "darkness",
+      "desc_zh": "废弃的纳米实验室，绿色与金色光芒的培养槽，破裂的管线，空气中漂浮纳米粒子。小暗的剪影站在中央，暗堕气息与实验室的冷光交织。",
+      "scene": "the silhouette of Yami standing in the center of an abandoned nano laboratory, black-gold darkness aura around her, crimson eyes reflected in the glass tanks",
+      "background": "a ruined nano laboratory, rows of broken glowing green-gold tanks, tangled cables, floating nanite particles, cold sterile light mixed with golden emergency lamps"
+    }
+  ],
+  "character": [
+    {
+      "entry": "CHARACTER_SELECT_ICON",
+      "name": "角色选择立绘",
+      "form": "normal",
+      "px": [1024, 1024],
+      "desc_zh": "选人界面立绘。普通形态小暗全身/大半身，金色双马尾、红瞳、黑色哥特裙与四角星徽章，站姿冷静自信，脚下有黑金暗物质光环。背景是哥特废墟与金色月亮。",
+      "scene": "full-body character select portrait of Yami (Golden Darkness / Eve), a petite young woman with very long golden-blonde twin-tails tied with black ribbons, crimson-red eyes, calm kuudere expression, black sleeveless gothic dress with a large four-point silver-gold star emblem on the chest, black detached sleeves, leather belts and buckles, black thigh straps, tall black boots, confident standing pose, subtle black-and-gold darkness aura and floating golden sigils at her feet",
+      "background": "a ruined gothic castle courtyard at night, a huge golden moon, black spires, floating embers, atmospheric depth, painterly dark fantasy"
+    },
+    {
+      "entry": "CHARACTER_SELECT_BG",
+      "name": "角色选择背景",
+      "form": "none",
+      "px": [1920, 1080],
+      "desc_zh": "选人界面背景，不出现角色。黑色哥特城堡废墟、巨大金色日食月亮、悬浮碎石与金色余烬，留出中间放置立绘的空间。",
+      "scene": "no characters, an empty gothic castle courtyard stage with a clear central space for a character portrait",
+      "background": "a ruined black gothic castle under a huge golden eclipse moon, broken arches and spires, floating stone fragments, golden embers and black mist, dramatic rim light, painterly dark fantasy, cinematic wide composition"
+    },
+    {
+      "entry": "MAP_MARKER",
+      "name": "地图标记",
+      "form": "none",
+      "px": [128, 128],
+      "desc_zh": "地图上的角色标记。金色新月包住黑色核心，旁边一颗小星，强剪影，透明背景。",
+      "scene": "a golden crescent moon embracing a black core, one small golden star at the upper right, bold clean silhouette, readable at 32 pixels",
+      "background": "transparent"
+    },
+    {
+      "entry": "CHARACTER_ICON_OUTLINE",
+      "name": "角色图标描边",
+      "form": "none",
+      "px": [256, 256],
+      "desc_zh": "顶栏角色图标的纯白描边版，用于选中/高亮。由角色图标生成白色剪影。",
+      "scene": "a pure white silhouette outline of the character portrait head and shoulders, clean sharp edge, no interior detail",
+      "background": "transparent"
+    },
+    {
+      "entry": "ENERGY_ICON",
+      "name": "能量球图标",
+      "form": "none",
+      "px": [128, 128],
+      "desc_zh": "《杀戮尖塔 2》专属能量计数器图标。黑金暗物质球，金色环与四角星，中心微微发光。",
+      "scene": "a black sphere of shadow matter with a glowing golden ring and a four-point star at the center, antique gold rim light, jewel-like, bold silhouette readable at 32 pixels",
+      "background": "transparent"
+    },
+    {
+      "entry": "CARD_ENERGY_ICON",
+      "name": "卡面费用图标",
+      "form": "none",
+      "px": [128, 128],
+      "desc_zh": "卡牌左上角费用图标。小型黑金能量球，比能量计数器更简洁。",
+      "scene": "a small black-and-gold energy orb with a four-point star, simple bold shape, high contrast, readable at 24 pixels",
+      "background": "transparent"
+    },
+    {
+      "entry": "ARM_POINTING",
+      "name": "猜拳·指",
+      "form": "normal",
+      "px": [256, 256],
+      "desc_zh": "《杀戮尖塔 2》猜拳事件的“布/指”手势。小暗的右手，黑色分离袖与金色边缘，指尖有淡淡金光。",
+      "scene": "a pale feminine hand pointing forward with the index finger, black detached sleeve with gold trim at the wrist, subtle golden rim light, clean game icon pose",
+      "background": "transparent"
+    },
+    {
+      "entry": "ARM_ROCK",
+      "name": "猜拳·石",
+      "form": "normal",
+      "px": [256, 256],
+      "desc_zh": "猜拳事件的“石头”手势。握拳，黑色袖口，金色指节光。",
+      "scene": "a pale feminine clenched fist, black detached sleeve with gold trim, golden knuckle highlights, clean game icon pose",
+      "background": "transparent"
+    },
+    {
+      "entry": "ARM_PAPER",
+      "name": "猜拳·布",
+      "form": "normal",
+      "px": [256, 256],
+      "desc_zh": "猜拳事件的“布”手势。张开手掌，黑色袖口，金色边缘光。",
+      "scene": "a pale feminine open hand with fingers spread, black detached sleeve with gold trim, golden rim light, clean game icon pose",
+      "background": "transparent"
+    },
+    {
+      "entry": "ARM_SCISSORS",
+      "name": "猜拳·剪刀",
+      "form": "normal",
+      "px": [256, 256],
+      "desc_zh": "猜拳事件的“剪刀”手势。食指与中指伸出，黑色袖口，金色边缘光。",
+      "scene": "a pale feminine hand making a scissors gesture with index and middle fingers, black detached sleeve with gold trim, golden rim light, clean game icon pose",
+      "background": "transparent"
+    }
+  ]
+}
