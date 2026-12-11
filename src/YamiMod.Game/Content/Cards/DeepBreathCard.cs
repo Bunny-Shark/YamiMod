@@ -31,6 +31,11 @@ public sealed class DeepBreathCard : YamiCardModel
         MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        if (await TryWeaponizeAsync(choiceContext, cardPlay))
+        {
+            return;
+        }
+
         await MegaCrit.Sts2.Core.Commands.CreatureCmd.GainBlock(
             Owner.Creature, DynamicVars.Block, cardPlay);
     }

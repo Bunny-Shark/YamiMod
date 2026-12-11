@@ -30,7 +30,7 @@ New-Item -ItemType Directory -Path $gameMods -Force | Out-Null
 Copy-Item -Path (Join-Path $mods "*") -Destination $gameMods -Recurse -Force
 
 # enable autopilot
-Set-Content -Path (Join-Path $gameMods "autopilot.txt") -Value "1" -Encoding ASCII
+Set-Content -Path (Join-Path $gameMods "autopilot.txt") -Value @("1","force-darkfall") -Encoding ASCII
 Write-Host "  autopilot enabled"
 
 if ($NoLaunch) {
@@ -148,7 +148,7 @@ while ((Get-Date) -lt $waitDeadline) {
     Start-Sleep -Seconds 2
 
     $lg = Get-ChildItem $logDir -Filter *.log | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    $done = Select-String -Path $lg.FullName -Pattern "entered darkfall|weaponized" -Encoding UTF8 -ErrorAction SilentlyContinue
+    $done = Select-String -Path $lg.FullName -Pattern "weaponized|debug forced darkfall" -Encoding UTF8 -ErrorAction SilentlyContinue
     if ($done) { break }
 }
 Start-Sleep -Seconds 3
@@ -169,6 +169,8 @@ Write-Host "--- result ---"
 Write-Host ("darkness changes : {0}" -f @($darkness).Count)
 Write-Host ("darkfall entries : {0}" -f @($entered).Count)
 Write-Host ("autopilot plays  : {0}" -f @($autopilot).Count)
+$weaponized = $lines | Where-Object { $_ -match "weaponized" }
+Write-Host ("weaponized      : {0}" -f @($weaponized).Count)
 
 if (@($autopilot).Count -eq 0) {
     Write-Host "FAIL: autopilot did not play any card" -ForegroundColor Red
@@ -177,6 +179,11 @@ if (@($autopilot).Count -eq 0) {
 
 if (@($darkness).Count -eq 0) {
     Write-Host "FAIL: no darkness change recorded" -ForegroundColor Red
+    exit 1
+}
+
+if (@($weaponized).Count -eq 0) {
+    Write-Host "FAIL: no weaponized skill recorded" -ForegroundColor Red
     exit 1
 }
 

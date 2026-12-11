@@ -41,6 +41,33 @@ public static class AutoPilot
         }
     }
 
+    /// <summary>调试开关：autopilot.txt 含 force-darkfall 时，战斗开始即进入暗堕。</summary>
+    private static bool _forceChecked;
+    private static bool _forceDarkfall;
+
+    public static bool ForceDarkfall
+    {
+        get
+        {
+            if (!_forceChecked)
+            {
+                _forceChecked = true;
+                var path = Path.Combine(ModEntry.ModDirectory, "autopilot.txt");
+                if (File.Exists(path))
+                {
+                    var text = File.ReadAllText(path);
+                    _forceDarkfall = text.Contains("force-darkfall", StringComparison.OrdinalIgnoreCase);
+                    if (_forceDarkfall)
+                    {
+                        Log.Info($"[{ModEntry.ModId}] autopilot force-darkfall enabled", 1);
+                    }
+                }
+            }
+
+            return _forceDarkfall;
+        }
+    }
+
     /// <summary>玩家回合开始后自动出牌。fire-and-forget，出错只记日志。</summary>
     public static async void RunTurn(ICombatState combatState, Player player)
     {
@@ -60,6 +87,14 @@ public static class AutoPilot
 
             var context = new BlockingPlayerChoiceContext();
 
+            // 调试：强制进入暗堕，用来验证凶器化。
+            if (ForceDarkfall)
+            {
+                await Integration.Combat.YamiCombatBridge.ForceDarkfall(context, player);
+            }
+
+            var isDarkfall = Integration.Combat.YamiCombatStore.For(player).IsDarkfall;
+
             for (var guard = 0; guard < 20; guard++)
             {
                 var hand = player.PlayerCombatState?.Hand?.Cards;
@@ -70,8 +105,12 @@ public static class AutoPilot
 
                 var energy = player.PlayerCombatState!.Energy;
 
-                // 优先攻击牌：测试要验证的是黑暗增长，防御牌不改变黑暗。
-                var card = hand
+                // 暗堕中优先出技能，验证凶器化；否则优先攻击，验证黑暗增长。
+                var card = isDarkfall
+                    ? hand.Where(c => c.Type == CardType.Skill && c.EnergyCost.Canonical <= energy).FirstOrDefault()
+                    : null;
+
+                card ??= hand
                     .Where(c => c.EnergyCost.Canonical <= energy)
                     .OrderByDescending(c => c.Type == CardType.Attack)
                     .FirstOrDefault();

@@ -33,6 +33,11 @@ public sealed class TransformCard : YamiCardModel
         MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        if (await TryWeaponizeAsync(choiceContext, cardPlay))
+        {
+            return;
+        }
+
         await MegaCrit.Sts2.Core.Commands.CardPileCmd.Draw(
             choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }

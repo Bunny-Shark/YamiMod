@@ -9,6 +9,7 @@ using YamiMod.Core.Identifiers;
 using YamiMod.Core.Models;
 using YamiMod.Core.Rules;
 using YamiMod.Core.State;
+using YamiMod.Game.Content;
 using YamiMod.Game.Content.Powers;
 
 namespace YamiMod.Game.Integration.Combat;
@@ -31,6 +32,62 @@ public static class YamiCombatBridge
         if (player.Relics.Any(r => r.Id.Entry.Contains("LIMITER_EARRINGS", StringComparison.OrdinalIgnoreCase)))
         {
             DarknessRules.Change(state, 2, RuleSource.CombatStart());
+        }
+    }
+
+    /// <summary>调试：直接把状态推到暗堕（仅 autopilot 使用）。</summary>
+    public static async Task ForceDarkfall(PlayerChoiceContext choiceContext, Player player)
+    {
+        var state = YamiCombatStore.For(player);
+        if (state.IsDarkfall)
+        {
+            return;
+        }
+
+        DarknessRules.Change(state, DarknessRules.Max, RuleSource.DarkfallEntry());
+        DarkfallRules.Enter(state);
+
+        await PowerCmd.Apply(
+            choiceContext, ModelDb.Power<DarkfallPower>().ToMutable(),
+            player.Creature, 1, player.Creature, null, false);
+
+        await SyncPowers(choiceContext, player, state);
+
+        MegaCrit.Sts2.Core.Logging.Log.Info(
+            $"[{ModEntry.ModId}] debug forced darkfall, darkness {state.Darkness}", 1);
+    }
+
+    /// <summary>凶器化：消耗该牌，对生命最低的敌人造成 3 + 费用×2 伤害。</summary>
+    public static async Task WeaponizeAsync(
+        PlayerChoiceContext choiceContext,
+        Player player,
+        YamiCardModel card)
+    {
+        try
+        {
+            var damage = WeaponizationRules.DamageFor(card.EnergyCost.Canonical);
+            var combat = CombatManager.Instance?.DebugOnlyGetState();
+
+            var target = combat?.HittableEnemies
+                .OrderBy(e => e.CurrentHp)
+                .ThenBy(e => e.CombatId)
+                .FirstOrDefault();
+
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[{ModEntry.ModId}] weaponized {card.Id} cost={card.EnergyCost.Canonical} damage={damage}", 1);
+
+            if (target is not null)
+            {
+                await CreatureCmd.Damage(
+                    choiceContext, target, damage, ValueProp.Unpowered,
+                    player.Creature, card, null);
+            }
+
+            await CardCmd.Exhaust(choiceContext, card, causedByEthereal: false, skipVisuals: false);
+        }
+        catch (Exception ex)
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Error($"[{ModEntry.ModId}] weaponization failed: {ex}", 1);
         }
     }
 

@@ -54,6 +54,44 @@ public abstract class YamiCardModel : CustomCardModel
     public static int DarknessDeltaOf(CardModel card) =>
         card is YamiCardModel yami ? yami.DarknessDelta : 0;
 
+    /// <summary>
+    /// 凶器化拦截（角色设计 §1.3）。
+    ///
+    /// 为什么不在 OnPlay 上打 Harmony 补丁：
+    /// OnPlay 是 virtual，补丁基类方法拦不住子类重写；
+    /// 且 CardCmd.AutoPlay 也不一定走 OnPlayWrapper（2026-12-11 实测两者都拦不到）。
+    /// 因此在每个技能 / 能力的 OnPlay 开头显式调用本方法。
+    /// </summary>
+    /// <returns>true 表示已被凶器化替换，调用方应立即 return。</returns>
+    protected async Task<bool> TryWeaponizeAsync(
+        MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
+    {
+        var owner = cardPlay.Player;
+        var isDarkfall = owner is not null && Integration.Combat.YamiCombatStore.For(owner).IsDarkfall;
+        MegaCrit.Sts2.Core.Logging.Log.Info(
+            $"[{ModEntry.ModId}] weaponize check {Id}: type={Type} player={(owner is null ? "null" : owner.Character?.GetType().Name)} darkfall={isDarkfall}",
+            1);
+
+        if (Type == CardType.Attack || this is Cards.RestraintCard)
+        {
+            return false;
+        }
+
+        if (owner?.Character is not Content.Characters.YamiCharacter)
+        {
+            return false;
+        }
+
+        if (!isDarkfall)
+        {
+            return false;
+        }
+
+        await Integration.Combat.YamiCombatBridge.WeaponizeAsync(choiceContext, owner, this);
+        return true;
+    }
+
     /// <summary>SlashCard → SLASH_CARD。</summary>
     private static string ToUpperSnake(string name)
     {
