@@ -45,6 +45,7 @@ public static class AutoPilot
     private static bool _forceChecked;
     private static bool _forceDarkfall;
     private static bool _testDeck;
+    private static bool _allCards;
 
     public static bool ForceDarkfall
     {
@@ -65,6 +66,16 @@ public static class AutoPilot
         }
     }
 
+    /// <summary>调试开关：autopilot.txt 含 all-cards 时使用全部已实现卡牌并提高能量。</summary>
+    public static bool AllCards
+    {
+        get
+        {
+            EnsureFlags();
+            return _allCards;
+        }
+    }
+
     private static void EnsureFlags()
     {
         if (_forceChecked)
@@ -82,6 +93,7 @@ public static class AutoPilot
         var text = File.ReadAllText(path);
         _forceDarkfall = text.Contains("force-darkfall", StringComparison.OrdinalIgnoreCase);
         _testDeck = text.Contains("test-deck", StringComparison.OrdinalIgnoreCase);
+        _allCards = text.Contains("all-cards", StringComparison.OrdinalIgnoreCase);
 
         if (_forceDarkfall)
         {
@@ -91,6 +103,11 @@ public static class AutoPilot
         if (_testDeck)
         {
             Log.Info($"[{ModEntry.ModId}] autopilot test-deck enabled", 1);
+        }
+
+        if (_allCards)
+        {
+            Log.Info($"[{ModEntry.ModId}] autopilot all-cards enabled", 1);
         }
     }
 
@@ -118,11 +135,11 @@ public static class AutoPilot
         {
             var context = new BlockingPlayerChoiceContext();
 
-            // 调试：四闭环测试时给足能量，确保高费能力牌也能被自动打出。
-            if (TestDeck && player.PlayerCombatState is not null)
+            // 调试：测试牌组时给足能量，确保高费能力牌也能被自动打出。
+            if ((TestDeck || AllCards) && player.PlayerCombatState is not null)
             {
                 await PlayerCmd.GainEnergy(10, player);
-                Log.Info($"[{ModEntry.ModId}] autopilot test-deck energy {player.PlayerCombatState.Energy}", 1);
+                Log.Info($"[{ModEntry.ModId}] autopilot test energy {player.PlayerCombatState.Energy}", 1);
             }
 
             // 调试：强制进入暗堕，用来验证凶器化。

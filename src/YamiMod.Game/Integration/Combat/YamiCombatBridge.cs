@@ -123,10 +123,11 @@ public static class YamiCombatBridge
     {
         var state = YamiCombatStore.For(player);
 
-        // 本回合计数先于黑暗变化，供连斩 / 土枪 / 造物主读取。
+        // 本回合计数先于黑暗变化，供连斩 / 土枪 / 造物主 / 巨人王读取。
         if (card is Content.Cards.Tokens.WaterBladeTokenCard)
         {
             state.Turn.TokenPlayed = true;
+            state.Turn.TokensPlayed++;
         }
 
         if (card.Type == MegaCrit.Sts2.Core.Entities.Cards.CardType.Attack)
@@ -144,25 +145,36 @@ public static class YamiCombatBridge
             darknessDelta = 0;
         }
 
-        if (darknessDelta == 0)
+        if (darknessDelta != 0)
         {
-            return;
+            var change = DarknessRules.Change(
+                state, darknessDelta, RuleSource.Card(new ContentId(card.Id.ToString())));
+
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] darkness {state.Darkness} (delta {darknessDelta}) after {card.Id}", 1);
+
+            // 自我：每回合第一次因卡牌效果降低黑暗时抽 1（角色设计 §3.4）。
+            if (change.Applied < 0 && state.Combat.SelfDeployed && !state.Turn.DarknessDownTriggered)
+            {
+                state.Turn.DarknessDownTriggered = true;
+                await CardPileCmd.Draw(choiceContext, 1, player);
+            }
+
+            await SyncPowers(choiceContext, player, state);
         }
 
-        var change = DarknessRules.Change(
-            state, darknessDelta, RuleSource.Card(new ContentId(card.Id.ToString())));
-
-        MegaCrit.Sts2.Core.Logging.Log.Info(
-            $"[YamiMod] darkness {state.Darkness} (delta {darknessDelta}) after {card.Id}", 1);
-
-        // 自我：每回合第一次因卡牌效果降低黑暗时抽 1（角色设计 §3.4）。
-        if (change.Applied < 0 && state.Combat.SelfDeployed && !state.Turn.DarknessDownTriggered)
+        // 觉醒预兆：每回合第一次黑暗 ≥8 时抽牌。
+        if (state.Darkness >= 8
+            && state.Combat.OmenDeployed
+            && !state.Turn.HighDarknessTriggered)
         {
-            state.Turn.DarknessDownTriggered = true;
-            await CardPileCmd.Draw(choiceContext, 1, player);
+            state.Turn.HighDarknessTriggered = true;
+            await CardPileCmd.Draw(choiceContext, state.Combat.OmenDraw, player);
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] omen draw {state.Combat.OmenDraw}", 1);
         }
 
-        await SyncPowers(choiceContext, player, state);
+        // 即使本牌不改变黑暗，也可能被觉醒等效果设为 10，需要检查入场。
         await TryEnterDarkfall(choiceContext, combatState, player, state);
     }
 
@@ -174,7 +186,40 @@ public static class YamiCombatBridge
     {
         var state = YamiCombatStore.For(player);
 
-        // 第 2 步：回合结束效果（造物主）。
+        // 第 2 步：召唤物伤害（不吃力量、不触发攻击遗物）。
+        foreach (var summon in SummonRules.Active(state).ToList())
+        {
+            if (summon.HitsAll)
+            {
+                foreach (var enemy in combatState.HittableEnemies)
+                {
+                    await CreatureCmd.Damage(
+                        choiceContext, enemy, summon.DamagePerTurn, ValueProp.Unpowered,
+                        player.Creature, null, null);
+                }
+            }
+            else
+            {
+                var target = combatState.HittableEnemies
+                    .OrderBy(e => e.CurrentHp)
+                    .ThenBy(e => e.CombatId)
+                    .FirstOrDefault();
+
+                if (target is not null)
+                {
+                    await CreatureCmd.Damage(
+                        choiceContext, target, summon.DamagePerTurn, ValueProp.Unpowered,
+                        player.Creature, null, null);
+                }
+            }
+
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] summon {summon.Id} damage {summon.DamagePerTurn} all={summon.HitsAll}", 1);
+        }
+
+        SummonRules.Tick(state);
+
+        // 造物主。
         if (state.Combat.CreatorDeployed && state.Turn.TokenPlayed)
         {
             var damage = state.Combat.CreatorDamage;
@@ -187,6 +232,22 @@ public static class YamiCombatBridge
 
             MegaCrit.Sts2.Core.Logging.Log.Info(
                 $"[YamiMod] creator aoe {damage}", 1);
+        }
+
+        // 第 3 步：沉沦等回合结束允许获得的黑暗，并检查入场。
+        if (state.Combat.SinkDeployed)
+        {
+            DarknessRules.Change(state, 1, RuleSource.TurnEnd());
+            if (state.Combat.SinkDrawIfHigh && state.Darkness >= 8)
+            {
+                await CardPileCmd.Draw(choiceContext, 1, player);
+            }
+
+            await SyncPowers(choiceContext, player, state);
+            await TryEnterDarkfall(choiceContext, combatState, player, state);
+
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] sink darkness {state.Darkness}", 1);
         }
 
         if (!state.IsDarkfall)
@@ -211,6 +272,24 @@ public static class YamiCombatBridge
 
             DarkfallRules.Exit(state, ignoreExhaustion);
             await RemoveDarkfallPower(choiceContext, player);
+
+            // 双重人格：暗堕结束时抽牌；仅本场第一次退出回复。
+            if (state.Combat.DualPersonaDeployed)
+            {
+                if (state.Combat.DualPersonaDraw > 0)
+                {
+                    await CardPileCmd.Draw(choiceContext, state.Combat.DualPersonaDraw, player);
+                }
+
+                if (!state.Combat.DualPersonaHealUsed && state.Combat.DualPersonaHeal > 0)
+                {
+                    state.Combat.DualPersonaHealUsed = true;
+                    await CreatureCmd.Heal(player.Creature, state.Combat.DualPersonaHeal, playAnim: true);
+                }
+
+                MegaCrit.Sts2.Core.Logging.Log.Info(
+                    $"[YamiMod] dual persona draw {state.Combat.DualPersonaDraw}", 1);
+            }
         }
 
         await SyncPowers(choiceContext, player, state);
@@ -265,7 +344,7 @@ public static class YamiCombatBridge
     }
 
     /// <summary>把 Core 的黑暗值同步到可见 Power（只做镜像，不参与规则）。</summary>
-    private static async Task SyncPowers(
+    public static async Task SyncPowers(
         PlayerChoiceContext choiceContext,
         Player player,
         YamiCombatState state)

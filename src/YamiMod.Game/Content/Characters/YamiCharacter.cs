@@ -38,6 +38,32 @@ public sealed class YamiCharacter : CharacterModel
     {
         get
         {
+            if (Debug.AutoPilot.AllCards)
+            {
+                // 全卡池冒烟测试：每个已实现卡牌各 1 张，token/事件/诅咒除外。
+                var pool = ModelDb.CardPool<YamiCardPool>();
+                foreach (var card in pool.AllCards)
+                {
+                    if (card is not YamiCardModel)
+                    {
+                        continue;
+                    }
+
+                    if (card.Rarity is CardRarity.Token
+                        or CardRarity.Curse
+                        or CardRarity.Status
+                        or CardRarity.Event
+                        or CardRarity.Quest)
+                    {
+                        continue;
+                    }
+
+                    yield return card;
+                }
+
+                yield break;
+            }
+
             if (Debug.AutoPilot.TestDeck)
             {
                 // 四闭环测试牌组（技术设计 §18 阶段三）。

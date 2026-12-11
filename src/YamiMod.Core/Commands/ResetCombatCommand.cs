@@ -31,5 +31,20 @@ public static class ResetCombatCommand
         state.Combat.CreatorDamage = 0;
         state.Combat.GoldenWeaponBonus = 0;
         state.Combat.BookmarkPending = false;
+        state.Combat.FullWeaponNormal = 0;
+        state.Combat.FullWeaponDarkfall = 0;
+        state.Combat.ArmamentNormal = 0;
+        state.Combat.ArmamentDarkfall = 0;
+        state.Combat.SpaceDominionDeployed = false;
+        state.Combat.SinkDeployed = false;
+        state.Combat.SinkDrawIfHigh = false;
+        state.Combat.OmenDeployed = false;
+        state.Combat.OmenDraw = 0;
+        state.Combat.DualPersonaDeployed = false;
+        state.Combat.DualPersonaDraw = 0;
+        state.Combat.DualPersonaHeal = 0;
+        state.Combat.DualPersonaHealUsed = false;
+        state.Combat.WormholeMasterCharges = 0;
+        state.Combat.WormholeMasterReduce = 0;
     }
 }

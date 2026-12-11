@@ -1,5 +1,6 @@
 using System.Text;
 using BaseLib.Abstracts;
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -8,6 +9,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.ValueProps;
 using YamiMod.Core.Rules;
 using YamiMod.Core.State;
@@ -57,21 +59,39 @@ public abstract class YamiCardModel : CustomCardModel
 
     protected bool IsDarkfall(CardPlay cardPlay) => StateOf(cardPlay).IsDarkfall;
 
-    /// <summary>本牌本次出牌的武装池加成（每敌人每牌一次，伤害管线 §6）。</summary>
-    protected int AttackBonus(CardPlay cardPlay)
+    /// <summary>
+    /// 计算并消耗本牌本次出牌的武装池加成（每敌人每牌一次，伤害管线 §6）。
+    /// 顺带消耗「蓄力」的下一张攻击加成。
+    /// </summary>
+    protected int TakeAttackBonus(CardPlay cardPlay)
     {
         var state = StateOf(cardPlay);
+
         var bonus = WeaponBonusRules.IntervalBonus(state.Darkness, state.IsDarkfall, HasDarkfallEntry);
         if (state.IsDarkfall)
         {
             bonus += state.Combat.GoldenWeaponBonus;
         }
 
-        // 纳米拳套：每回合第一张攻击牌 +2 武装加成。
-        if (state.Turn.AttacksPlayed == 0 && HasRelic(cardPlay.Player, "NANO_GAUNTLET_RELIC"))
+        if (state.Turn.AttacksPlayed == 0)
         {
-            bonus += 2;
+            bonus += state.IsDarkfall
+                ? state.Combat.FullWeaponDarkfall
+                : state.Combat.FullWeaponNormal;
+
+            // 纳米拳套：每回合第一张攻击牌 +2 武装加成。
+            if (HasRelic(cardPlay.Player, "NANO_GAUNTLET_RELIC"))
+            {
+                bonus += 2;
+            }
         }
+
+        bonus += state.IsDarkfall
+            ? state.Combat.ArmamentDarkfall
+            : state.Combat.ArmamentNormal;
+
+        bonus += state.Turn.NextAttackBonus;
+        state.Turn.NextAttackBonus = 0;
 
         return bonus;
     }
@@ -84,8 +104,8 @@ public abstract class YamiCardModel : CustomCardModel
         StateOf(cardPlay).IsDarkfall ? darkfall : normal;
 
     /// <summary>
-    /// 结算一次攻击。武装加成只作用于第一段，符合「每个敌人每张牌至多一次」。
-    /// 多段拆成多次 Attack，避免重复加算武装。
+    /// 结算一次攻击。武装加成只作用于每个敌人的第一段，符合「每个敌人每张牌至多一次」。
+    /// 多段拆成多次 Attack；空间折叠/空间主宰会把整张牌扩展到所有敌人。
     /// </summary>
     protected async Task AttackAsync(
         PlayerChoiceContext choiceContext,
@@ -94,12 +114,39 @@ public abstract class YamiCardModel : CustomCardModel
         int baseDamage,
         int hits = 1)
     {
-        var bonus = AttackBonus(cardPlay);
+        var state = StateOf(cardPlay);
+        var bonus = TakeAttackBonus(cardPlay);
+
+        var hitAll = state.Turn.AttacksHitAll
+            || (state.Combat.SpaceDominionDeployed && state.Turn.AttacksPlayed == 0);
 
         MegaCrit.Sts2.Core.Logging.Log.Info(
-            $"[{ModEntry.ModId}] attack {Id} base={baseDamage} bonus={bonus} hits={hits} darkfall={IsDarkfall(cardPlay)}",
+            $"[{ModEntry.ModId}] attack {Id} base={baseDamage} bonus={bonus} hits={hits} " +
+            $"darkfall={state.IsDarkfall} hitAll={hitAll}",
             1);
 
+        if (hitAll)
+        {
+            var enemies = CombatState?.HittableEnemies?.ToList() ?? new List<Creature>();
+            foreach (var enemy in enemies)
+            {
+                await AttackSingleAsync(choiceContext, cardPlay, enemy, baseDamage, hits, bonus);
+            }
+        }
+        else
+        {
+            await AttackSingleAsync(choiceContext, cardPlay, target, baseDamage, hits, bonus);
+        }
+    }
+
+    private async Task AttackSingleAsync(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay,
+        Creature target,
+        int baseDamage,
+        int hits,
+        int bonus)
+    {
         for (var hit = 0; hit < hits; hit++)
         {
             var damage = baseDamage + (hit == 0 ? bonus : 0);
@@ -149,11 +196,180 @@ public abstract class YamiCardModel : CustomCardModel
         }
     }
 
+    protected Task ApplyWeakAsync(PlayerChoiceContext choiceContext, Creature target, int amount) =>
+        PowerCmd.Apply<WeakPower>(choiceContext, target, amount, Owner.Creature, this, false);
+
+    protected Task ApplyStrengthAsync(PlayerChoiceContext choiceContext, int amount) =>
+        PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this, false);
+
+    protected Task GainEnergyAsync(int amount) => PlayerCmd.GainEnergy(amount, Owner);
+
+    protected async Task GainFlightAsync(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay,
+        int amount)
+    {
+        await PowerCmd.Apply(
+            choiceContext,
+            ModelDb.Power<Content.Powers.FlightPower>().ToMutable(),
+            Owner.Creature,
+            amount,
+            Owner.Creature,
+            this,
+            false);
+
+        StateOf(cardPlay).FlightStacks += amount;
+    }
+
+    /// <summary>无视格挡的伤害，仍吃力量与武装。</summary>
+    protected async Task DamageUnblockedAsync(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay,
+        Creature target,
+        int baseDamage)
+    {
+        var bonus = TakeAttackBonus(cardPlay);
+        await CreatureCmd.Damage(
+            choiceContext,
+            target,
+            baseDamage + bonus,
+            ValueProp.Move | ValueProp.Unblockable,
+            Owner.Creature,
+            this,
+            cardPlay);
+    }
+
+    /// <summary>随机目标的多段伤害，不吃力量与武装。</summary>
+    protected async Task AttackRandomUnpoweredAsync(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay,
+        int damagePerHit,
+        int hits)
+    {
+        var enemies = CombatState?.HittableEnemies;
+        if (enemies is null || enemies.Count == 0)
+        {
+            return;
+        }
+
+        for (var hit = 0; hit < hits; hit++)
+        {
+            var target = Rng.Chaotic.NextItem(enemies);
+            if (target is null)
+            {
+                continue;
+            }
+
+            await DamageCmd
+                .Attack(damagePerHit)
+                .Unpowered()
+                .FromCard(this, cardPlay)
+                .Targeting(target)
+                .WithHitFx(VfxCmd.slashPath)
+                .Execute(choiceContext);
+        }
+    }
+
+    protected async Task DiscardHandAsync(PlayerChoiceContext choiceContext, int count)
+    {
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, count);
+        var selected = await CardSelectCmd.FromHandForDiscard(
+            choiceContext, Owner, prefs, _ => true, this);
+
+        if (selected is not null && selected.Any())
+        {
+            await CardCmd.Discard(choiceContext, selected);
+        }
+    }
+
+    protected async Task ExhaustHandAsync(PlayerChoiceContext choiceContext, int count)
+    {
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, count);
+        var selected = await CardSelectCmd.FromHand(
+            choiceContext, Owner, prefs, card => card != this, this);
+
+        foreach (var card in selected)
+        {
+            await CardCmd.Exhaust(choiceContext, card, causedByEthereal: false, skipVisuals: false);
+        }
+    }
+
+    protected async Task RetrieveFromDiscardAsync(PlayerChoiceContext choiceContext, int count)
+    {
+        var pile = Owner.PlayerCombatState?.DiscardPile;
+        if (pile is null || pile.IsEmpty)
+        {
+            return;
+        }
+
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, count);
+        var selected = await CardSelectCmd.FromCombatPile(choiceContext, pile, Owner, prefs);
+
+        foreach (var card in selected)
+        {
+            await CardPileCmd.Add(
+                card, PileType.Hand, CardPilePosition.Top, clonedBy: null, skipVisuals: false);
+        }
+    }
+
+    /// <summary>把玩家身上的可转移负面状态（全部层数）转移给目标。</summary>
+    protected async Task TransferDebuffsAsync(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        int count)
+    {
+        var transferable = Owner.Creature.Powers
+            .Where(power => power switch
+            {
+                VulnerablePower => true,
+                WeakPower => true,
+                PoisonPower => true,
+                StrengthPower strength => strength.Amount < 0,
+                DexterityPower dexterity => dexterity.Amount < 0,
+                _ => false
+            })
+            .Take(count)
+            .ToList();
+
+        foreach (var power in transferable)
+        {
+            var amount = power.Amount;
+            await PowerCmd.Remove(power);
+
+            switch (power)
+            {
+                case VulnerablePower:
+                    await PowerCmd.Apply<VulnerablePower>(
+                        choiceContext, target, amount, Owner.Creature, this, false);
+                    break;
+                case WeakPower:
+                    await PowerCmd.Apply<WeakPower>(
+                        choiceContext, target, amount, Owner.Creature, this, false);
+                    break;
+                case PoisonPower:
+                    await PowerCmd.Apply<PoisonPower>(
+                        choiceContext, target, amount, Owner.Creature, this, false);
+                    break;
+                case StrengthPower:
+                    await PowerCmd.Apply<StrengthPower>(
+                        choiceContext, target, amount, Owner.Creature, this, false);
+                    break;
+                case DexterityPower:
+                    await PowerCmd.Apply<DexterityPower>(
+                        choiceContext, target, amount, Owner.Creature, this, false);
+                    break;
+            }
+        }
+    }
+
+    protected void AddSummon(CardPlay cardPlay, string id, int damage, int turns, bool hitsAll) =>
+        StateOf(cardPlay).AddSummon(new SummonState(id, damage, turns, hitsAll));
+
     public override List<(string, string)> Localization
     {
         get
         {
-            var id = $"{ModEntry.ModId}-{ToUpperSnake(GetType().Name)}";
+            var id = $"{ModEntry.ModId.ToUpperInvariant()}-{ToUpperSnake(GetType().Name)}";
             return new List<(string, string)>
             {
                 ($"{id}.title", CardTitle),

@@ -114,6 +114,31 @@ turn end decay 2 (深渊之核已部署)
 token 加成、滑翔给飞行、解放/闪身/屏息改变黑暗、黄金之闇/深渊之核/
 自我正常部署。
 
+### 全卡池冒烟（2026-12-11）
+
+75 张主卡池 + 水刃 token 已全部实现。用 `autopilot.txt` 的 `all-cards`
+开关加载全卡池牌组：
+
+```text
+autoslay.txt: YAMIALL5
+autopilot.txt: 1 / all-cards
+```
+
+实测一局打出 **78 个不同卡牌 ID**，无 YamiMod 异常、无 `turn loop died`，
+推进到 Act 3。
+
+```text
+summon 38
+creator aoe 2
+wormhole master 6
+missing localization keys: 0
+```
+
+已知近似：
+
+- 变形（力量 / 格挡二选一）暂默认选择力量，等待战斗内二选一 UI；
+- 虫洞大师的伤害转移与「无其他敌人 -30%」均已接入。
+
 ### 宝箱房与进度存档兼容修复（2026-12-11）
 
 | 问题 | 根因 | 处理 |

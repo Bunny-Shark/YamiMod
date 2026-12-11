@@ -107,3 +107,41 @@ public static class TreasureRoomAnimInPatch
         return null;
     }
 }
+
+/// <summary>AnimOut 与 AnimIn 有同样的 ScreenStateTracker 空引用，同样兜底。</summary>
+[HarmonyPatch(typeof(NTreasureRoomRelicCollection), nameof(NTreasureRoomRelicCollection.AnimOut))]
+public static class TreasureRoomAnimOutPatch
+{
+    [HarmonyTranspiler]
+    public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    {
+        var target = AccessTools.Method(
+            typeof(ScreenStateTracker), nameof(ScreenStateTracker.SetIsInSharedRelicPickingScreen));
+        var replacement = AccessTools.Method(
+            typeof(TreasureRoomAnimInPatch), nameof(TreasureRoomAnimInPatch.SafeSetIsInSharedRelicPicking));
+
+        foreach (var instruction in instructions)
+        {
+            if (instruction.opcode == OpCodes.Callvirt
+                && instruction.operand is System.Reflection.MethodInfo method
+                && method == target)
+            {
+                instruction.opcode = OpCodes.Call;
+                instruction.operand = replacement;
+            }
+
+            yield return instruction;
+        }
+    }
+
+    [HarmonyFinalizer]
+    public static Exception? Finalizer(Exception? __exception)
+    {
+        if (__exception is not null)
+        {
+            Log.Error($"[{ModEntry.ModId}] treasure AnimOut threw, continuing: {__exception}", 1);
+        }
+
+        return null;
+    }
+}

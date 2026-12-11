@@ -31,4 +31,42 @@ public sealed class CombatTriggerState
 
     /// <summary>书签：本场第一次基础抽牌额外 +1 是否还没用掉。</summary>
     public bool BookmarkPending { get; internal set; }
+
+    /// <summary>全身凶器：已部署时的第一张攻击牌武装加成（普通 / 暗堕）。</summary>
+    public int FullWeaponNormal { get; internal set; }
+
+    public int FullWeaponDarkfall { get; internal set; }
+
+    /// <summary>武装化：已部署时所有攻击牌的武装加成（普通 / 暗堕）。</summary>
+    public int ArmamentNormal { get; internal set; }
+
+    public int ArmamentDarkfall { get; internal set; }
+
+    /// <summary>空间主宰：已部署时每回合第一张攻击命中所有敌人。</summary>
+    public bool SpaceDominionDeployed { get; internal set; }
+
+    /// <summary>沉沦：已部署时回合结束黑暗 +1。</summary>
+    public bool SinkDeployed { get; internal set; }
+
+    /// <summary>沉沦强化：黑暗 ≥8 时抽 1。</summary>
+    public bool SinkDrawIfHigh { get; internal set; }
+
+    /// <summary>觉醒预兆：已部署时每回合第一次黑暗 ≥8 抽牌。</summary>
+    public bool OmenDeployed { get; internal set; }
+
+    public int OmenDraw { get; internal set; }
+
+    /// <summary>双重人格：已部署时退出暗堕抽牌，并首次退出回复。</summary>
+    public bool DualPersonaDeployed { get; internal set; }
+
+    public int DualPersonaDraw { get; internal set; }
+
+    public int DualPersonaHeal { get; internal set; }
+
+    public bool DualPersonaHealUsed { get; internal set; }
+
+    /// <summary>虫洞大师：剩余转移次数与无其他敌人时的减伤百分比。</summary>
+    public int WormholeMasterCharges { get; internal set; }
+
+    public int WormholeMasterReduce { get; internal set; }
 }
