@@ -272,6 +272,55 @@ public static class LocManagerInitializePatch
                 ["YAMIMOD-CREATOR_POWER.description"] = "回合结束若本回合打出过「水刃」，对所有敌人造成伤害。"
             });
 
+            Merge("events", new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["YAMIMOD-TAIYAKI_STALL_EVENT.title"] = "深夜的鲷鱼烧摊",
+                ["YAMIMOD-TAIYAKI_STALL_EVENT.pages.INITIAL.description"] = "街角亮着一盏小灯。摊主把刚出炉的鲷鱼烧递过来，热气在夜色里散开。",
+                ["YAMIMOD-TAIYAKI_STALL_EVENT.pages.FINISHED.description"] = "你带着温热的鲷鱼烧离开了小摊。",
+                ["YAMIMOD-TAIYAKI_STALL_EVENT.pages.INITIAL.options.EAT.title"] = "吃一个",
+                ["YAMIMOD-TAIYAKI_STALL_EVENT.pages.INITIAL.options.EAT.description"] = "获得「刚出炉的鲷鱼烧」。",
+                ["YAMIMOD-TAIYAKI_STALL_EVENT.pages.INITIAL.options.LEAVE.title"] = "离开",
+                ["YAMIMOD-TAIYAKI_STALL_EVENT.pages.INITIAL.options.LEAVE.description"] = "什么也不做。",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.title"] = "镜中的金色之闇",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.INITIAL.description"] = "镜面里的另一个你没有笑。她伸出手，掌心浮着一枚暗金色的契约。",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.FINISHED.description"] = "你做出了选择。",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.INITIAL.options.CONTRACT.title"] = "签下契约",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.INITIAL.options.CONTRACT.description"] = "获得「深渊契约」。",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.INITIAL.options.DISCIPLINE.title"] = "保持自制",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.INITIAL.options.DISCIPLINE.description"] = "获得「自制心」。",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.INITIAL.options.LEAVE.title"] = "离开",
+                ["YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT.pages.INITIAL.options.LEAVE.description"] = "什么也不做。",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.title"] = "露娜提克号残骸",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.description"] = "锈蚀的舰体半埋在沙里，舱门还亮着微弱的蓝光。里面散落着几件还能用的装置。",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.FINISHED.description"] = "你带着找到的装置离开了残骸。",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.GENERATOR.title"] = "拿走虫洞发生器",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.GENERATOR.description"] = "获得「虫洞发生器」。",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.WRECK.title"] = "检查曲率残骸",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.WRECK.description"] = "获得「曲率残骸」。",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.CHART.title"] = "带走星图",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.CHART.description"] = "获得「星图」。",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.LEAVE.title"] = "离开",
+                ["YAMIMOD-LUNATIQUE_WRECK_EVENT.pages.INITIAL.options.LEAVE.description"] = "什么也不做。",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.title"] = "学园祭的邀请",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.INITIAL.description"] = "走廊里飘着烤面包的香味。有人把一张手写的邀请函塞到你手里。",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.FINISHED.description"] = "你收下了那份热闹。",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.INITIAL.options.LUNCH.title"] = "收下便当",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.INITIAL.options.LUNCH.description"] = "获得「朋友的便当」。",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.INITIAL.options.PHOTO.title"] = "拍一张照片",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.INITIAL.options.PHOTO.description"] = "获得「学园祭照片」。",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.INITIAL.options.LEAVE.title"] = "离开",
+                ["YAMIMOD-SCHOOL_FESTIVAL_EVENT.pages.INITIAL.options.LEAVE.description"] = "什么也不做。",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.title"] = "纳米实验室",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.INITIAL.description"] = "废弃的实验台上还亮着培养舱。纳米机械在液体里缓慢旋转，等待新的指令。",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.FINISHED.description"] = "你带走了实验数据。",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.INITIAL.options.PROLIFERATION.title"] = "注入纳米增殖",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.INITIAL.options.PROLIFERATION.description"] = "获得「纳米增殖」。",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.INITIAL.options.COPY.title"] = "启动自我复制",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.INITIAL.options.COPY.description"] = "获得「自我复制」。",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.INITIAL.options.LEAVE.title"] = "离开",
+                ["YAMIMOD-NANO_LABORATORY_EVENT.pages.INITIAL.options.LEAVE.description"] = "什么也不做。"
+            });
+
             Log.Info($"[{ModEntry.ModId}] localization injected after LocManager.Initialize", 1);
         }
         catch (Exception ex)

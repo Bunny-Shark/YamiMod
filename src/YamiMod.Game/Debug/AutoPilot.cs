@@ -47,6 +47,7 @@ public static class AutoPilot
     private static bool _testDeck;
     private static bool _allCards;
     private static bool _allRelics;
+    private static bool _eventTest;
 
     public static bool ForceDarkfall
     {
@@ -87,6 +88,16 @@ public static class AutoPilot
         }
     }
 
+    /// <summary>调试开关：autopilot.txt 含 event-test 时事件房强制使用本 mod 的事件。</summary>
+    public static bool EventTest
+    {
+        get
+        {
+            EnsureFlags();
+            return _eventTest;
+        }
+    }
+
     private static void EnsureFlags()
     {
         if (_forceChecked)
@@ -106,6 +117,7 @@ public static class AutoPilot
         _testDeck = text.Contains("test-deck", StringComparison.OrdinalIgnoreCase);
         _allCards = text.Contains("all-cards", StringComparison.OrdinalIgnoreCase);
         _allRelics = text.Contains("all-relics", StringComparison.OrdinalIgnoreCase);
+        _eventTest = text.Contains("event-test", StringComparison.OrdinalIgnoreCase);
 
         if (_forceDarkfall)
         {
@@ -125,6 +137,11 @@ public static class AutoPilot
         if (_allRelics)
         {
             Log.Info($"[{ModEntry.ModId}] autopilot all-relics enabled", 1);
+        }
+
+        if (_eventTest)
+        {
+            Log.Info($"[{ModEntry.ModId}] autopilot event-test enabled", 1);
         }
     }
 

@@ -143,6 +143,21 @@ missing localization keys: 0
 - 虫洞大师的伤害转移与「无其他敌人 -30%」均已接入；
 - 变形已使用原版二选一卡牌界面（临时选择卡），实测 AutoSlayer 自动选择格挡。
 
+### 事件房（开发中）
+
+5 个事件房已实现，并通过 `event-test` 强制进入验证：
+
+```text
+event-test forced EVENT.YAMIMOD-GOLDEN_DARKNESS_MIRROR_EVENT
+Selecting event option: ... (option: 签下契约)
+Event room completed
+```
+
+事件文本、选项、获得卡牌（`CardPileCmd.Add(...ToMutable(), PileType.Deck)`）均可运行。
+已知问题：事件结束后 AutoSlayer 等待 proceed/地图时超时；
+为避免普通流程被影响，当前 `YamiEventModel.IsAllowed` 只在 `event-test` 下返回 true，
+普通事件池暂不启用这 5 个事件。修复转场后再打开。
+
 ### 遗物冒烟（2026-12-11）
 
 `autopilot.txt` 增加 `all-relics`：开局携带全部 14 个遗物，
