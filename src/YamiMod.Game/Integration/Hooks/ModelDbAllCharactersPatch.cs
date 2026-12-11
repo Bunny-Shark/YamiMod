@@ -30,11 +30,18 @@ public static class ModelDbAllCharactersPatch
         var list = __result.ToList();
         var ours = ModelDb.Character<YamiCharacter>();
 
+        // 开发自动化模式：AutoSlayer 从选人按钮里随机挑角色，
+        // 只留我们的角色才能稳定测到小暗。发布版本没有 autoslay.txt，不受影响。
+        if (Debug.AutoSlayTrigger.Enabled)
+        {
+            __result = new[] { ours };
+            _all = __result;
+            return;
+        }
+
         if (!list.Any(c => c.Id == ours.Id))
         {
-            // 插到首位：AutoSlayer（游戏内置自动跑图）按列表顺序选角色，
-            // 放在首位才能被自动测试选中。对玩家选人界面只是顺序变化。
-            list.Insert(0, ours);
+            list.Add(ours);
         }
 
         _all = list;

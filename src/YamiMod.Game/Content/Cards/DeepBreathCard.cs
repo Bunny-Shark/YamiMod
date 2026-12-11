@@ -37,6 +37,6 @@ public sealed class DeepBreathCard : YamiCardModel
         }
 
         await MegaCrit.Sts2.Core.Commands.CreatureCmd.GainBlock(
-            Owner.Creature, DynamicVars.Block, cardPlay);
+            Owner.Creature, BlockAmount(DynamicVars.Block.IntValue, cardPlay), ValueProp.Move, cardPlay);
     }
 }

@@ -94,6 +94,38 @@ weaponized DEEP_BREATH_CARD cost=1 damage=5
 
 自制（RESTRAINT_CARD）在暗堕中不触发凶器化，也不获得格挡，符合 §1.2。
 
+### 四闭环内容实测证据（2026-12-11）
+
+四闭环 14 张卡 + 起始牌组 + 水刃 token 已实现。用 `autopilot.txt` 的
+`test-deck` 开关加载测试牌组，`force-darkfall` 验证暗堕分支：
+
+```text
+attack SLASH_CARD base=9 bonus=0 hits=1 darkfall=True      # 暗堕词条替换
+attack BARRAGE_CARD base=4 bonus=0 hits=4 darkfall=True    # 连斩 4 段
+attack CRUSH_STONE_CARD base=9 bonus=0 hits=1 darkfall=True
+weaponized GLIDE_CARD cost=1 damage=5
+weaponized GOLDEN_DARKNESS_CARD cost=2 damage=7            # 3 + 2x2
+weaponized HOLD_BREATH_CARD cost=0 damage=3                # 3 + 0
+creator aoe 6                                              # 造物主回合结束
+turn end decay 2 (深渊之核已部署)
+```
+
+非暗堕分支也实测了：水刃生成 token、token 可被打出并消耗、土枪吃
+token 加成、滑翔给飞行、解放/闪身/屏息改变黑暗、黄金之闇/深渊之核/
+自我正常部署。
+
+### 已知测试环境问题
+
+| 问题 | 现象 | 影响 |
+|---|---|---|
+| 宝箱房 NRE | AutoSlayer 开箱时原版 `NTreasureRoomRelicCollection.AnimIn` 抛 NRE，随后卡在「继续」 | 自动跑图可能停在宝箱房；战斗与卡牌验证不受影响 |
+| 地图标记缺图 | `res://images/map/icons/map_marker_ironclad.png` 加载失败 | 仅表现层，地图可正常走 |
+| 卡图缺失 | 新卡没有卡图，日志刷 `Missing sprite` | 仅表现层 |
+| 角色资源 | 顶栏头像 / 休息点 / 商店场景借用铁甲战士 | 已加兜底，不再中断流程 |
+
+宝箱问题属于原版节点在自定义角色下的兼容问题，不是卡牌逻辑；后续可
+用资源补齐或针对性补丁绕过。
+
 ### 自动化测试设施（重要）
 
 游戏**自带 AutoSlayer**（`MegaCrit.Sts2.Core.AutoSlay`），能自主完成
@@ -129,6 +161,8 @@ weaponized DEEP_BREATH_CARD cost=1 damage=5
 | 奖励生成 | 卡池必须同时有 Basic / Common / Uncommon / Rare | 只有 Basic → 战斗结束卡死 |
 | **程序集数量** | **Core 源码必须编进 mod 程序集**，不能发布 `YamiMod.Core.dll` | BaseLib 在 `ModelDb.InitIds` 后反射扫描字段，跨程序集会抛 `FileNotFoundException` 导致启动崩溃 |
 | Harmony 参数名 | Postfix 的参数名必须与目标方法**完全一致** | 名字不符抛 `Parameter "x" not found in method`，该补丁失效 |
+| 生成卡 | 必须 `ICombatState.CreateCard(canonical, owner)` 再 `AddGeneratedCardToCombat` | 只 `ModelDb.Card<T>().ToMutable()` 会因缺 owner/战斗状态 NRE |
+| 遗物图标 | `CustomRelicModel` 无图标时设 `IconBaseName` 借用原版图集条目 | 缺图标会让宝箱/遗物展示节点 NRE |
 | 构建脚本编码 | `build/*.ps1` 必须**纯 ASCII** | PowerShell 5.1 按 ANSI 读取，中文注释会破坏解析且不报错 |
 
 > 六项全部通过后，把 ADR 0004 的状态改为**已验证**，并更新第 1、3 节。

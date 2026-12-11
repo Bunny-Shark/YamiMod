@@ -33,6 +33,15 @@ public static class CombatStartHookPatch
             if (player.Character is Content.Characters.YamiCharacter)
             {
                 Combat.YamiCombatBridge.OnCombatStart(player);
+
+                // 鲷鱼烧：战斗开始回复 4 HP。
+                if (player.Relics.Any(r =>
+                    r.Id.Entry.Contains("TAIYAKI_RELIC", StringComparison.OrdinalIgnoreCase)))
+                {
+                    FireAndForget.SafeFire(
+                        MegaCrit.Sts2.Core.Commands.CreatureCmd.Heal(player.Creature, 4, playAnim: true),
+                        nameof(CombatStartHookPatch));
+                }
             }
         }
     }
@@ -76,13 +85,10 @@ public static class AfterCardPlayedHookPatch
         }
 
         var delta = Content.YamiCardModel.DarknessDeltaOf(cardPlay.Card);
-        if (delta == 0)
-        {
-            return;
-        }
 
         FireAndForget.SafeFire(
-            Combat.YamiCombatBridge.OnCardPlayed(choiceContext, combatState, player, delta, cardPlay.Card),
+            Combat.YamiCombatBridge.OnCardPlayed(
+                choiceContext, combatState, player, cardPlay.Card, delta),
             nameof(AfterCardPlayedHookPatch));
     }
 }

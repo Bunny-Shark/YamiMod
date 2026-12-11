@@ -33,11 +33,39 @@ public sealed class YamiCharacter : CharacterModel
 
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<YamiPotionPool>();
 
-    /// <summary>起始 10 张：4 斩击 + 4 防御 + 2 张防御（变身/自制在 P5 补）。</summary>
+    /// <summary>起始 10 张：4 斩击 + 4 防御 + 变身 + 自制。调试模式下换成四闭环测试牌组。</summary>
     public override IEnumerable<CardModel> StartingDeck
     {
         get
         {
+            if (Debug.AutoPilot.TestDeck)
+            {
+                // 四闭环测试牌组（技术设计 §18 阶段三）。
+                yield return ModelDb.Card<SlashCard>();
+                yield return ModelDb.Card<SlashCard>();
+                yield return ModelDb.Card<DefendCard>();
+                yield return ModelDb.Card<DefendCard>();
+                yield return ModelDb.Card<ClawCard>();
+                yield return ModelDb.Card<KneeStrikeCard>();
+                yield return ModelDb.Card<CrushStoneCard>();
+                yield return ModelDb.Card<PunchCard>();
+                yield return ModelDb.Card<BarrageCard>();
+                yield return ModelDb.Card<LiberateCard>();
+                yield return ModelDb.Card<SidestepCard>();
+                yield return ModelDb.Card<GlideCard>();
+                yield return ModelDb.Card<HoldBreathCard>();
+                yield return ModelDb.Card<SelfCard>();
+                yield return ModelDb.Card<AbyssCoreCard>();
+                yield return ModelDb.Card<GoldenDarknessCard>();
+                yield return ModelDb.Card<WaterBladeCard>();
+                yield return ModelDb.Card<WaterScreenCard>();
+                yield return ModelDb.Card<EarthSpearCard>();
+                yield return ModelDb.Card<CreatorCard>();
+                yield return ModelDb.Card<TransformCard>();
+                yield return ModelDb.Card<RestraintCard>();
+                yield break;
+            }
+
             for (var i = 0; i < 4; i++)
             {
                 yield return ModelDb.Card<SlashCard>();

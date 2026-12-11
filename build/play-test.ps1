@@ -65,7 +65,7 @@ while ((Get-Date) -lt $deadline) {
     $lines = Select-String -Path $log.FullName -Pattern "YamiMod" -Encoding UTF8 | ForEach-Object { $_.Line }
     $weaponized = @($lines | Where-Object { $_ -match "weaponized" }).Count
     $entry = @($lines | Where-Object { $_ -match "entered darkfall" }).Count
-    $autoPlays = @($lines | Where-Object { $_ -match "autopilot playing" }).Count
+    $autoPlays = @(Select-String -Path $log.FullName -Pattern "autopilot playing|\[AutoSlay\] Playing" -Encoding UTF8).Count
 
     if ($weaponized -gt 0) { break }
 }
@@ -78,12 +78,12 @@ Select-String -Path $log.FullName -Pattern "YamiMod" -Encoding UTF8 |
 
 Write-Host ""
 Write-Host "--- result ---"
-Write-Host ("autopilot plays  : {0}" -f $autoPlays)
+Write-Host ("card plays       : {0}" -f $autoPlays)
 Write-Host ("darkfall entries : {0}" -f $entry)
 Write-Host ("weaponized       : {0}" -f $weaponized)
 
 if ($autoPlays -eq 0) {
-    Write-Host "FAIL: autopilot did not play any card" -ForegroundColor Red
+    Write-Host "FAIL: no card was played" -ForegroundColor Red
     exit 1
 }
 

@@ -20,5 +20,16 @@ public static class ResetCombatCommand
         state.FlightStacks = 0;
         state.AbyssCoreDeployed = false;
         state.TurnNumber = 0;
+
+        state.Turn.Reset();
+        state.Combat.FirstDarkfallDrawUsed = false;
+        state.Combat.FirstHitFlightUsed = false;
+        state.Combat.NanoRepairRemaining = 3;
+        state.Combat.FirstExitNoExhaustionUsed = false;
+        state.Combat.SelfDeployed = false;
+        state.Combat.CreatorDeployed = false;
+        state.Combat.CreatorDamage = 0;
+        state.Combat.GoldenWeaponBonus = 0;
+        state.Combat.BookmarkPending = false;
     }
 }

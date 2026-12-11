@@ -18,6 +18,9 @@ public static class AutoSlayTrigger
 {
     private const int StartupDelayMs = 25000;
 
+    /// <summary>autoslay.txt 存在时为开发自动化模式。发布版本保持关闭。</summary>
+    public static bool Enabled => File.Exists(Path.Combine(ModEntry.ModDirectory, "autoslay.txt"));
+
     public static void TryStart()
     {
         var flag = Path.Combine(ModEntry.ModDirectory, "autoslay.txt");

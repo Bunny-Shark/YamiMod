@@ -119,6 +119,36 @@ public static class CharacterEnergyCounterPathPatch
     }
 }
 
+/// <summary>
+/// 休息点 / 商店的角色动画场景。缺失会在进入房间时抛 AssetLoadException，
+/// AutoSlayer 会因此停在「Map screen not visible」。借原版铁甲战士场景。
+/// </summary>
+[HarmonyPatch(typeof(CharacterModel), "RestSiteAnimPath", MethodType.Getter)]
+public static class CharacterRestSiteAnimPathPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref string __result)
+    {
+        if (__instance is Content.Characters.YamiCharacter)
+        {
+            __result = SceneHelper.GetScenePath("rest_site/characters/ironclad_rest_site");
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), "MerchantAnimPath", MethodType.Getter)]
+public static class CharacterMerchantAnimPathPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref string __result)
+    {
+        if (__instance is Content.Characters.YamiCharacter)
+        {
+            __result = SceneHelper.GetScenePath("merchant/characters/ironclad_merchant");
+        }
+    }
+}
+
 /// <summary>地图标记与顶栏头像等表现资源，缺失只刷错误日志。</summary>
 [HarmonyPatch(typeof(CharacterModel), "MapMarkerPath", MethodType.Getter)]
 public static class CharacterMapMarkerPathPatch

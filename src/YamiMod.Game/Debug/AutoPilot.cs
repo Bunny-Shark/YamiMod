@@ -44,27 +44,53 @@ public static class AutoPilot
     /// <summary>调试开关：autopilot.txt 含 force-darkfall 时，战斗开始即进入暗堕。</summary>
     private static bool _forceChecked;
     private static bool _forceDarkfall;
+    private static bool _testDeck;
 
     public static bool ForceDarkfall
     {
         get
         {
-            if (!_forceChecked)
-            {
-                _forceChecked = true;
-                var path = Path.Combine(ModEntry.ModDirectory, "autopilot.txt");
-                if (File.Exists(path))
-                {
-                    var text = File.ReadAllText(path);
-                    _forceDarkfall = text.Contains("force-darkfall", StringComparison.OrdinalIgnoreCase);
-                    if (_forceDarkfall)
-                    {
-                        Log.Info($"[{ModEntry.ModId}] autopilot force-darkfall enabled", 1);
-                    }
-                }
-            }
-
+            EnsureFlags();
             return _forceDarkfall;
+        }
+    }
+
+    /// <summary>调试开关：autopilot.txt 含 test-deck 时使用四闭环测试牌组并提高能量。</summary>
+    public static bool TestDeck
+    {
+        get
+        {
+            EnsureFlags();
+            return _testDeck;
+        }
+    }
+
+    private static void EnsureFlags()
+    {
+        if (_forceChecked)
+        {
+            return;
+        }
+
+        _forceChecked = true;
+        var path = Path.Combine(ModEntry.ModDirectory, "autopilot.txt");
+        if (!File.Exists(path))
+        {
+            return;
+        }
+
+        var text = File.ReadAllText(path);
+        _forceDarkfall = text.Contains("force-darkfall", StringComparison.OrdinalIgnoreCase);
+        _testDeck = text.Contains("test-deck", StringComparison.OrdinalIgnoreCase);
+
+        if (_forceDarkfall)
+        {
+            Log.Info($"[{ModEntry.ModId}] autopilot force-darkfall enabled", 1);
+        }
+
+        if (_testDeck)
+        {
+            Log.Info($"[{ModEntry.ModId}] autopilot test-deck enabled", 1);
         }
     }
 
@@ -90,16 +116,31 @@ public static class AutoPilot
 
         try
         {
-            // 等 UI 把牌发到手上。
-            await Task.Delay(800);
-
             var context = new BlockingPlayerChoiceContext();
 
+            // 调试：四闭环测试时给足能量，确保高费能力牌也能被自动打出。
+            if (TestDeck && player.PlayerCombatState is not null)
+            {
+                await PlayerCmd.GainEnergy(10, player);
+                Log.Info($"[{ModEntry.ModId}] autopilot test-deck energy {player.PlayerCombatState.Energy}", 1);
+            }
+
             // 调试：强制进入暗堕，用来验证凶器化。
+            // 必须在出牌前执行，否则 AutoSlayer 可能先打出能力牌。
             if (ForceDarkfall)
             {
                 await Integration.Combat.YamiCombatBridge.ForceDarkfall(context, player);
             }
+
+            // AutoSlayer 自带战斗 AI，会自己出牌并结束回合。
+            // 两边同时出牌会双倍打牌、能量不同步，所以这里只做上面的调试注入。
+            if (AutoSlayTrigger.Enabled)
+            {
+                return;
+            }
+
+            // 等 UI 把牌发到手上。
+            await Task.Delay(800);
 
             var isDarkfall = Integration.Combat.YamiCombatStore.For(player).IsDarkfall;
 

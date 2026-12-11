@@ -29,11 +29,20 @@ public static class YamiCombatBridge
         ResetCombatCommand.Execute(state);
 
         // 限制器耳饰：战斗开始黑暗 +2（角色设计 §5）。
-        if (player.Relics.Any(r => r.Id.Entry.Contains("LIMITER_EARRINGS", StringComparison.OrdinalIgnoreCase)))
+        if (HasRelic(player, "LIMITER_EARRINGS"))
         {
             DarknessRules.Change(state, 2, RuleSource.CombatStart());
         }
+
+        // 书签：本场第一次基础抽牌 +1。
+        if (HasRelic(player, "BOOKMARK_RELIC"))
+        {
+            state.Combat.BookmarkPending = true;
+        }
     }
+
+    private static bool HasRelic(Player player, string entry) =>
+        player.Relics.Any(r => r.Id.Entry.Contains(entry, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>调试：直接把状态推到暗堕（仅 autopilot 使用）。</summary>
     public static async Task ForceDarkfall(PlayerChoiceContext choiceContext, Player player)
@@ -91,46 +100,94 @@ public static class YamiCombatBridge
         }
     }
 
-    /// <summary>回合开始同步 Power，让起始遗物加的黑暗立刻可见。</summary>
+    /// <summary>回合开始：重置每回合触发标记并同步 Power。</summary>
     public static async Task OnTurnStart(
         PlayerChoiceContext choiceContext,
         ICombatState combatState,
         Player player)
     {
         var state = YamiCombatStore.For(player);
+        state.Turn.Reset();
+
         await SyncPowers(choiceContext, player, state);
     }
 
-    /// <summary>卡牌结算后：应用黑暗变化，检查入场。</summary>
+    /// <summary>卡牌结算后：记录本回合计数、应用黑暗变化、检查入场。</summary>
     public static async Task OnCardPlayed(
         PlayerChoiceContext choiceContext,
         ICombatState combatState,
         Player player,
-        int darknessDelta,
-        CardModel source)
+        CardModel card,
+        int darknessDelta)
     {
+        var state = YamiCombatStore.For(player);
+
+        // 本回合计数先于黑暗变化，供连斩 / 土枪 / 造物主读取。
+        if (card is Content.Cards.Tokens.WaterBladeTokenCard)
+        {
+            state.Turn.TokenPlayed = true;
+        }
+
+        if (card.Type == MegaCrit.Sts2.Core.Entities.Cards.CardType.Attack)
+        {
+            state.Turn.AttacksPlayed++;
+        }
+        else if (card.Type == MegaCrit.Sts2.Core.Entities.Cards.CardType.Skill)
+        {
+            state.Turn.SkillsPlayed++;
+        }
+
+        // 凶器化替换了原效果，原牌的黑暗变化不应再结算。
+        if (card is YamiCardModel { WeaponizedThisPlay: true })
+        {
+            darknessDelta = 0;
+        }
+
         if (darknessDelta == 0)
         {
             return;
         }
 
-        var state = YamiCombatStore.For(player);
-        DarknessRules.Change(state, darknessDelta, RuleSource.Card(new ContentId(source.Id.ToString())));
+        var change = DarknessRules.Change(
+            state, darknessDelta, RuleSource.Card(new ContentId(card.Id.ToString())));
 
         MegaCrit.Sts2.Core.Logging.Log.Info(
-            $"[YamiMod] darkness {state.Darkness} (delta {darknessDelta}) after {source.Id}", 1);
+            $"[YamiMod] darkness {state.Darkness} (delta {darknessDelta}) after {card.Id}", 1);
+
+        // 自我：每回合第一次因卡牌效果降低黑暗时抽 1（角色设计 §3.4）。
+        if (change.Applied < 0 && state.Combat.SelfDeployed && !state.Turn.DarknessDownTriggered)
+        {
+            state.Turn.DarknessDownTriggered = true;
+            await CardPileCmd.Draw(choiceContext, 1, player);
+        }
 
         await SyncPowers(choiceContext, player, state);
         await TryEnterDarkfall(choiceContext, combatState, player, state);
     }
 
-    /// <summary>回合结束：暗堕衰减与退出（角色设计 §1.7）。</summary>
+    /// <summary>回合结束：造物主伤害 → 暗堕衰减 → 退出（角色设计 §1.7）。</summary>
     public static async Task OnTurnEnd(
         PlayerChoiceContext choiceContext,
         ICombatState combatState,
         Player player)
     {
         var state = YamiCombatStore.For(player);
+
+        // 第 2 步：回合结束效果（造物主）。
+        if (state.Combat.CreatorDeployed && state.Turn.TokenPlayed)
+        {
+            var damage = state.Combat.CreatorDamage;
+            foreach (var enemy in combatState.HittableEnemies)
+            {
+                await CreatureCmd.Damage(
+                    choiceContext, enemy, damage, ValueProp.Unpowered,
+                    player.Creature, null, null);
+            }
+
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] creator aoe {damage}", 1);
+        }
+
         if (!state.IsDarkfall)
         {
             return;
@@ -143,7 +200,15 @@ public static class YamiCombatBridge
 
         if (state.Darkness <= 0)
         {
-            DarkfallRules.Exit(state);
+            // 黄金之闇：本场第一次退出暗堕免疫虚脱。
+            var ignoreExhaustion = false;
+            if (state.Combat.GoldenWeaponBonus > 0 && !state.Combat.FirstExitNoExhaustionUsed)
+            {
+                ignoreExhaustion = true;
+                state.Combat.FirstExitNoExhaustionUsed = true;
+            }
+
+            DarkfallRules.Exit(state, ignoreExhaustion);
             await RemoveDarkfallPower(choiceContext, player);
         }
 
