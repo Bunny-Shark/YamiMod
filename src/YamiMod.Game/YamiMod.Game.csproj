@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- 游戏运行时是 net9.0（sts2.runtimeconfig.json），不能用 net10.0 -->
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>YamiMod</AssemblyName>
+    <RootNamespace>YamiMod.Game</RootNamespace>
+    <!-- 游戏自己负责加载依赖，不需要复制到输出 -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\YamiMod.Core\YamiMod.Core.csproj" />
+  </ItemGroup>
+
+  <!-- BaseLib：官方推荐的 mod 框架。运行时需要 mods/BaseLib 下的 dll + pck。 -->
+  <ItemGroup>
+    <PackageReference Include="Alchyr.Sts2.BaseLib" Version="*" />
+  </ItemGroup>
+
+  <!--
+    游戏程序集只从本机读取，不进入仓库、不进入发布包。
+    路径来自 config/development.json（不入库），由 build/import-game-refs.ps1 生成 game.refs.props。
+  -->
+  <Import Project="..\..\build\game.refs.props" Condition="Exists('..\..\build\game.refs.props')" />
+
+</Project>

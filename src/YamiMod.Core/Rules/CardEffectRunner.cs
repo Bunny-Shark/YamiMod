@@ -300,6 +300,29 @@ public sealed class CardEffectRunner
 
                     break;
 
+                case EffectKind.BlockTrade:
+                    var perBlock = int.TryParse(action.Detail, out var tradePer) ? tradePer : 0;
+                    var consumedBlock = environment.ConsumeBlock(action.Amount);
+                    if (consumedBlock > 0 && perBlock > 0)
+                    {
+                        var tradeResult = environment.ApplyDamage(new DamageRequest(
+                            DamageKind.AttackCard,
+                            card.Id,
+                            consumedBlock * perBlock,
+                            environment.Enemy,
+                            new[] { environment.Enemy },
+                            Hits: 1,
+                            PlayId: playId));
+                        totalDamage += tradeResult.TotalHpLoss;
+                        _trace.Add($"block trade {consumedBlock} x {perBlock} -> {tradeResult.TotalHpLoss}");
+                    }
+                    else
+                    {
+                        _trace.Add("block trade: no block available");
+                    }
+
+                    break;
+
                 case EffectKind.Unsupported:
                     _trace.Add($"unsupported field: {action.Detail}");
                     break;

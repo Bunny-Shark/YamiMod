@@ -1,0 +1,14 @@
+{
+  "id": "YamiMod",
+  "name": "小暗（伊芙）",
+  "author": "Bunny-Shark",
+  "description": "以「黑暗值 → 暗堕」为核心的自定义角色：75 张卡、1 token、10 事件卡、2 诅咒、14 遗物。",
+  "version": "0.1.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true,
+  "min_game_version": "0.1.0",
+  "dependencies": [
+    { "id": "BaseLib", "min_version": "3.4.9" }
+  ]
+}

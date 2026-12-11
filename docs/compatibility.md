@@ -70,12 +70,33 @@
 
 | 编号 | 验收内容 | 需要记录 | 结果 |
 |---|---|---|---|
-| P1 | 空工程引用三程序集可编译 | 实际目标框架、工程类型（Godot 工程 / 类库） | 待探针 |
-| P2 | `[ModInitializer]` 日志可见 | 模组目录、清单要求、加载顺序 | 待探针 |
-| P3 | 占位角色可进入战斗 | 角色注册接口、必需字段 | 待探针 |
-| P4 | 1 张攻击 + 1 张技能正确结算 | 打牌、伤害、抽牌、费用四个落点 | 待探针 |
+| P1 | 空工程引用三程序集可编译 | 实际目标框架、工程类型 | **通过**：net9.0 类库，0 警告 |
+| P2 | `[ModInitializer]` 日志可见 | 模组目录、清单要求、加载顺序 | **通过** |
+| P3 | 占位角色可进入战斗 | 角色注册接口、必需字段 | **通过**：角色出现在选人界面，可选中并进入战斗 |
+| P4 | 1 张攻击 + 1 张技能正确结算 | 打牌、伤害、抽牌、费用四个落点 | **通过**：斩击/防御可正常打出，战斗与奖励流程完整 |
 | P5 | 黑暗值 / 暗堕标记可存取 | 自定义字段与原生 Power 的边界 | 待探针 |
 | P6 | 双人房间自定义状态一致 | 同步模型（确定性 / 权威端） | 待探针 |
+
+### 探针期间确认的硬约束
+
+| 约束 | 实测结论 | 影响 |
+|---|---|---|
+| 目标框架 | 游戏 `runtimeconfig.json` 为 **net9.0**；Core 必须 ≤ net9.0 | Core 已降到 net9.0 |
+| 清单字段 | 只认 **snake_case**（`has_dll` / `min_game_version` / `dependencies`） | camelCase 会静默不加载 |
+| 入口写法 | `[ModInitializer(nameof(Method))]` 打在**类**上 | 打在方法上编译失败 |
+| 模型注册 | 游戏自动扫描 mod 程序集，不要 `ModelDb.Inject` | 重复注入抛 `DuplicateModelException` |
+| **框架选择** | **必须用 BaseLib**（`Alchyr.Sts2.BaseLib` + 运行时 pck） | 手写 `CardModel` 子类会缺卡池/本地化/材质约定，牌堆在左上角 |
+| 卡牌基类 | `CustomCardModel(autoAdd: true)` | `autoAdd: false` 抛 "not in any card pool" |
+| 卡池归属 | 模型必须标 `[Pool(typeof(池))]` | 缺失抛 "must be marked with a PoolAttribute" |
+| 本地化键 | `{MOD_ID}-{类名大写}`，如 `YAMIMOD-SLASH_CARD.title` | 写成 `SLASH_CARD` 全部文本不显示 |
+| 本地化时机 | `LocManager.Initialize()` 在 mod 初始化**之后** | 注入必须挂后置补丁 |
+| 角色可见性 | `ModelDb.AllCharacters` 硬编码原版 5 人 | 需 Harmony 追加 |
+| 角色解锁 | `UnlockState.Characters` 按 epoch 过滤 | 需追加，否则按钮锁定态 |
+| 起始遗物 | 必须非空且已在遗物池中 | 空列表或未挂池 → 选人界面越界/`First()` 异常 |
+| 资源路径 | `CharacterSelectBg` / `EnergyCounterPath` / `TrailPath` 等是 **plain**，由 `ModelId.Entry` 拼路径 | 缺资源会导致选人、战斗、出牌全流程中断 |
+| 能量图标 | `EnergyColorName` 是**角色名**（`ironclad`），不是颜色 | `red` / `purple` 都不存在 |
+| 卡框材质 | 路径由游戏拼 `materials/cards/frames/{name}_mat.tres` | 写全路径会拼两遍 |
+| 奖励生成 | 卡池必须同时有 Basic / Common / Uncommon / Rare | 只有 Basic → 战斗结束卡死 |
 
 > 六项全部通过后，把 ADR 0004 的状态改为**已验证**，并更新第 1、3 节。
 

@@ -7,6 +7,7 @@ packaging/out/
 .godot/
 
 # ── 本地配置（含游戏安装路径，禁止入库）──
+build/game.refs.props
 config/development.json
 config/*.local.json
 

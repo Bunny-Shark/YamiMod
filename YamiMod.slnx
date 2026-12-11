@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/YamiMod.Core/YamiMod.Core.csproj" />
+    <Project Path="src/YamiMod.Game/YamiMod.Game.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/YamiMod.ContentMapper.Tests/YamiMod.ContentMapper.Tests.csproj" />

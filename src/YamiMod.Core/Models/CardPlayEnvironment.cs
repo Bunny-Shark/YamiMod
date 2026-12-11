@@ -11,9 +11,15 @@ public interface ICardPlayEnvironment
 {
     CombatEntityId Enemy { get; }
 
+    /// <summary>目标当前的格挡值，条件加成（bonusVsBlock 等）需要它。</summary>
+    int EnemyBlock { get; }
+
     YamiCombatState State { get; }
 
     DamageDecision ApplyDamage(DamageRequest request);
+
+    /// <summary>消耗自身的格挡，返回实际消耗量（操控等卡使用）。</summary>
+    int ConsumeBlock(int amount);
 
     void AddBlock(int amount);
 

@@ -12,6 +12,8 @@ internal sealed class FakeEnvironment : ICardPlayEnvironment
 {
     public CombatEntityId Enemy { get; } = new(2);
 
+    public int EnemyBlock { get; set; }
+
     public YamiCombatState State { get; } = new();
 
     public int Strength { get; set; }
@@ -54,14 +56,22 @@ internal sealed class FakeEnvironment : ICardPlayEnvironment
     {
         var decision = DamageRules.Resolve(
             request,
-            new DamageTarget(request.Targets[0], PlayerBlock, Vulnerable: false),
+            new DamageTarget(request.Targets[0], EnemyBlock, Vulnerable: false),
             Strength,
             AttackerWeak,
             FlightStacks,
             new CardPlayContext(request.PlayId));
 
+        EnemyBlock = Math.Max(0, EnemyBlock - decision.TotalBlocked);
         DamageLog.Add(decision);
         return decision;
+    }
+
+    public int ConsumeBlock(int amount)
+    {
+        var consumed = Math.Min(PlayerBlock, amount);
+        PlayerBlock -= consumed;
+        return consumed;
     }
 
     public void AddBlock(int amount) => BlockAdded += amount;

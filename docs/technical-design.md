@@ -221,10 +221,22 @@ YamiMod/
 │  └─ YamiMod.Game/
 │     ├─ YamiMod.Game.csproj
 │     ├─ Bootstrap/
+│     │  ├─ ModEntry.cs
+│     │  ├─ ContentRegistration.cs
+│     │  ├─ PatchLoader.cs
+│     │  └─ GameVersionGuard.cs
 │     ├─ Integration/
+│     │  └─ Hooks/
+│     │     └─ ModelDbAllCharactersPatch.cs
 │     ├─ Content/
-│     ├─ Presentation/
+│     │  ├─ Characters/
+│     │  ├─ Cards/
+│     │  ├─ Pools/
+│     │  ├─ Epochs/
+│     │  └─ Relics/
 │     ├─ Localization/
+│     │  └─ LocManagerInitializePatch.cs
+│     ├─ Presentation/
 │     ├─ Persistence/
 │     ├─ Multiplayer/
 │     └─ Debug/
