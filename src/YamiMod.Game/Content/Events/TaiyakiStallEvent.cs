@@ -45,12 +45,16 @@ public sealed class TaiyakiStallEvent : YamiEventModel
     private LocString OptionLoc(string option, string field) =>
         new("events", $"{Id.Entry}.pages.INITIAL.options.{option}.{field}");
 
-    private async Task OnEat()
+    private Task OnEat()
     {
         var card = ModelDb.Card<Cards.FreshTaiyakiCard>().ToMutable();
-        await CardPileCmd.Add(
-            card, PileType.Deck, CardPilePosition.Top, clonedBy: this, skipVisuals: false);
+        card.Owner = Owner!;
+        var deck = Owner!.Deck;
+        deck.AddInternal(card, deck.Cards.Count, silent: true);
+        deck.InvokeCardAddFinished();
+        MegaCrit.Sts2.Core.Logging.Log.Info($"[YamiMod] event card added to deck: {card.Id}", 1);
         SetEventFinished(PageDescription("FINISHED"));
+        return Task.CompletedTask;
     }
 
     private Task OnLeave()

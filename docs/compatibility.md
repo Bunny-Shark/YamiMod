@@ -153,10 +153,13 @@ Selecting event option: ... (option: 签下契约)
 Event room completed
 ```
 
-事件文本、选项、获得卡牌（`CardPileCmd.Add(...ToMutable(), PileType.Deck)`）均可运行。
-已知问题：事件结束后 AutoSlayer 等待 proceed/地图时超时；
-为避免普通流程被影响，当前 `YamiEventModel.IsAllowed` 只在 `event-test` 下返回 true，
-普通事件池暂不启用这 5 个事件。修复转场后再打开。
+事件文本、选项、获得卡牌均可运行。修复记录：
+
+- 最初用 `CardPileCmd.Add` 在事件界面内发卡，它会等待 UI 而挂起；
+- 改为 `Owner.Deck.AddInternal(card, ...)` + `InvokeCardAddFinished()` 同步入牌组；
+- 实测事件结束正常回地图，事件卡在后续战斗被打出（例如 `ABYSS_CONTRACT_CARD`）。
+
+`event-test` 仍保留为开发期强制事件入口；事件已进入普通事件池。
 
 ### 遗物冒烟（2026-12-11）
 
