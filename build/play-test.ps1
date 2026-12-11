@@ -142,13 +142,13 @@ if (-not $clicked) {
 # Godot pauses when the window loses focus, so keep re-focusing the game
 # while waiting, otherwise the turn never starts.
 Write-Host "[6/6] waiting for autopilot combat"
-$waitDeadline = (Get-Date).AddSeconds(45)
+$waitDeadline = (Get-Date).AddSeconds(75)
 while ((Get-Date) -lt $waitDeadline) {
     Focus-Window $h
     Start-Sleep -Seconds 2
 
     $lg = Get-ChildItem $logDir -Filter *.log | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    $done = Select-String -Path $lg.FullName -Pattern "autopilot turn finished|autopilot playing" -Encoding UTF8 -ErrorAction SilentlyContinue
+    $done = Select-String -Path $lg.FullName -Pattern "entered darkfall|weaponized" -Encoding UTF8 -ErrorAction SilentlyContinue
     if ($done) { break }
 }
 Start-Sleep -Seconds 3

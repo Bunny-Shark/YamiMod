@@ -43,10 +43,13 @@ public sealed class YamiCharacter : CharacterModel
                 yield return ModelDb.Card<SlashCard>();
             }
 
-            for (var i = 0; i < 6; i++)
+            for (var i = 0; i < 4; i++)
             {
                 yield return ModelDb.Card<DefendCard>();
             }
+
+            yield return ModelDb.Card<TransformCard>();
+            yield return ModelDb.Card<RestraintCard>();
         }
     }
 

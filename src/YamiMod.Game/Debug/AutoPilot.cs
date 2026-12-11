@@ -85,7 +85,17 @@ public static class AutoPilot
                     ? combatState.HittableEnemies.FirstOrDefault()
                     : null;
 
-                Log.Info($"[{ModEntry.ModId}] autopilot playing {card.Id}", 1);
+                // CardCmd.AutoPlay 是免费打出，不会扣能量。
+                // 手动扣费，否则测试会变成「无限费用」，失去意义。
+                var cost = card.EnergyCost.Canonical;
+                if (cost > 0)
+                {
+                    player.PlayerCombatState.LoseEnergy(cost);
+                }
+
+                Log.Info(
+                    $"[{ModEntry.ModId}] autopilot playing {card.Id} cost={cost} energyAfter={player.PlayerCombatState.Energy}",
+                    1);
 
                 await CardCmd.AutoPlay(
                     context, card, target,
@@ -95,6 +105,10 @@ public static class AutoPilot
             }
 
             Log.Info($"[{ModEntry.ModId}] autopilot turn finished", 1);
+
+            // 结束回合，让下一回合继续，才能跑到暗堕。
+            MegaCrit.Sts2.Core.Combat.CombatManager.Instance
+                ?.SetReadyToEndTurn(player, canBackOut: false, () => Task.CompletedTask);
         }
         catch (Exception ex)
         {
