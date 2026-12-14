@@ -67,8 +67,9 @@ generated/character/yamimod-character_select_icon.png
 全部资产已生成完毕。游戏内实测：`Missing sprite: 0`，50 个 Harmony patch 全部生效。
 
 - 可运行时替换（`Texture2D`）：卡图、Power、遗物、事件立绘、顶栏头像、描边、猜拳手势、卡面费用。
-- 需 `.pck` 才能替换（`CompressedTexture2D`）：选人立绘 `CharacterSelectIcon`、锁定版、地图标记、选择背景场景。
-  图片已生成在 `generated/character/`，下一步需要做成 `.ctex/.pck`。
+- 选人立绘：`CharacterSelectIcon` 本身是 `CompressedTexture2D`，已改为在 `NCharacterSelectButton.Init/RefreshState` 之后直接替换按钮内部的 `TextureRect`，日志确认 4 次应用成功。
+- 仍需 `.pck` 或场景节点替换：地图标记 `MapMarker`（`CompressedTexture2D`）、选择背景场景 `CharacterSelectBg`。
+  图片已生成在 `generated/character/`。
 
 想重画某类资产：
 

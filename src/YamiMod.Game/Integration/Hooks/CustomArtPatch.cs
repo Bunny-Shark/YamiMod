@@ -272,6 +272,76 @@ public static class CardEnergyIconArtPatch
     }
 }
 
+/// <summary>
+/// CharacterSelectIcon 是 CompressedTexture2D，不能在 getter 里换成 ImageTexture。
+/// 这里在选人按钮 Init 之后直接改它内部的 TextureRect，绕开资源类型限制。
+/// </summary>
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton),
+    nameof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton.Init))]
+public static class CharacterSelectButtonArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(
+        MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton __instance,
+        CharacterModel character)
+    {
+        if (character is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        Apply(__instance);
+    }
+
+    internal static void Apply(
+        MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton button)
+    {
+        var field = AccessTools.Field(
+            typeof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton),
+            "_icon");
+        if (field?.GetValue(button) is not TextureRect icon)
+        {
+            return;
+        }
+
+        var lockedField = AccessTools.Field(
+            typeof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton),
+            "_isLocked");
+        var locked = lockedField?.GetValue(button) is true;
+
+        var texture = CustomArtLoader.Load(
+            locked
+                ? "character/yamimod-character_select_icon_locked.png"
+                : "character/yamimod-character_select_icon.png");
+        if (texture is not null)
+        {
+            icon.Texture = texture;
+            MegaCrit.Sts2.Core.Logging.Log.Info(
+                $"[YamiMod] character select icon applied (locked={locked})", 1);
+        }
+        else
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Warn(
+                "[YamiMod] character select icon texture missing", 1);
+        }
+    }
+}
+
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton),
+    "RefreshState")]
+public static class CharacterSelectButtonRefreshArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(
+        MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton __instance)
+    {
+        if (__instance.Character is Content.Characters.YamiCharacter)
+        {
+            CharacterSelectButtonArtPatch.Apply(__instance);
+        }
+    }
+}
+
 [HarmonyPatch(typeof(EventModel), nameof(EventModel.CreateInitialPortrait))]
 public static class EventPortraitArtPatch
 {
