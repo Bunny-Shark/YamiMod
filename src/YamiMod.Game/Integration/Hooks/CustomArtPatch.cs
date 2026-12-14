@@ -158,6 +158,120 @@ public static class CharacterIconArtPatch
     }
 }
 
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.IconOutlineTexture), MethodType.Getter)]
+public static class CharacterIconOutlineArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref Texture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.Load("character/yamimod-character_icon_outline.png");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.ArmPointingTexture), MethodType.Getter)]
+public static class CharacterArmPointingArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref Texture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.Load("character/yamimod-arm_pointing.png");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.ArmRockTexture), MethodType.Getter)]
+public static class CharacterArmRockArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref Texture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.Load("character/yamimod-arm_rock.png");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.ArmPaperTexture), MethodType.Getter)]
+public static class CharacterArmPaperArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref Texture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.Load("character/yamimod-arm_paper.png");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.ArmScissorsTexture), MethodType.Getter)]
+public static class CharacterArmScissorsArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref Texture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.Load("character/yamimod-arm_scissors.png");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CardModel), nameof(CardModel.EnergyIcon), MethodType.Getter)]
+public static class CardEnergyIconArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CardModel __instance, ref Texture2D __result)
+    {
+        if (__instance is not Content.YamiCardModel)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.Load("character/yamimod-card_energy_icon.png");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
 [HarmonyPatch(typeof(EventModel), nameof(EventModel.CreateInitialPortrait))]
 public static class EventPortraitArtPatch
 {

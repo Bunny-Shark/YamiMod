@@ -53,34 +53,29 @@ generated/character/yamimod-character_select_icon.png
 
 `art/.env` 已经被 `.gitignore` 忽略。不要提交它，也不要把 key 发到聊天里。
 
-## 当前生成进度（2026-12-12）
+## 当前生成进度（2026-12-14）
 
 | 类别 | 已生成 | 备注 |
 |---|---|---|
-| 卡图 | 88 / 88 | 已按新提示词全套重画：常态用成人女性/中性服装描述，暗堕用覆盖式黑皮战斗服；头发武器化卡已单独写场景 |
+| 卡图 | 88 / 88 | 全套按新提示词重画：常态用成人女性/中性服装，暗堕用覆盖式黑皮战斗服；头发武器化卡单独写场景 |
 | Power 图标 | 7 / 7 | 全部完成 |
 | 遗物图标 | 14 / 14 | 全部完成 |
-| 事件立绘 | 0 / 5 | 额度再次耗尽，待补 |
-| 角色 | 选择图标 + 顶栏 + 锁定版 | 选择图标仍是旧图；背景/地图标记/能量球/猜拳手势/描边待补 |
-| STS2 专属图标 | 0 / 6 | 能量球、卡面费用、猜拳手势、描边、地图标记 |
+| 事件立绘 | 5 / 5 | 全部完成并通过 `CustomArtPatch` 接入 |
+| 角色 | 9 项 | 选择立绘/顶栏/锁定版/选择背景/地图标记/能量球/卡面费用/描边/猜拳手势 |
+| STS2 专属图标 | 6 / 6 | 能量球、卡面费用、4 个猜拳手势、描边、地图标记 |
 
-当前 API 额度已耗尽：
+全部资产已生成完毕。游戏内实测：`Missing sprite: 0`，50 个 Harmony patch 全部生效。
 
-```text
-token remain quota: 0.005000, need quota: 0.045000
-```
+- 可运行时替换（`Texture2D`）：卡图、Power、遗物、事件立绘、顶栏头像、描边、猜拳手势、卡面费用。
+- 需 `.pck` 才能替换（`CompressedTexture2D`）：选人立绘 `CharacterSelectIcon`、锁定版、地图标记、选择背景场景。
+  图片已生成在 `generated/character/`，下一步需要做成 `.ctex/.pck`。
 
-请给 `art/.env` 换一个有余量的 key，或给当前 key 充值。然后继续运行：
+想重画某类资产：
 
 ```bash
-python art/generate_art.py --events  --workers 1
+python art/generate_art.py --events --workers 1
 python art/generate_art.py --select
 python art/generate_art.py --character
-```
-
-卡图想再重画：
-
-```bash
 python art/generate_art.py --cards --rarity basic,common,uncommon,rare,token,event,curse --force --workers 2
 ```
 
@@ -89,6 +84,6 @@ python art/generate_art.py --cards --rarity basic,common,uncommon,rare,token,eve
 ## 已接入的加载方式
 
 - 卡图：`YamiCardModel.CustomPortrait` 直接从 `mods/YamiMod/art/cards/<entry>.png` 读盘。
-- Power / 遗物 / 角色顶栏 / 事件立绘：`CustomArtPatch` 用 `Image.LoadFromFile` + `ImageTexture` 覆盖图标。
+- Power / 遗物 / 角色顶栏 / 描边 / 猜拳手势 / 卡面费用 / 事件立绘：`CustomArtPatch` 用 `Image.LoadFromFile` + `ImageTexture` 覆盖图标。
 - `build/package.ps1` 会把 `art/generated` 一起复制进 mod 包。
 
