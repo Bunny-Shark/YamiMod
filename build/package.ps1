@@ -54,6 +54,13 @@ if (Test-Path -LiteralPath $artDir) {
     Write-Host "Included generated art"
 }
 
+# Build the optional pck from generated character art when Godot is available.
+$packArt = Join-Path $PSScriptRoot "pack-art.ps1"
+if (Test-Path -LiteralPath $packArt) {
+    & $packArt
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+
 # Optional pck. Phase one ships without assets, so hasPck stays false.
 $pckPath = Join-Path $root "artifacts/pck/YamiMod.pck"
 if (Test-Path -LiteralPath $pckPath) {

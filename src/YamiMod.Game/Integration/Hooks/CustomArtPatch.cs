@@ -35,6 +35,20 @@ internal static class CustomArtLoader
         Cache[path] = texture;
         return texture;
     }
+
+    /// <summary>从 mod 的 pck 里加载 CompressedTexture2D（选人图/地图标记）。</summary>
+    public static CompressedTexture2D? LoadCompressed(string name)
+    {
+        var path = $"res://mods/YamiMod/character/{name}.ctex";
+        var texture = ResourceLoader.Load<CompressedTexture2D>(path);
+        if (texture is null)
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Warn(
+                $"[YamiMod] compressed texture missing: {path}", 1);
+        }
+
+        return texture;
+    }
 }
 
 [HarmonyPatch(typeof(PowerModel), nameof(PowerModel.Icon), MethodType.Getter)]
@@ -151,6 +165,63 @@ public static class CharacterIconArtPatch
         var texture = CustomArtLoader.Load("character/yamimod-character_icon.png")
             ?? CustomArtLoader.Load("character/yamimod-character_select_icon.png");
 
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.CharacterSelectIcon), MethodType.Getter)]
+public static class CharacterSelectIconPckArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref CompressedTexture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.LoadCompressed("yamimod-character_select_icon");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.CharacterSelectLockedIcon), MethodType.Getter)]
+public static class CharacterSelectLockedIconPckArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref CompressedTexture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.LoadCompressed("yamimod-character_select_icon_locked");
+        if (texture is not null)
+        {
+            __result = texture;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(CharacterModel), nameof(CharacterModel.MapMarker), MethodType.Getter)]
+public static class CharacterMapMarkerPckArtPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(CharacterModel __instance, ref CompressedTexture2D __result)
+    {
+        if (__instance is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var texture = CustomArtLoader.LoadCompressed("yamimod-character_map_marker");
         if (texture is not null)
         {
             __result = texture;
@@ -359,5 +430,204 @@ public static class EventPortraitArtPatch
         {
             __result = texture;
         }
+    }
+}
+
+/// <summary>
+/// 选人背景是场景，没有单张纹理可换；在小暗按钮被选中时，
+/// 往选人界面的 _bgContainer 里叠一张全屏 TextureRect，取消选中时隐藏。
+/// </summary>
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton),
+    nameof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton.Select))]
+public static class CharacterSelectButtonBgShowPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(
+        MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton __instance)
+    {
+        SetBg(__instance, __instance.Character is Content.Characters.YamiCharacter);
+    }
+
+    internal static void SetBg(
+        MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton button,
+        bool visible)
+    {
+        var container = FindBgContainer(button);
+        if (container is null)
+        {
+            return;
+        }
+
+        var existing = container.GetNodeOrNull<TextureRect>("YamiSelectBg");
+        var portrait = container.GetNodeOrNull<TextureRect>("YamiSelectPortrait");
+        if (!visible)
+        {
+            if (existing is not null)
+            {
+                existing.Visible = false;
+            }
+
+            if (portrait is not null)
+            {
+                portrait.Visible = false;
+            }
+
+            return;
+        }
+
+        if (existing is null)
+        {
+            var texture = CustomArtLoader.Load("character/yamimod-character_select_bg.png");
+            if (texture is null)
+            {
+                return;
+            }
+
+            existing = new TextureRect
+            {
+                Name = "YamiSelectBg",
+                Texture = texture,
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
+                MouseFilter = Control.MouseFilterEnum.Ignore,
+            };
+            existing.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            container.AddChild(existing);
+        }
+
+        if (portrait is null)
+        {
+            var texture = CustomArtLoader.Load("character/yamimod-battle_normal.png");
+            if (texture is not null)
+            {
+                portrait = new TextureRect
+                {
+                    Name = "YamiSelectPortrait",
+                    Texture = texture,
+                    ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                    StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                    MouseFilter = Control.MouseFilterEnum.Ignore,
+                };
+                portrait.AnchorLeft = 0.55f;
+                portrait.AnchorRight = 1.0f;
+                portrait.AnchorTop = 0.0f;
+                portrait.AnchorBottom = 1.0f;
+                portrait.OffsetLeft = 0;
+                portrait.OffsetTop = 20;
+                portrait.OffsetRight = -30;
+                portrait.OffsetBottom = -40;
+                container.AddChild(portrait);
+            }
+        }
+
+        existing.Visible = true;
+        if (portrait is not null)
+        {
+            portrait.Visible = true;
+        }
+
+        MegaCrit.Sts2.Core.Logging.Log.Info("[YamiMod] select bg applied", 1);
+    }
+
+    private static Control? FindBgContainer(Node node)
+    {
+        Node? current = node;
+        while (current is not null)
+        {
+            if (current is MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen screen)
+            {
+                return AccessTools.Field(
+                    typeof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen),
+                    "_bgContainer")?.GetValue(screen) as Control;
+            }
+
+            current = current.GetParent();
+        }
+
+        return null;
+    }
+}
+
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton),
+    nameof(MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton.Deselect))]
+public static class CharacterSelectButtonBgHidePatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(
+        MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton __instance)
+    {
+        if (__instance.Character is Content.Characters.YamiCharacter)
+        {
+            CharacterSelectButtonBgShowPatch.SetBg(__instance, false);
+        }
+    }
+}
+
+/// <summary>
+/// 战斗角色仍然用铁甲战士的 spine；这里隐藏 spine，换成静态立绘 + 呼吸浮动。
+/// </summary>
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Nodes.Combat.NCreature),
+    nameof(MegaCrit.Sts2.Core.Nodes.Combat.NCreature._Ready))]
+public static class YamiBattleVisualPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(MegaCrit.Sts2.Core.Nodes.Combat.NCreature __instance)
+    {
+        var creature = __instance.Entity;
+        if (creature?.Player?.Character is not Content.Characters.YamiCharacter)
+        {
+            return;
+        }
+
+        var visuals = __instance.Visuals;
+        if (visuals is null)
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Warn("[YamiMod] battle visuals null", 1);
+            return;
+        }
+
+        if (visuals.Body.HasNode("YamiBattleSprite"))
+        {
+            return;
+        }
+
+        foreach (var child in visuals.Body.GetChildren())
+        {
+            if (child is Node2D node)
+            {
+                node.Visible = false;
+            }
+            else if (child is Control control)
+            {
+                control.Visible = false;
+            }
+        }
+
+        var texture = CustomArtLoader.Load("character/yamimod-battle_normal.png");
+        if (texture is null)
+        {
+            return;
+        }
+
+        var sprite = new Sprite2D
+        {
+            Name = "YamiBattleSprite",
+            Texture = texture,
+            Centered = true,
+            Scale = new Vector2(1.1f, 1.1f),
+            Position = new Vector2(0, -563),
+        };
+        visuals.Body.AddChild(sprite);
+
+        var tween = sprite.CreateTween();
+        tween.SetLoops();
+        tween.TweenProperty(sprite, "position:y", -571.0f, 1.2f)
+            .SetTrans(Tween.TransitionType.Sine)
+            .SetEase(Tween.EaseType.InOut);
+        tween.TweenProperty(sprite, "position:y", -563.0f, 1.2f)
+            .SetTrans(Tween.TransitionType.Sine)
+            .SetEase(Tween.EaseType.InOut);
+
+        MegaCrit.Sts2.Core.Logging.Log.Info("[YamiMod] battle sprite applied", 1);
     }
 }

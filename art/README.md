@@ -67,9 +67,10 @@ generated/character/yamimod-character_select_icon.png
 全部资产已生成完毕。游戏内实测：`Missing sprite: 0`，50 个 Harmony patch 全部生效。
 
 - 可运行时替换（`Texture2D`）：卡图、Power、遗物、事件立绘、顶栏头像、描边、猜拳手势、卡面费用。
-- 选人立绘：`CharacterSelectIcon` 本身是 `CompressedTexture2D`，已改为在 `NCharacterSelectButton.Init/RefreshState` 之后直接替换按钮内部的 `TextureRect`，日志确认 4 次应用成功。
-- 仍需 `.pck` 或场景节点替换：地图标记 `MapMarker`（`CompressedTexture2D`）、选择背景场景 `CharacterSelectBg`。
-  图片已生成在 `generated/character/`。
+- `YamiMod.pck`：选人立绘、锁定版、地图标记已打进 pck，运行时用 `ResourceLoader.Load<CompressedTexture2D>` 读取。
+- 选人背景：在 `NCharacterSelectButton.Select/Deselect` 时往 `_bgContainer` 叠加全屏背景 + 右侧全身立绘。
+- 战斗角色：隐藏铁甲战士 spine，换成透明战斗立绘 + 呼吸浮动；攻击/施法暂时没有骨骼动画。
+- `build/pack-art.ps1` 会用 Godot 4.5 导入 PNG 并重新生成 `YamiMod.pck`，`package.ps1` 会自动调用它。
 
 想重画某类资产：
 

@@ -45,6 +45,7 @@ art/.env
 art/references/*
 !art/references/README.md
 art/generated/*
+art/godot_pack/
 !art/generated/README.md
 
 # ── Python 缓存 ──
